@@ -1,0 +1,57 @@
+{
+  "_id": "eGRDzUi9TBN4FNE2",
+  "_key": "!items!eGRDzUi9TBN4FNE2",
+  "type": "feat",
+  "name": "Endless Capacitors",
+  "img": "icons/commodities/tech/coil-tesla-large.webp",
+  "system": {
+    "slug": "endless-capacitors",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.endless-capacitors]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "category": "class",
+    "level": {
+      "value": 20
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "endless-capacitors"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.eGRDzUi9TBN4FNE2"
+  }
+}

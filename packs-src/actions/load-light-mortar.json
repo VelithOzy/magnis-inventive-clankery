@@ -1,0 +1,50 @@
+{
+  "_id": "a0MkOav20oh52Zbf",
+  "_key": "!items!a0MkOav20oh52Zbf",
+  "type": "action",
+  "name": "Load Light Mortar",
+  "img": "icons/weapons/thrown/bomb-fuse-black-grey.webp",
+  "system": {
+    "slug": "load-light-mortar",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.load-light-mortar]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "interaction",
+    "traits": {
+      "value": [
+        "inventor",
+        "manipulate",
+        "overdrive"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "load-light-mortar"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-actions.Item.a0MkOav20oh52Zbf"
+  }
+}

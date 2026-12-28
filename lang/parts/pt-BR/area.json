@@ -1,0 +1,43 @@
+{
+  "CLANKERY": {
+    "Area": {
+      "Target": "Alvo",
+      "Damage": "Dano",
+      "Healing": "Cura",
+      "Persistent": "{formula} persistent {type}",
+      "Feet": "{feet} pés",
+      "HitPoints": "{amount} PV",
+      "UseTargets": "Usar meus alvos",
+      "NoTargets": "Marque antes as criaturas da área como alvo.",
+      "NoSave": "{name} não tem salvamento de {save}.",
+      "NoDamageRoll": "A rolagem de dano deste card não existe mais. Aplique o dano manualmente.",
+      "EndGrab": "o agarrão termina",
+      "SpeedPenalty": "-{feet} pés em todas as Velocidades por 1 rodada",
+      "ConditionRound": "{name} por 1 rodada",
+      "ConditionTurn": "{name} até o fim do próximo turno dela",
+      "Push": "empurrada {feet} pés",
+      "MortarCentre": "Se o morteiro leve é a sua inovação, a área parte dele, e você pode deixar o seu espaço de fora.",
+      "Gigavolt": "Gigavolt: quando a linha encontra uma barreira sólida, ela pode ricochetear no ângulo que você escolher até usar todo o comprimento. Cada criatura é atingida uma vez.",
+      "GigavoltCone": "A linha pode terminar em um cone na primeira barreira:",
+      "ConeLength": "Cone do Gigavolt",
+      "ConeLengthHint": "Pés de linha que sobram na primeira barreira, para virar um cone. Exige gastar {charge} Charges. Deixe 0 para não ter cone.",
+      "GroundFire": "A área é terreno difícil até o início do seu próximo turno. Uma criatura que se move por ela rola um salvamento:",
+      "LeapDistance": "Salte até",
+      "LeapFall": "Mova o token você mesmo, em qualquer direção. Sem chão firme no fim, você cai depois da sua próxima ação ou no fim do turno.",
+      "NoHealingTarget": "{name} não achou ninguém para curar. Marque como alvo uma criatura viva ao seu lado que não tenha recebido essa cura nos últimos 10 minutos.",
+      "HealingApplied": "Já aplicada em {name}.",
+      "SearingImmunity": "A criatura não pode se beneficiar desta ação de novo por 10 minutos.",
+      "BleedCheck": "Se ela tem persistent bleed, pode tentar na hora um teste simples para encerrá-lo:",
+      "RollBleed": "Teste simples contra bleed: {name}",
+      "NothingToRepair": "{name}: a sua inovação não está danificada.",
+      "RepairTitle": "{name}: Repair",
+      "RepairDC": "CD de Repair",
+      "RepairDCHint": "O mestre pode definir outra CD.",
+      "RepairResults": "Um sucesso restaura {success} PV e um sucesso crítico, {crit} PV. Uma falha crítica causa {damage} de dano à inovação, menos a Dureza dela.",
+      "RepairDamage": "Falha crítica: dano em {name} antes da Dureza",
+      "Repaired": "{name} recupera {amount} PV.",
+      "RepairDamaged": "{name} sofre {amount} de dano.",
+      "RepairNothing": "{name} continua como estava."
+    }
+  }
+}

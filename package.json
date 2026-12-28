@@ -1,0 +1,25 @@
+{
+  "name": "magnis-inventive-clankery",
+  "version": "0.9.0",
+  "description": "Foundry VTT module: a Charge based inventor for Pathfinder Second Edition.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "VelithOzy",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VelithOzy/magnis-inventive-clankery.git"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "generate": "node tools/generate.mjs",
+    "validate": "node tools/validate.mjs",
+    "test": "node --test",
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "3.0.5"
+  }
+}

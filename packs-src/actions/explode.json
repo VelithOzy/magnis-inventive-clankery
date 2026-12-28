@@ -1,0 +1,51 @@
+{
+  "_id": "qVCfNKwZjdmVVZrS",
+  "_key": "!items!qVCfNKwZjdmVVZrS",
+  "type": "action",
+  "name": "Explode",
+  "img": "icons/magic/fire/explosion-mushroom-nuke-orange.webp",
+  "system": {
+    "slug": "explode",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.explode]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "category": "offensive",
+    "traits": {
+      "value": [
+        "fire",
+        "inventor",
+        "manipulate",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "explode"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-actions.Item.qVCfNKwZjdmVVZrS"
+  }
+}

@@ -1,0 +1,77 @@
+<div class="clankery-console__body">
+  <section class="clankery-instrument">
+    <div class="clankery-instrument__dial">
+      <button type="button" class="clankery-tap" id="clankery-minus" data-action="adjust" data-amount="-1" {{disabled atMin}}
+        aria-label="{{localize "CLANKERY.Console.Less"}}" data-tooltip="CLANKERY.Console.LessHint"><i class="fa-solid fa-minus" inert></i></button>
+      {{{gauge}}}
+      <button type="button" class="clankery-tap" id="clankery-plus" data-action="adjust" data-amount="1" {{disabled atMax}}
+        aria-label="{{localize "CLANKERY.Console.More"}}" data-tooltip="CLANKERY.Console.MoreHint"><i class="fa-solid fa-plus" inert></i></button>
+    </div>
+    <dl class="clankery-bonus">
+      <div data-tooltip="{{strikesHint}}">
+        <dt>{{localize "CLANKERY.Console.Strikes"}}</dt>
+        <dd>{{strikeBonus}}</dd>
+      </div>
+      <div data-tooltip="{{unstableHint}}">
+        <dt>{{localize "CLANKERY.Console.Unstable"}}</dt>
+        <dd>{{unstableBonus}}</dd>
+      </div>
+    </dl>
+    <p class="clankery-checks" role="status">
+      {{#each lamps}}<span class="clankery-lamp{{#if lit}} clankery-lamp--lit{{/if}}"></span>{{/each}}
+      <span>{{checks}}</span>
+    </p>
+    {{#unless inCombat}}
+      <div class="clankery-assume" data-tooltip="CLANKERY.Console.AssumeHint">
+        <label for="clankery-assume"><input type="checkbox" id="clankery-assume" name="assume" {{checked virtual}} />
+          {{localize "CLANKERY.Console.Assume"}}</label>
+        <select id="clankery-assumed" name="assumed" aria-label="{{localize "CLANKERY.Console.AssumeAmount"}}" {{disabled (not virtual)}}>
+          {{#each assumable}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{value}}</option>{{/each}}
+        </select>
+      </div>
+    {{/unless}}
+  </section>
+
+  <section class="clankery-bench">
+    {{#each groups}}
+      <div class="clankery-group">
+        <h3 class="clankery-group__label">{{label}}</h3>
+        <ul class="clankery-group__list">
+          {{#each actions}}
+            <li class="clankery-control" data-kind="{{kind}}" {{#if blocked}}data-blocked{{/if}} {{#if spent}}data-spent{{/if}}>
+              <button type="button" class="clankery-control__use" id="clankery-use-{{id}}" data-action="use" data-entry="{{id}}">
+                {{{shape}}}
+                <span class="clankery-control__text">
+                  <span class="clankery-control__name">{{name}}&nbsp;{{{glyph}}}</span>
+                  {{#if note}}<span class="clankery-control__note">{{note}}</span>{{/if}}
+                </span>
+                {{#if range}}<span class="clankery-control__range">{{range}}</span>{{/if}}
+              </button>
+              <button type="button" class="clankery-control__details" id="clankery-details-{{id}}" data-action="details" data-item="{{itemId}}"
+                aria-label="{{localize "CLANKERY.Console.Details" name=name}}" data-tooltip><i class="fa-solid fa-book-open" inert></i></button>
+            </li>
+          {{/each}}
+        </ul>
+      </div>
+    {{else}}
+      <p class="clankery-empty">{{localize "CLANKERY.Console.Empty"}}</p>
+    {{/each}}
+  </section>
+
+  {{#if (or undo canRetool companion)}}
+    <footer class="clankery-foot">
+      {{#if canRetool}}
+        <button type="button" class="clankery-foot__button" id="clankery-retool" data-action="retool">
+          <i class="fa-solid fa-screwdriver-wrench" inert></i> {{localize "CLANKERY.Sheet.Retool"}}</button>
+      {{/if}}
+      {{#if companion}}
+        <button type="button" class="clankery-foot__button" id="clankery-companion" data-action="companion"
+          data-tooltip="CLANKERY.Console.CompanionHint"><i class="fa-solid fa-robot" inert></i> {{companion}}</button>
+      {{/if}}
+      {{#if undo}}
+        <button type="button" class="clankery-foot__button" id="clankery-undo" data-action="undo" data-tooltip="CLANKERY.Console.UndoHint">
+          <i class="fa-solid fa-rotate-left" inert></i> {{undo}}</button>
+      {{/if}}
+    </footer>
+  {{/if}}
+</div>

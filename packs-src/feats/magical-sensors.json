@@ -1,0 +1,68 @@
+{
+  "_id": "jjwrb9T1IPaOLEXa",
+  "_key": "!items!jjwrb9T1IPaOLEXa",
+  "type": "feat",
+  "name": "Magical Sensors",
+  "img": "icons/commodities/tech/antenna-powered-purple.webp",
+  "system": {
+    "slug": "magical-sensors",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.magical-sensors]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [
+      {
+        "key": "GrantItem",
+        "flag": "recognizeSpell",
+        "uuid": "Compendium.pf2e.feats-srd.Item.MjQyTcV8Jiv1Jtln",
+        "allowDuplicate": false
+      }
+    ],
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "category": "class",
+    "level": {
+      "value": 8
+    },
+    "prerequisites": {
+      "value": [
+        {
+          "value": "trained in Arcana, Nature, Occultism, or Religion"
+        }
+      ]
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "magical-sensors"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.jjwrb9T1IPaOLEXa"
+  }
+}

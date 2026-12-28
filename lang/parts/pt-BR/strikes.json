@@ -1,0 +1,67 @@
+{
+  "CLANKERY": {
+    "Strikes": {
+      "Field": {
+        "attack": "Ataque",
+        "penalty": "Penalidade de ataques múltiplos",
+        "companionAttack": "Ataque do construto",
+        "maneuver": "Manobra",
+        "actions": "Ações que você gasta"
+      },
+      "Penalty": {
+        "0": "Primeiro ataque do turno",
+        "1": "Segundo ataque",
+        "2": "Terceiro ataque em diante"
+      },
+      "PenaltyHint": "Não vale para Hide e Sneak.",
+      "Usage": {
+        "melee": "corpo a corpo",
+        "thrown": "arremesso",
+        "ranged": "à distância"
+      },
+      "NoAttack": "{name}: nenhum ataque válido está pronto. Saque ou equipe a arma primeiro.",
+      "NoTarget": "Você não tinha um alvo, então o resultado é desconhecido. O ataque acertou?",
+      "Bonus": "Dano do Strike pela Charge",
+      "ItemBonus": "Bônus de item do sucesso crítico",
+      "SecretBonus": "Kinetic Maneuver, teste secreto",
+      "ExtraDice": "Dados de arma extras",
+      "Reach": "Alcance",
+      "SpeedPenalty": "Penalidade na Velocidade",
+      "Poison": "Persistent poison",
+      "OnHit": "Se acertar",
+      "Disrupts": "Interrompe a ação que serviu de gatilho",
+      "DamageOnly": "Só causa o dano",
+      "Command": {
+        "Gets": "Seu construto recebe",
+        "Actions": "{actions} ações neste turno",
+        "Bonus": "Bônus no teste de Overdrive",
+        "Spend": {
+          "1": "1 ação",
+          "2": "2 ações"
+        },
+        "Body": "Role o teste de Overdrive antes de o construto agir. Os Strikes dele já contam a nova Charge.",
+        "Open": "Abrir a ficha dele"
+      },
+      "Duo": {
+        "Far": "Leap mais longo",
+        "High": "Ou Leap mais alto",
+        "TargetHint": "Para chutar duas criaturas, marque primeiro o seu alvo e depois o do construto.",
+        "Body": "Mova os dois tokens na mesma direção. Cada Strike acontece no começo ou no fim do Leap. O construto não tem mais ações neste turno.",
+        "Combined": "Os dois chutes acertaram a mesma criatura. Aplique esta rolagem no lugar das duas separadas."
+      },
+      "DualForm": {
+        "Way": "Troca de forma",
+        "Cost": {
+          "0": "Interact, um de dois",
+          "2": "Um único Interact",
+          "4": "Ação livre"
+        },
+        "Body": {
+          "0": "A arma muda de forma depois do segundo Interact. Até lá, ela não funciona.",
+          "2": "A arma muda de forma com este único Interact. Equipe a outra forma na sua ficha.",
+          "4": "A arma muda de forma na hora. Equipe a outra forma na sua ficha."
+        }
+      }
+    }
+  }
+}

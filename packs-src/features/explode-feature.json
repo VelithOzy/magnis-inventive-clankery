@@ -1,0 +1,67 @@
+{
+  "_id": "qklSZOYXeG1abxrK",
+  "_key": "!items!qklSZOYXeG1abxrK",
+  "type": "feat",
+  "name": "Explode",
+  "img": "systems/pf2e/icons/features/classes/explode.webp",
+  "system": {
+    "slug": "explode",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.explode-feature]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [
+      {
+        "key": "GrantItem",
+        "flag": "explode",
+        "uuid": "Compendium.magnis-inventive-clankery.clankery-actions.Item.qVCfNKwZjdmVVZrS",
+        "predicate": [
+          "self:type:character"
+        ],
+        "reevaluateOnUpdate": true
+      }
+    ],
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "category": "classfeature",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "explode-feature"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-features.Item.qklSZOYXeG1abxrK"
+  }
+}

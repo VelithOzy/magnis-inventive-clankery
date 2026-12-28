@@ -1,0 +1,55 @@
+name: Bug report
+description: Something did not work, or the numbers were wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Issues are public. Please remove names, e-mail addresses and folder paths from logs and screenshots, and do not
+        paste text from the rules product.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: For wrong numbers, please add the level of the inventor, the Charge held and the Charge spent.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it again
+      placeholder: |
+        1. Start an encounter with a level 7 armor inventor
+        2. Use Explode from the Charge console and spend 2 Charges
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: This module, Foundry VTT and the PF2e system
+      placeholder: 0.9.0, 14.371, 8.7.2
+    validations:
+      required: true
+  - type: dropdown
+    id: role
+    attributes:
+      label: Who used the action?
+      options:
+        - A player, with a GM connected
+        - A player, without a GM connected
+        - The GM
+        - It happened without anyone using an action
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Errors in the browser console
+      description: Press F12 and open the Console tab. Copy the red lines that appear when it happens.
+      render: text
+  - type: input
+    id: modules
+    attributes:
+      label: Other modules
+      description: Does it still happen with every other module turned off? If not, which one makes the difference?

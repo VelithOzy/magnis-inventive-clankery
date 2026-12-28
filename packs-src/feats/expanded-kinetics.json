@@ -1,0 +1,116 @@
+{
+  "_id": "w8T7LW9AhyWMTtcZ",
+  "_key": "!items!w8T7LW9AhyWMTtcZ",
+  "type": "feat",
+  "name": "Expanded Kinetics",
+  "img": "icons/commodities/tech/metal-pistons.webp",
+  "system": {
+    "slug": "expanded-kinetics",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.expanded-kinetics]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [
+      {
+        "key": "ChoiceSet",
+        "flag": "kinetics",
+        "prompt": "CLANKERY.ItemText.ExpandedKineticsPrompt",
+        "rollOption": "clankery:expanded-kinetics",
+        "choices": [
+          {
+            "value": "Compendium.magnis-inventive-clankery.clankery-actions.Item.FiOGfYZur1DdScqk",
+            "predicate": [
+              {
+                "not": "feature:armor-innovation"
+              },
+              {
+                "not": "clankery:expanded-kinetics:kinetic-maneuver"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.magnis-inventive-clankery.clankery-actions.Item.bj95TKsfx0vN8xlO",
+            "predicate": [
+              {
+                "not": "feature:weapon-innovation"
+              },
+              {
+                "not": "clankery:expanded-kinetics:kinetic-strike"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.magnis-inventive-clankery.clankery-actions.Item.L3aj6HX7mRGP4jAS",
+            "predicate": [
+              {
+                "not": "feature:construct-innovation"
+              },
+              {
+                "not": "clankery:expanded-kinetics:command-construct"
+              }
+            ]
+          },
+          {
+            "value": "Compendium.magnis-inventive-clankery.clankery-actions.Item.a0MkOav20oh52Zbf",
+            "predicate": [
+              {
+                "not": "feature:light-mortar-innovation"
+              },
+              {
+                "not": "clankery:expanded-kinetics:load-light-mortar"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "flag": "kinetics",
+        "uuid": "{item|flags.system.rulesSelections.kinetics}",
+        "allowDuplicate": false
+      }
+    ],
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "category": "class",
+    "level": {
+      "value": 4
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "onlyLevel1": false,
+    "maxTakable": 3,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "expanded-kinetics"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.w8T7LW9AhyWMTtcZ"
+  }
+}

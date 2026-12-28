@@ -1,0 +1,46 @@
+/* A rough stand-in for Foundry's own styles: enough to show what the module's stylesheet has to override. */
+@layer foundry {
+  @font-face {
+    font-family: Signika;
+    src: url("https://cdn.jsdelivr.net/npm/@fontsource-variable/signika@5/files/signika-latin-wght-normal.woff2") format("woff2");
+    font-weight: 300 700;
+  }
+  @font-face {
+    font-family: Pathfinder2eActions;
+    src: url("https://raw.githubusercontent.com/foundryvtt/pf2e/v14-dev/static/fonts/pathfinder-2e-actions.woff2") format("woff2");
+  }
+  * { box-sizing: border-box; }
+  :root { font-size: 16px; }
+  body { margin: 0; min-height: 100vh; font: 14px/1.4 Signika, sans-serif; }
+  body.theme-dark { color-scheme: dark; color: #efe6d8; background: #31402f; }
+  body.theme-light { color-scheme: light; color: #191813; background: #8d9a7c; }
+  #stage { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 16px; padding: 16px; }
+  .action-glyph { font-family: Pathfinder2eActions, sans-serif; font-weight: normal; }
+
+  button { display: flex; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 32px; padding: 0 8px; margin: 0;
+    border: 1px solid #888; border-radius: 4px; background: light-dark(#fff8, #0008); color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
+  input[type="text"], input[type="number"], select { width: 100%; height: 32px; padding: 0 8px; border: 1px solid #888; border-radius: 4px;
+    background: light-dark(#fff8, #0006); color: inherit; font: inherit; }
+  h3 { margin: 0 0 8px; border-bottom: 2px groove #888; font-family: "Modesto Condensed", serif; font-size: 20px; }
+  img { border: 1px solid #111; }
+
+  .application { position: relative; display: flex; flex-direction: column; max-width: 100%; border: 1px solid #111; border-radius: 6px; overflow: hidden;
+    background: light-dark(#e8e0d0, #1b1a22); box-shadow: 0 0 20px #000; }
+  .window-header { flex: 0 0 36px; display: flex; align-items: center; padding: 0 8px; overflow: hidden; }
+  .window-title { flex: 1; margin: 0; overflow: hidden; font-size: 16px; text-overflow: ellipsis; white-space: nowrap; }
+  .window-header button { flex: 0 0 24px; height: 24px; padding: 0; border: 0; background: none; }
+  .window-content { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 16px; overflow: hidden auto; }
+  .window-content > * { flex: 1; min-height: 0; }
+  .form-footer { display: flex; }
+  .chat-message { list-style: none; width: 300px; padding: 8px; border: 2px solid #7a7971; border-radius: 6px; background: light-dark(#eae7df, #201f26); }
+  .chat-message h4 { margin: 0; font-size: 16px; }
+  a.effect-area { padding: 0 4px; border: 1px solid #7a7971; border-radius: 2px; background: light-dark(#ddd9cc, #0006); white-space: nowrap; }
+  a.effect-area i { margin-right: 4px; }
+  .tags { display: flex; gap: 3px; margin: 4px 0; }
+  .tag { padding: 0 4px; border: 1px solid #d8c384; background: #5e0000; color: #fff; font-size: 10px; }
+  .sidebar { width: 210px; padding: 8px; background: #3c0505; color: #e9d7a1; font: 600 10px Eczar, serif; }
+  .sidebar ol { margin: 0; padding: 0; list-style: none; }
+  .special-resource { display: flex; align-items: baseline; gap: 0; font-size: 16px; line-height: 1.25; }
+  .special-resource .label { flex: 1; font-weight: initial; }
+  .special-resource input { width: 3.5ch; height: 24px; margin-right: 2px; padding: 0; border: 0; background: none; text-align: end; }
+}

@@ -1,0 +1,59 @@
+{
+  "_id": "0uhqA3bHSqG92EQs",
+  "_key": "!items!0uhqA3bHSqG92EQs",
+  "type": "effect",
+  "name": "Effect: Silk Bracelet",
+  "img": "systems/pf2e/icons/conditions/encumbered.webp",
+  "system": {
+    "slug": "effect-silk-bracelet",
+    "description": {
+      "value": "<p>@Localize[CLANKERY.Effect.speed-penalty]</p>"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selector": "all-speeds",
+        "type": "status",
+        "value": "-(5 * @item.badge.value)"
+      }
+    ],
+    "duration": {
+      "sustained": false,
+      "value": 1,
+      "unit": "rounds",
+      "expiry": "turn-start"
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": {
+      "type": "counter",
+      "value": 2,
+      "min": 2,
+      "max": 5
+    },
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-effects.Item.0uhqA3bHSqG92EQs"
+  }
+}

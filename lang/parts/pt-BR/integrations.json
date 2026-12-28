@@ -1,0 +1,102 @@
+{
+  "CLANKERY": {
+    "Integrations": {
+      "Dailies": {
+        "Ally": "Aliado {number}",
+        "None": "Ninguém"
+      },
+      "Trigger": {
+        "FullCharge": "Charge no máximo. Qualquer ganho a mais se perde, então é hora de uma ação unstable.",
+        "OfferTitle": "Sem Charge",
+        "OfferText": "Você gastou sua última Charge e ainda pode fazer uma ação de Overdrive nesta rodada. Usar Fiddling Movement?",
+        "HostileAura": "Essa aura é encrenca, e você tem Charge de sobra. Explosive Leap pode tirar você daí.",
+        "EncounterEnd": "O encontro acabou e a Charge se foi. Até o próximo, ações unstable precisam de tempo para acumular energia antes."
+      }
+    }
+  },
+  "trigger-engine": {
+    "pf2e-trigger": {
+      "tag": {
+        "clankery": { "title": "Inventive Clankery" }
+      },
+      "node": {
+        "event": {
+          "clankery-charge-gained-event": {
+            "title": "Charge ganha",
+            "tooltip": "Começa quando um inventor ganha Charge.",
+            "outputs": { "amount": { "title": "Quantidade ganha" }, "value": { "title": "Charge atual" }, "max": { "title": "Charge máxima" } }
+          },
+          "clankery-charge-spent-event": {
+            "title": "Charge gasta",
+            "tooltip": "Começa quando um inventor perde ou gasta Charge.",
+            "outputs": { "amount": { "title": "Quantidade gasta" }, "value": { "title": "Charge atual" }, "max": { "title": "Charge máxima" } }
+          },
+          "clankery-overdrive-started-event": {
+            "title": "Overdrive começou",
+            "tooltip": "Começa quando um inventor sai de nenhuma Charge para pelo menos 1.",
+            "outputs": { "value": { "title": "Charge atual" }, "max": { "title": "Charge máxima" } }
+          },
+          "clankery-overdrive-ended-event": {
+            "title": "Overdrive terminou",
+            "tooltip": "Começa quando um inventor fica sem nenhuma Charge."
+          },
+          "clankery-overdrive-check-event": {
+            "title": "Teste de Overdrive rolado",
+            "tooltip": "Começa depois que um inventor rola o teste que pode dar Charge.",
+            "outputs": { "gained": { "title": "Charge ganha" }, "action": { "title": "Ação" } }
+          },
+          "clankery-unstable-used-event": {
+            "title": "Ação unstable usada",
+            "tooltip": "Começa depois que um inventor termina uma ação unstable.",
+            "inputs": { "action": { "title": "Ação", "options": { "any": "Qualquer ação unstable" } } },
+            "outputs": { "action": { "title": "Ação" }, "spent": { "title": "Charge gasta" }, "held": { "title": "Charge antes do uso" } }
+          }
+        },
+        "condition": {
+          "clankery-has-charge": {
+            "title": "Tem Charge",
+            "tooltip": "Compara a Charge atual do inventor com um número. Falso para qualquer outro alvo.",
+            "inputs": { "compare": { "title": "Charge é" }, "amount": { "title": "Quantidade" } }
+          },
+          "clankery-in-overdrive": {
+            "title": "Está em Overdrive",
+            "tooltip": "Verdadeiro enquanto o inventor tem pelo menos 1 Charge."
+          },
+          "clankery-can-overdrive": {
+            "title": "Pode usar Overdrive",
+            "tooltip": "Verdadeiro enquanto o inventor ainda tem uma ação de Overdrive nesta rodada. Sempre verdadeiro fora de encontros."
+          }
+        },
+        "action": {
+          "clankery-modify-charge": {
+            "title": "Alterar Charge",
+            "tooltip": "Adiciona, gasta ou define a Charge, entre 0 e o máximo. A Charge não pode subir fora de um encontro.",
+            "inputs": {
+              "mode": { "title": "Mudança", "options": { "add": "Adicionar", "spend": "Gastar", "set": "Definir como" } },
+              "amount": { "title": "Quantidade" }
+            },
+            "outputs": { "value": { "title": "Charge atual" }, "changed": { "title": "Mudança real" } }
+          },
+          "clankery-use-action": {
+            "title": "Usar ação do Clankery",
+            "tooltip": "Abre a ação para o jogador do inventor, que ainda pode cancelar.",
+            "inputs": { "action": { "title": "Ação" } },
+            "outs": { "true": "Usou", "false": "Não usou" }
+          },
+          "clankery-roll-overdrive": {
+            "title": "Rolar teste de Overdrive",
+            "tooltip": "Pede um teste de Overdrive ao jogador do inventor e aplica o resultado.",
+            "outputs": { "gained": { "title": "Charge ganha" } }
+          }
+        },
+        "value": {
+          "clankery-get-charge": {
+            "title": "Obter Charge",
+            "tooltip": "A Charge do inventor. Tudo é 0 para qualquer outro alvo.",
+            "outputs": { "value": { "title": "Atual" }, "max": { "title": "Máximo" }, "missing": { "title": "Faltando" } }
+          }
+        }
+      }
+    }
+  }
+}

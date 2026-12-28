@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The branch itself instead of the merge commit that GitHub makes, and all of its history for the leak check.
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run validate
+      - name: Look for private data
+        if: ${{ !github.event.pull_request.head.repo.fork }}
+        run: node tools/leakcheck.mjs
+        env:
+          LEAK_TERMS: ${{ secrets.LEAK_TERMS }}
+      # Commits of a contributor carry their own name, so only the files are checked.
+      - name: Look for private data in the files of a fork
+        if: ${{ github.event.pull_request.head.repo.fork }}
+        run: node tools/leakcheck.mjs --files

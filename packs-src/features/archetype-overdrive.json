@@ -1,0 +1,115 @@
+{
+  "_id": "9OMIzSNzlk9UVh0B",
+  "_key": "!items!9OMIzSNzlk9UVh0B",
+  "type": "feat",
+  "name": "Overdrive (Multiclass)",
+  "img": "systems/pf2e/icons/features/classes/overdrive.webp",
+  "system": {
+    "slug": "archetype-overdrive",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.archetype-overdrive]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [
+      {
+        "key": "SpecialResource",
+        "slug": "clankery-charge",
+        "label": "CLANKERY.ItemText.Charge",
+        "max": 2,
+        "value": 0,
+        "renew": false
+      },
+      {
+        "key": "ActiveEffectLike",
+        "mode": "override",
+        "path": "flags.system.clankery.held",
+        "priority": 5,
+        "value": 0
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "strike-damage",
+        "slug": "overdrive",
+        "value": "@actor.system.resources.clankeryCharge.value + @actor.flags.system.clankery.held",
+        "hideIfDisabled": true,
+        "predicate": [
+          {
+            "or": [
+              {
+                "gte": [
+                  "{actor|system.resources.clankeryCharge.value}",
+                  1
+                ]
+              },
+              {
+                "gte": [
+                  "{actor|flags.system.clankery.held}",
+                  1
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "key": "GrantItem",
+        "flag": "fiddlingMovement",
+        "uuid": "Compendium.magnis-inventive-clankery.clankery-actions.Item.5kOPOEbFxIZVlm2r",
+        "predicate": [
+          "self:type:character"
+        ],
+        "reevaluateOnUpdate": true
+      },
+      {
+        "key": "RollOption",
+        "option": "self:effect:unstable-check-failure"
+      }
+    ],
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "category": "classfeature",
+    "level": {
+      "value": 2
+    },
+    "prerequisites": {
+      "value": [
+        {
+          "value": "Inventor Dedication"
+        }
+      ]
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "overdrive"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-features.Item.9OMIzSNzlk9UVh0B"
+  }
+}

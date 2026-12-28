@@ -1,0 +1,102 @@
+{
+  "CLANKERY": {
+    "Gauge": { "Charge": "Charge" },
+    "Cost": {
+      "One": "One action",
+      "Two": "Two actions",
+      "Three": "Three actions",
+      "Free": "Free action",
+      "Reaction": "Reaction"
+    },
+    "Kind": {
+      "feeds": "Feeds Charge",
+      "drains": "Drains Charge",
+      "shares": "Shares Charge",
+      "steady": "Leaves Charge alone"
+    },
+    "Area": {
+      "burst": "{distance}-foot burst",
+      "cone": "{distance}-foot cone",
+      "emanation": "{distance}-foot emanation",
+      "line": "{distance}-foot line"
+    },
+    "Console": {
+      "Title": "Charge console",
+      "Open": "Open the Charge console",
+      "Toggle": "Charge console",
+      "ToggleHint": "Opens or closes the Charge console of the selected inventor, or of your own.",
+      "NoInventor": "No inventor found. Select a token that has the Overdrive feature.",
+      "Less": "Remove 1 Charge",
+      "LessHint": "Manual correction: remove 1 Charge",
+      "More": "Add 1 Charge",
+      "MoreHint": "Manual correction: add 1 Charge",
+      "Strikes": "Strike damage",
+      "StrikesHint": "Added to each Strike now: 1 per Charge held.",
+      "StrikesHintAssumed": "Added to Strikes made as part of an unstable action: 1 per Charge you act as if holding.",
+      "Unstable": "Unstable damage",
+      "UnstableHint": "Added once to a damaging unstable action used now: 2 per Charge held, counted before you spend.",
+      "UnstableHintStrict": "Added once to a damaging unstable action used now: 2 per Charge left after you pay for it.",
+      "Checks": "{used} of {limit} Overdrive checks used this round",
+      "ChecksUnlimited": "{used} Overdrive checks used this round, no limit",
+      "OutOfCombat": "Not in an encounter. Charge builds only in one.",
+      "Assume": "Act as if holding",
+      "AssumeAmount": "Charge to act as if holding",
+      "AssumeHint": "For exploration. Choose 2 for a pre-charged innovation, or any amount after 10 minutes of building up. The gauge itself is not spent.",
+      "UpTo": "up to {amount}",
+      "Range": "{low} to {high}",
+      "NoCharge": "No Charge to spend",
+      "NoCheckLeft": "No Overdrive check left this round",
+      "WithoutCheck": "Works, but without an Overdrive check",
+      "Details": "Read {name}",
+      "Empty": "No Charge actions on this character yet. Add them from the Clankery compendiums.",
+      "UndoAction": "Undo {name}",
+      "UndoHint": "Gives back the Charge and what this module counts: Overdrive checks, reaction, mines, mortar and Unstable Redundancies. It also ends the Overdrive that the action lent to allies, and drops a Strike that still waits for its damage. Hit Points and other effects are not restored.",
+      "Companion": "Companion: {name}",
+      "NoCompanion": "not chosen",
+      "CompanionHint": "Choose which construct is your companion"
+    },
+    "Spend": {
+      "Amount": "Charge to spend",
+      "Left": "Charge left",
+      "LeftOf": "{left} of {max}",
+      "Area": "Area",
+      "Performer": "Who does it",
+      "Redundancies": "Use Unstable Redundancies: only 1 Charge leaves the gauge",
+      "Confirm": "Spend {amount}",
+      "Use": "Use it",
+      "Cancel": "Cancel"
+    },
+    "Card": {
+      "Spent": "Charge spent: {spent} of {held}",
+      "SaveDC": "{save} save, DC {dc}",
+      "BasicSaveDC": "Basic {save} save, DC {dc}",
+      "RollSave": "Roll save",
+      "RollAll": "Roll all",
+      "Apply": "Apply",
+      "Applied": "Applied",
+      "TargetGone": "Removed target",
+      "UnknownTarget": "Unknown creature"
+    },
+    "Sheet": {
+      "Use": "Use",
+      "Console": "Charge",
+      "Retool": "Retool"
+    },
+    "Workshop": {
+      "Title": "Clankery workshop",
+      "Open": "Open the workshop",
+      "Hint": "Choose how much the module does for each action, and set the table rulings.",
+      "Mode": { "off": "Off", "charge": "Charge", "full": "Full" },
+      "ModeHint": {
+        "off": "Posts the item card and leaves the rest to you.",
+        "charge": "Tracks Charge and posts a card with links. You roll.",
+        "full": "Also rolls damage, adds a save for each creature you target, and applies effects."
+      },
+      "SetAll": "Set all",
+      "Level": "level {level}",
+      "Rulings": "Table rulings",
+      "Save": "Save workshop",
+      "Saved": "Workshop saved."
+    }
+  }
+}

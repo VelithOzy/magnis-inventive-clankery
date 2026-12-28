@@ -1,0 +1,23 @@
+name: Ruling or idea
+description: You read a rule in another way, or you miss something
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        The choices made for unclear rules are in
+        [docs/RULINGS.md](https://github.com/VelithOzy/magnis-inventive-clankery/blob/main/docs/RULINGS.md). Please
+        describe rules in your own words and do not paste text from the rules product.
+  - type: textarea
+    id: request
+    attributes:
+      label: What should the module do?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?
+      description: For a ruling, please name the action and a situation where the difference matters.
+    validations:
+      required: true

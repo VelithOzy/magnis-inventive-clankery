@@ -1,0 +1,47 @@
+{
+  "_id": "vNCwOTTix9reBJsJ",
+  "_key": "!items!vNCwOTTix9reBJsJ",
+  "type": "effect",
+  "name": "Effect: Searing Restoration Immunity",
+  "img": "icons/magic/time/hourglass-tilted-gray.webp",
+  "system": {
+    "slug": "effect-searing-restoration-immunity",
+    "description": {
+      "value": "<p>@Localize[CLANKERY.Effect.searing-immunity]</p>"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "duration": {
+      "sustained": false,
+      "value": 10,
+      "unit": "minutes",
+      "expiry": "turn-start"
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-effects.Item.vNCwOTTix9reBJsJ"
+  }
+}

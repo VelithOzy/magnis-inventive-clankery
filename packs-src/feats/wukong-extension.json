@@ -1,0 +1,63 @@
+{
+  "_id": "ZLfOqfQRxdGXlGJQ",
+  "_key": "!items!ZLfOqfQRxdGXlGJQ",
+  "type": "feat",
+  "name": "Wukong Extension",
+  "img": "icons/weapons/staves/staff-simple.webp",
+  "system": {
+    "slug": "wukong-extension",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.wukong-extension]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "class",
+    "level": {
+      "value": 2
+    },
+    "prerequisites": {
+      "value": [
+        {
+          "value": "weapon innovation"
+        }
+      ]
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "uncommon",
+      "value": [
+        "inventor",
+        "manipulate",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "wukong-extension"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.ZLfOqfQRxdGXlGJQ"
+  }
+}

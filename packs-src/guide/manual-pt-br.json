@@ -1,0 +1,161 @@
+{
+  "_id": "wD50KYS2z3q25lLy",
+  "_key": "!journal!wD50KYS2z3q25lLy",
+  "name": "Manual do Clankery",
+  "pages": [
+    {
+      "_id": "9V1MxaLfRjoL1XWH",
+      "_key": "!journal.pages!wD50KYS2z3q25lLy.9V1MxaLfRjoL1XWH",
+      "name": "Primeiros passos",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Este módulo adiciona um inventor diferente ao Pathfinder 2e. Você guarda Charge, bate mais forte enquanto tem Charge e queima Charge em ações unstable. Não há testes simples, e nada trava a sua inovação.</p><h2>Criar um inventor novo</h2><ol><li>Arraste @UUID[Compendium.magnis-inventive-clankery.clankery-features.Item.MkmmF87chNK2ng6L] para a ficha de um personagem. Ele usa as inovações oficiais e pede que você escolha uma, como sempre.</li><li>Escolha os talentos de classe no compêndio Clankery Feats quando houver um com o nome que você quer. Para os outros, use os oficiais.</li><li>Abra o console de Charge pelo cabeçalho da ficha ou com a macro @UUID[Compendium.magnis-inventive-clankery.clankery-macros.Macro.kW4CILSFoHvNPpyE].</li></ol><h2>Converter um inventor que você já joga</h2><p>Clique em <strong>@Localize[CLANKERY.Sheet.Retool]</strong> no cabeçalho da ficha, ou selecione o token e execute @UUID[Compendium.magnis-inventive-clankery.clankery-macros.Macro.BXidGXYtyH2039FR]. Você vê uma lista do que muda antes de qualquer coisa acontecer. Sua inovação, as modificações dela, os espaços de talento e os níveis ficam como estão.</p><p>Os itens antigos ficam guardados no personagem, e @UUID[Compendium.magnis-inventive-clankery.clankery-macros.Macro.o8ec6kysncQ5YJAP] traz todos de volta.</p><h2>Inventores multiclasse</h2><p>Personagens com o arquétipo de inventor continuam com as regras oficiais. Se a sua mesa quiser Charge para eles também, arraste @UUID[Compendium.magnis-inventive-clankery.clankery-features.Item.9OMIzSNzlk9UVh0B] para a ficha. O máximo é sempre 2.</p>"
+      },
+      "sort": 100000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2"
+      }
+    },
+    {
+      "_id": "gWsvkVDzYFaIKJvQ",
+      "_key": "!journal.pages!wD50KYS2z3q25lLy.gWsvkVDzYFaIKJvQ",
+      "name": "O ciclo de Charge",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<ol><li><strong>Acumule.</strong> Ações de Overdrive, como @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.5kOPOEbFxIZVlm2r], terminam com um teste de Overdrive. Um sucesso dá 1 Charge. Um sucesso crítico também permite mais uma ação de Overdrive na rodada.</li><li><strong>Guarde.</strong> Cada Charge soma 1 de dano aos seus Strikes.</li><li><strong>Queime.</strong> Ações unstable, como @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.qVCfNKwZjdmVVZrS], gastam quanto você quiser. Os efeitos crescem com o que você gasta. Se a ação causa dano sem um Strike, ela também soma 2 de dano por Charge que você tinha.</li></ol><p>Você começa cada encontro com 0 e perde o que sobrar quando ele termina.</p><table><thead><tr><th>Nível</th><th>Máximo de Charge</th><th>Ações de Overdrive por rodada</th></tr></thead><tbody><tr><td>1 a 2</td><td>2</td><td>1, ou 2 depois de um sucesso crítico</td></tr><tr><td>3 a 6</td><td>3</td><td>1, ou 2 depois de um sucesso crítico</td></tr><tr><td>7 a 14</td><td>4</td><td>1, ou 2 depois de um sucesso crítico</td></tr><tr><td>15 a 20</td><td>5</td><td>2, ou 3 depois de um sucesso crítico</td></tr></tbody></table><h2>O que o módulo faz por você</h2><ul><li>Zera a Charge quando um encontro começa e quando ele termina.</li><li>Rola o teste de Overdrive depois de uma ação de Overdrive e soma a Charge.</li><li>Soma o bônus de dano aos seus Strikes e aos do seu construto.</li><li>Devolve a Charge que você emprestou com Overdrive Ally e corrige a Charge se você rolar de novo um teste com um Hero Point.</li><li>Guarda o estado de antes da sua última ação, para você desfazer pelo console. Isso devolve a Charge e os usos contados, e encerra o Overdrive que a ação emprestou a aliados. Não restaura Pontos de Vida nem outros efeitos.</li><li>Se você tiver mais de um construto, pergunta uma vez qual é o seu companheiro. O console tem um botão para mudar.</li></ul><p>Você sempre pode corrigir a Charge à mão, no console ou na ficha.</p>"
+      },
+      "sort": 200000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2"
+      }
+    },
+    {
+      "_id": "pAH1ITXisqmuE26E",
+      "_key": "!journal.pages!wD50KYS2z3q25lLy.pAH1ITXisqmuE26E",
+      "name": "Exploração",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Fora de encontros você não acumula Charge. Há duas outras formas de usar ações unstable:</p><ul><li><strong>Pré-carregado.</strong> Como atividade de exploração, uma vez por minuto você pode usar uma ação unstable como se tivesse 2 Charges.</li><li><strong>Descarga total.</strong> Depois de 10 minutos acumulando pressão, você pode usar na hora uma ação unstable como se tivesse qualquer número de Charges, até o seu máximo.</li></ul><p>No console, escolha o valor em <strong>@Localize[CLANKERY.Console.Assume]</strong> e depois use a ação. A sua Charge de verdade não muda. Se uma luta começar, você ainda começa com 0.</p>"
+      },
+      "sort": 300000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2"
+      }
+    },
+    {
+      "_id": "XasdNMYwyNZvjrjO",
+      "_key": "!journal.pages!wD50KYS2z3q25lLy.XasdNMYwyNZvjrjO",
+      "name": "Níveis de automação",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>O mestre escolhe quanto o módulo faz, ação por ação, na janela <strong>@Localize[CLANKERY.Workshop.Title]</strong>. Ela abre pelas configurações do módulo.</p><table><thead><tr><th>Nível</th><th>O que acontece</th></tr></thead><tbody><tr><td><strong>@Localize[CLANKERY.Workshop.Mode.off]</strong></td><td>@Localize[CLANKERY.Workshop.ModeHint.off]</td></tr><tr><td><strong>@Localize[CLANKERY.Workshop.Mode.charge]</strong></td><td>@Localize[CLANKERY.Workshop.ModeHint.charge]</td></tr><tr><td><strong>@Localize[CLANKERY.Workshop.Mode.full]</strong></td><td>@Localize[CLANKERY.Workshop.ModeHint.full]</td></tr></tbody></table><p>Nos níveis mais baixos, você pode arrastar à mão os efeitos do compêndio Clankery Effects. Na maioria deles, o contador é a Charge gasta. Clique nele para mudar o número.</p><p>Mudanças em criaturas que o jogador não controla passam pelo cliente do mestre, então é preciso ter um mestre conectado.</p><h2>Macros</h2><ul><li>@UUID[Compendium.magnis-inventive-clankery.clankery-macros.Macro.kW4CILSFoHvNPpyE] abre o console de Charge.</li><li>@UUID[Compendium.magnis-inventive-clankery.clankery-macros.Macro.TNV8CFooUL3NAS1L] usa uma ação. Edite a macro e troque o id para usar outra.</li><li>@UUID[Compendium.magnis-inventive-clankery.clankery-macros.Macro.BXidGXYtyH2039FR] e @UUID[Compendium.magnis-inventive-clankery.clankery-macros.Macro.o8ec6kysncQ5YJAP] convertem um personagem e desfazem a conversão.</li></ul>"
+      },
+      "sort": 400000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2"
+      }
+    },
+    {
+      "_id": "Q7mDPHIj40Kp72DS",
+      "_key": "!journal.pages!wD50KYS2z3q25lLy.Q7mDPHIj40Kp72DS",
+      "name": "Decisões de mesa",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Algumas situações podem ser lidas de mais de um jeito. O módulo faz o seguinte. Onde há uma configuração, o mestre pode mudar.</p><table><thead><tr><th>Pergunta</th><th>Padrão</th><th>Configuração</th></tr></thead><tbody><tr><td>O bônus de dano conta antes ou depois de pagar?</td><td>Antes.</td><td>@Localize[CLANKERY.Settings.strictOrder.Name]</td></tr><tr><td>Legendary Overdrive e um sucesso crítico podem dar uma terceira ação de Overdrive?</td><td>Sim.</td><td>@Localize[CLANKERY.Settings.hardCap.Name]</td></tr><tr><td>Deep Freeze é unstable?</td><td>Sim.</td><td>@Localize[CLANKERY.Settings.deepFreezeUnstable.Name]</td></tr><tr><td>O construto recebe o seu bônus de dano?</td><td>Sim.</td><td>@Localize[CLANKERY.Settings.shareWithConstruct.Name]</td></tr><tr><td>A ordem dentro de Duo Dragon Kick permite um teste de Overdrive?</td><td>Não.</td><td>@Localize[CLANKERY.Settings.duoDragonCheck.Name]</td></tr><tr><td>Dano persistente ou atrasado recebe o bônus de 2 por Charge?</td><td>Não. Isso vale para Oil Fire, Electrify Armor, minas e chão em chamas. A configuração muda só Oil Fire.</td><td>@Localize[CLANKERY.Settings.oilFireBonus.Name]</td></tr><tr><td>As minas grátis do dia exigem Charge?</td><td>Não.</td><td>@Localize[CLANKERY.Settings.strictMines.Name]</td></tr><tr><td>E se o dano tiver dois tipos?</td><td>O bônus vai para o primeiro tipo, uma única vez.</td><td></td></tr><tr><td>Um acerto crítico dobra o bônus?</td><td>Sim, como qualquer outro dano.</td><td></td></tr><tr><td>Um sucesso crítico no talento Charge dá mais uma ação de Overdrive?</td><td>Não. Ele dá 3 Charges.</td><td></td></tr><tr><td>Posso dar ordens ao construto sem ação de Overdrive sobrando?</td><td>Sim, mas sem o teste.</td><td></td></tr><tr><td>Overdrive Ally e Shared Overdrive são unstable?</td><td>Não, então Unstable Redundancies não funciona com eles.</td><td></td></tr><tr><td>Unstable Redundancies diminui o efeito?</td><td>Não. Só o custo muda.</td><td></td></tr><tr><td>E se eu rolar de novo um teste de Overdrive?</td><td>O primeiro resultado é desfeito, e vale o novo.</td><td></td></tr><tr><td>O bônus na CA de Geobukseon Retaliation impede o acerto que é o gatilho?</td><td>Não. A resistência vale contra ele.</td><td></td></tr></tbody></table>"
+      },
+      "sort": 500000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2"
+      }
+    },
+    {
+      "_id": "ki4MODB2eWAh5POC",
+      "_key": "!journal.pages!wD50KYS2z3q25lLy.ki4MODB2eWAh5POC",
+      "name": "Nós do Trigger Engine",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<p>Com o módulo Trigger Engine ativo, o editor de gatilhos de PF2e tem novos nós para Charge. Alguns gatilhos prontos vêm com o módulo, e você pode ligar cada um nesse editor.</p><h2>Eventos</h2><table><thead><tr><th>Nó</th><th>O que faz</th></tr></thead><tbody><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.event.clankery-charge-gained-event.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.event.clankery-charge-gained-event.tooltip]</td></tr><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.event.clankery-charge-spent-event.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.event.clankery-charge-spent-event.tooltip]</td></tr><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.event.clankery-overdrive-started-event.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.event.clankery-overdrive-started-event.tooltip]</td></tr><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.event.clankery-overdrive-ended-event.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.event.clankery-overdrive-ended-event.tooltip]</td></tr><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.event.clankery-overdrive-check-event.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.event.clankery-overdrive-check-event.tooltip]</td></tr><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.event.clankery-unstable-used-event.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.event.clankery-unstable-used-event.tooltip]</td></tr></tbody></table><h2>Condições</h2><table><thead><tr><th>Nó</th><th>O que faz</th></tr></thead><tbody><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.condition.clankery-has-charge.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.condition.clankery-has-charge.tooltip]</td></tr><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.condition.clankery-in-overdrive.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.condition.clankery-in-overdrive.tooltip]</td></tr><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.condition.clankery-can-overdrive.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.condition.clankery-can-overdrive.tooltip]</td></tr></tbody></table><h2>Ações</h2><table><thead><tr><th>Nó</th><th>O que faz</th></tr></thead><tbody><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.action.clankery-modify-charge.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.action.clankery-modify-charge.tooltip]</td></tr><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.action.clankery-use-action.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.action.clankery-use-action.tooltip]</td></tr><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.action.clankery-roll-overdrive.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.action.clankery-roll-overdrive.tooltip]</td></tr></tbody></table><h2>Valores</h2><table><thead><tr><th>Nó</th><th>O que faz</th></tr></thead><tbody><tr><td><strong>@Localize[trigger-engine.pf2e-trigger.node.value.clankery-get-charge.title]</strong></td><td>@Localize[trigger-engine.pf2e-trigger.node.value.clankery-get-charge.tooltip]</td></tr></tbody></table>"
+      },
+      "sort": 600000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.371",
+        "systemId": "pf2e",
+        "systemVersion": "8.7.2"
+      }
+    }
+  ],
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-guide.JournalEntry.wD50KYS2z3q25lLy"
+  }
+}

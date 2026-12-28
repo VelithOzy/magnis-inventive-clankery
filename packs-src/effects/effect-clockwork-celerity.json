@@ -1,0 +1,57 @@
+{
+  "_id": "GyEIpwGcN5umBxlb",
+  "_key": "!items!GyEIpwGcN5umBxlb",
+  "type": "effect",
+  "name": "Effect: Clockwork Celerity",
+  "img": "systems/pf2e/icons/conditions/quickened.webp",
+  "system": {
+    "slug": "effect-clockwork-celerity",
+    "description": {
+      "value": "<p>@Localize[CLANKERY.Effect.clockwork-celerity]</p>"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl",
+        "inMemoryOnly": true
+      }
+    ],
+    "duration": {
+      "sustained": false,
+      "value": 0,
+      "unit": "rounds",
+      "expiry": "turn-end"
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": null,
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "until": "turn"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-effects.Item.GyEIpwGcN5umBxlb"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_id": "TNV8CFooUL3NAS1L",
+  "_key": "!macros!TNV8CFooUL3NAS1L",
+  "name": "Use Clankery Action",
+  "type": "script",
+  "scope": "global",
+  "img": "icons/magic/fire/explosion-mushroom-nuke-orange.webp",
+  "command": "// Change \"explode\" to the action you want. To see all ids, run this in the console (F12):\n// Object.keys(game.modules.get(\"magnis-inventive-clankery\").api.CATALOG)\nconst ACTION = \"explode\";\n\nif (actor) await game.modules.get(\"magnis-inventive-clankery\").api.useAction(actor, ACTION);\nelse ui.notifications.warn(game.i18n.localize(\"CLANKERY.Retool.NoActor\"));",
+  "ownership": {
+    "default": 1
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-macros.Macro.TNV8CFooUL3NAS1L"
+  }
+}

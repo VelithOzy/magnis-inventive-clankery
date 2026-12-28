@@ -1,0 +1,22 @@
+{
+  "CLANKERY": {
+    "Retool": {
+      "NoActor": "Selecione antes o token do personagem.",
+      "Title": "Converter {name}",
+      "Confirm": "Converter",
+      "Cancel": "Cancelar",
+      "Changes": "Estes itens mudam para a versão com Charge:",
+      "Removes": "Estes não têm uso com Charge e são removidos:",
+      "Keeps": "A inovação, as modificações dela e todas as outras escolhas ficam como estão. O personagem guarda uma cópia dos itens oficiais, e a macro \"Restore Official Inventor\" traz todos de volta.",
+      "Done": "{name} agora usa Charge.",
+      "Nothing": "{name} não tem a classe oficial de inventor, ou já usa Charge.",
+      "Failed": "A troca dos itens de {name} falhou. Recarregue o jogo e confira a ficha antes de tentar de novo. O console (F12) mostra o erro.",
+      "NotRetooled": "{name} não tem nenhum item com Charge que possa voltar à versão oficial.",
+      "RestoreTitle": "Restaurar {name}",
+      "RestoreConfirm": "Restaurar",
+      "RestoreChanges": "Estes itens voltam à versão oficial, e as ações que só existem com Charge são removidas:",
+      "Restored": "{name} tem de novo os itens oficiais de inventor.",
+      "Stay": "Estes talentos não têm versão oficial e continuam no personagem: {feats}."
+    }
+  }
+}

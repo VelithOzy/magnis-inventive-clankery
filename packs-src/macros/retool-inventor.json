@@ -1,0 +1,19 @@
+{
+  "_id": "BXidGXYtyH2039FR",
+  "_key": "!macros!BXidGXYtyH2039FR",
+  "name": "Retool Selected Inventor",
+  "type": "script",
+  "scope": "global",
+  "img": "icons/tools/hand/wrench-iron-grey.webp",
+  "command": "if (actor) await game.modules.get(\"magnis-inventive-clankery\").api.retool(actor);\nelse ui.notifications.warn(game.i18n.localize(\"CLANKERY.Retool.NoActor\"));",
+  "ownership": {
+    "default": 1
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-macros.Macro.BXidGXYtyH2039FR"
+  }
+}

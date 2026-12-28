@@ -1,0 +1,67 @@
+{
+  "CLANKERY": {
+    "Strikes": {
+      "Field": {
+        "attack": "Attack",
+        "penalty": "Multiple attack penalty",
+        "companionAttack": "Construct's attack",
+        "maneuver": "Maneuver",
+        "actions": "Actions you spend"
+      },
+      "Penalty": {
+        "0": "First attack this turn",
+        "1": "Second attack",
+        "2": "Third attack or later"
+      },
+      "PenaltyHint": "Hide and Sneak ignore it.",
+      "Usage": {
+        "melee": "melee",
+        "thrown": "thrown",
+        "ranged": "ranged"
+      },
+      "NoAttack": "{name}: no attack that fits is ready. Draw or equip the weapon first.",
+      "NoTarget": "You had no target, so the result is unknown. Did the attack hit?",
+      "Bonus": "Strike damage from Charge",
+      "ItemBonus": "Item bonus from the critical success",
+      "SecretBonus": "Kinetic Maneuver, secret check",
+      "ExtraDice": "Extra weapon dice",
+      "Reach": "Reach",
+      "SpeedPenalty": "Speed penalty",
+      "Poison": "Persistent poison",
+      "OnHit": "On a hit",
+      "Disrupts": "Disrupts the triggering action",
+      "DamageOnly": "Deals its damage only",
+      "Command": {
+        "Gets": "Your construct gets",
+        "Actions": "{actions} actions this turn",
+        "Bonus": "Bonus to the Overdrive check",
+        "Spend": {
+          "1": "1 action",
+          "2": "2 actions"
+        },
+        "Body": "Roll the Overdrive check before the construct acts. Its Strikes then count the new Charge.",
+        "Open": "Open its sheet"
+      },
+      "Duo": {
+        "Far": "Longer Leap",
+        "High": "Or higher Leap",
+        "TargetHint": "To kick two creatures, target yours first and the construct's second.",
+        "Body": "Move both tokens in the same direction. Each Strike comes at the start or at the end of its Leap. The construct has no more actions this turn.",
+        "Combined": "Both kicks hit the same creature. Apply this roll in place of the two separate ones."
+      },
+      "DualForm": {
+        "Way": "Change of form",
+        "Cost": {
+          "0": "Interact, one of two",
+          "2": "One Interact",
+          "4": "Free action"
+        },
+        "Body": {
+          "0": "The weapon changes form after the second Interact. Until then it does not work.",
+          "2": "The weapon changes form with this one Interact. Equip its other form on your sheet.",
+          "4": "The weapon changes form at once. Equip its other form on your sheet."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,605 @@
+[
+  {
+    "id": "jcP68TyOFkzw449d",
+    "name": "Announce full Charge",
+    "description": "When an inventor reaches their maximum Charge, posts a message in chat.",
+    "folder": "Magni's Inventive Clankery",
+    "tags": [
+      "inventor",
+      "clankery"
+    ],
+    "priority": 0,
+    "nodes": [
+      {
+        "id": "ycs9suuynwYRHShw",
+        "type": "clankery-charge-gained-event",
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "outs": {
+          "out": {
+            "connection": "55aJtd0myaWLbuzQ:ins:in"
+          }
+        }
+      },
+      {
+        "id": "55aJtd0myaWLbuzQ",
+        "type": "compare-numbers",
+        "position": {
+          "x": 420,
+          "y": 100
+        },
+        "inputs": {
+          "a": {
+            "connection": "ycs9suuynwYRHShw:outputs:value"
+          },
+          "compare": {
+            "value": "eq"
+          },
+          "b": {
+            "connection": "ycs9suuynwYRHShw:outputs:max"
+          }
+        },
+        "outs": {
+          "true": {
+            "connection": "ipjVbCI7JBKkDY5J:ins:in"
+          }
+        }
+      },
+      {
+        "id": "ipjVbCI7JBKkDY5J",
+        "type": "create-message",
+        "position": {
+          "x": 740,
+          "y": 100
+        },
+        "state": "localization",
+        "inputs": {
+          "localization": {
+            "value": "CLANKERY.Integrations.Trigger.FullCharge"
+          },
+          "speaker": {
+            "connection": "ycs9suuynwYRHShw:outputs:target"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "YWPAxyJ2VZTJdpto",
+    "name": "Offer Fiddling Movement at zero Charge",
+    "description": "When an unstable action spends the last Charge on the inventor's own turn, and they can still take an Overdrive action this round, asks the player whether to use Fiddling Movement.",
+    "folder": "Magni's Inventive Clankery",
+    "tags": [
+      "inventor",
+      "clankery"
+    ],
+    "priority": 0,
+    "nodes": [
+      {
+        "id": "ZRK9llHXP7saK1yV",
+        "type": "clankery-unstable-used-event",
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "inputs": {
+          "action": {
+            "value": "any"
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "Q1bQz4zEXDnkYP6R:ins:in"
+          }
+        }
+      },
+      {
+        "id": "Q1QrdvGCYDX0w5C5",
+        "type": "current-combatant",
+        "position": {
+          "x": 100,
+          "y": 320
+        }
+      },
+      {
+        "id": "Q1bQz4zEXDnkYP6R",
+        "type": "actors-match",
+        "position": {
+          "x": 420,
+          "y": 100
+        },
+        "inputs": {
+          "a": {
+            "connection": "ZRK9llHXP7saK1yV:outputs:target"
+          },
+          "b": {
+            "connection": "Q1QrdvGCYDX0w5C5:outputs:combatant"
+          }
+        },
+        "outs": {
+          "true": {
+            "connection": "ZUXgrEjSbs5KjcGt:ins:in"
+          }
+        }
+      },
+      {
+        "id": "ZUXgrEjSbs5KjcGt",
+        "type": "clankery-has-charge",
+        "position": {
+          "x": 740,
+          "y": 100
+        },
+        "state": "split",
+        "inputs": {
+          "target": {
+            "connection": "ZRK9llHXP7saK1yV:outputs:target"
+          },
+          "compare": {
+            "value": "eq"
+          },
+          "amount": {
+            "value": 0
+          }
+        },
+        "outs": {
+          "true": {
+            "connection": "YAC8qqrN8n92dlYC:ins:in"
+          }
+        }
+      },
+      {
+        "id": "YAC8qqrN8n92dlYC",
+        "type": "clankery-can-overdrive",
+        "position": {
+          "x": 1060,
+          "y": 100
+        },
+        "state": "split",
+        "inputs": {
+          "target": {
+            "connection": "ZRK9llHXP7saK1yV:outputs:target"
+          }
+        },
+        "outs": {
+          "true": {
+            "connection": "8x1MQjhbymxjuvR6:ins:in"
+          }
+        }
+      },
+      {
+        "id": "8x1MQjhbymxjuvR6",
+        "type": "await-confirm",
+        "position": {
+          "x": 1380,
+          "y": 100
+        },
+        "state": "localization",
+        "inputs": {
+          "title": {
+            "value": "CLANKERY.Integrations.Trigger.OfferTitle"
+          },
+          "user": {
+            "connection": "ZRK9llHXP7saK1yV:outputs:target"
+          },
+          "timeout": {
+            "value": 30
+          },
+          "localization": {
+            "value": "CLANKERY.Integrations.Trigger.OfferText"
+          }
+        },
+        "outs": {
+          "true": {
+            "connection": "DxHM9ro1nXoJ8OtY:ins:in"
+          }
+        }
+      },
+      {
+        "id": "DxHM9ro1nXoJ8OtY",
+        "type": "clankery-use-action",
+        "position": {
+          "x": 1700,
+          "y": 100
+        },
+        "inputs": {
+          "target": {
+            "connection": "ZRK9llHXP7saK1yV:outputs:target"
+          },
+          "action": {
+            "value": "fiddling-movement"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "CW3Cpa8NMnFsERAk",
+    "name": "Warn about a frightful aura",
+    "description": "When an inventor with Charge and Explosive Leap enters the Frightful Presence aura of an enemy, posts a reminder that they can leap out.",
+    "folder": "Magni's Inventive Clankery",
+    "tags": [
+      "inventor",
+      "clankery"
+    ],
+    "priority": 0,
+    "nodes": [
+      {
+        "id": "XTt1b9RPQnXh06yB",
+        "type": "aura-enter-event",
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "inputs": {
+          "slug": {
+            "value": "frightful-presence"
+          },
+          "affects": {
+            "value": "enemies"
+          },
+          "when": {
+            "value": "always"
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "fuEDDBENPLR7PdDW:ins:in"
+          }
+        }
+      },
+      {
+        "id": "fuEDDBENPLR7PdDW",
+        "type": "has-item-slug",
+        "position": {
+          "x": 420,
+          "y": 100
+        },
+        "state": "split",
+        "inputs": {
+          "target": {
+            "connection": "XTt1b9RPQnXh06yB:outputs:target"
+          },
+          "slug": {
+            "value": "explosive-leap"
+          }
+        },
+        "outs": {
+          "true": {
+            "connection": "GDtMCqBugtEBaOFi:ins:in"
+          }
+        }
+      },
+      {
+        "id": "GDtMCqBugtEBaOFi",
+        "type": "clankery-has-charge",
+        "position": {
+          "x": 740,
+          "y": 100
+        },
+        "state": "split",
+        "inputs": {
+          "target": {
+            "connection": "XTt1b9RPQnXh06yB:outputs:target"
+          },
+          "compare": {
+            "value": "gte"
+          },
+          "amount": {
+            "value": 1
+          }
+        },
+        "outs": {
+          "true": {
+            "connection": "ngIh7bSDSlgNGBQL:ins:in"
+          }
+        }
+      },
+      {
+        "id": "ngIh7bSDSlgNGBQL",
+        "type": "create-message",
+        "position": {
+          "x": 1060,
+          "y": 100
+        },
+        "state": "localization",
+        "inputs": {
+          "localization": {
+            "value": "CLANKERY.Integrations.Trigger.HostileAura"
+          },
+          "speaker": {
+            "connection": "XTt1b9RPQnXh06yB:outputs:target"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "zcgw6QzUo8SWCQ3o",
+    "name": "House rule: critical hits refund Charge",
+    "description": "House rule. When an inventor critically hits with their weapon innovation, they gain 1 Charge.",
+    "folder": "Magni's Inventive Clankery",
+    "tags": [
+      "inventor",
+      "clankery"
+    ],
+    "priority": 0,
+    "nodes": [
+      {
+        "id": "vvvDDuoD3M6StgsT",
+        "type": "attack-roll-event",
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "outs": {
+          "out": {
+            "connection": "Wx1CVZa4IdhgIKUj:ins:in"
+          }
+        }
+      },
+      {
+        "id": "Wx1CVZa4IdhgIKUj",
+        "type": "compare-outcomes",
+        "position": {
+          "x": 420,
+          "y": 100
+        },
+        "inputs": {
+          "a": {
+            "connection": "vvvDDuoD3M6StgsT:outputs:outcome"
+          },
+          "compare": {
+            "value": "eq"
+          },
+          "b": {
+            "value": "criticalSuccess"
+          }
+        },
+        "outs": {
+          "true": {
+            "connection": "CHKUWaopZYcIrtWD:ins:in"
+          }
+        }
+      },
+      {
+        "id": "CHKUWaopZYcIrtWD",
+        "type": "extract-actor",
+        "position": {
+          "x": 740,
+          "y": 100
+        },
+        "inputs": {
+          "input": {
+            "connection": "vvvDDuoD3M6StgsT:outputs:origin"
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "52oLPvWmJaHiAYYI:ins:in"
+          }
+        },
+        "custom": {
+          "outputs": {
+            "SGNgvvnWUlQuQON8": {
+              "id": "SGNgvvnWUlQuQON8",
+              "label": "Innovation ID",
+              "slug": "path",
+              "input": "flags.pf2e.innovationId",
+              "type": "text",
+              "isArray": false
+            }
+          }
+        }
+      },
+      {
+        "id": "52oLPvWmJaHiAYYI",
+        "type": "extract-item",
+        "position": {
+          "x": 1060,
+          "y": 100
+        },
+        "inputs": {
+          "input": {
+            "connection": "vvvDDuoD3M6StgsT:outputs:item"
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "IWbCw7w0VE7Ilges:ins:in"
+          }
+        },
+        "custom": {
+          "outputs": {
+            "V1DKweNzaYyRB0jv": {
+              "id": "V1DKweNzaYyRB0jv",
+              "label": "Weapon ID",
+              "slug": "path",
+              "input": "id",
+              "type": "text",
+              "isArray": false
+            }
+          }
+        }
+      },
+      {
+        "id": "IWbCw7w0VE7Ilges",
+        "type": "texts-match",
+        "position": {
+          "x": 1380,
+          "y": 100
+        },
+        "inputs": {
+          "a": {
+            "connection": "CHKUWaopZYcIrtWD:outputs:SGNgvvnWUlQuQON8"
+          },
+          "b": {
+            "connection": "52oLPvWmJaHiAYYI:outputs:V1DKweNzaYyRB0jv"
+          }
+        },
+        "outs": {
+          "true": {
+            "connection": "aY0frntAYwxBELPL:ins:in"
+          }
+        }
+      },
+      {
+        "id": "aY0frntAYwxBELPL",
+        "type": "clankery-modify-charge",
+        "position": {
+          "x": 1700,
+          "y": 100
+        },
+        "inputs": {
+          "target": {
+            "connection": "vvvDDuoD3M6StgsT:outputs:origin"
+          },
+          "mode": {
+            "value": "add"
+          },
+          "amount": {
+            "value": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "5hBN4OqeU7M7hY5v",
+    "name": "Remind about Charge after the encounter",
+    "description": "When an inventor's Overdrive ends because the encounter is over, reminds them how unstable actions work outside encounters.",
+    "folder": "Magni's Inventive Clankery",
+    "tags": [
+      "inventor",
+      "clankery"
+    ],
+    "priority": 0,
+    "nodes": [
+      {
+        "id": "afKwJzBouhs1kmQL",
+        "type": "clankery-overdrive-ended-event",
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "outs": {
+          "out": {
+            "connection": "O4ejNMTeIKzMJM4G:ins:in"
+          }
+        }
+      },
+      {
+        "id": "O4ejNMTeIKzMJM4G",
+        "type": "in-combat",
+        "position": {
+          "x": 420,
+          "y": 100
+        },
+        "state": "split",
+        "inputs": {
+          "target": {
+            "connection": "afKwJzBouhs1kmQL:outputs:target"
+          }
+        },
+        "outs": {
+          "false": {
+            "connection": "ITmB4LpCAm6pgP13:ins:in"
+          }
+        }
+      },
+      {
+        "id": "ITmB4LpCAm6pgP13",
+        "type": "create-message",
+        "position": {
+          "x": 740,
+          "y": 100
+        },
+        "state": "localization",
+        "inputs": {
+          "localization": {
+            "value": "CLANKERY.Integrations.Trigger.EncounterEnd"
+          },
+          "speaker": {
+            "connection": "afKwJzBouhs1kmQL:outputs:target"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "pTUYNXBj3OaE7zIF",
+    "name": "Ping the inventor when Overdrive starts",
+    "description": "When an inventor enters Overdrive, pings their token for everyone on the scene.",
+    "folder": "Magni's Inventive Clankery",
+    "tags": [
+      "inventor",
+      "clankery"
+    ],
+    "priority": 0,
+    "nodes": [
+      {
+        "id": "0055b32QZpnNtPOv",
+        "type": "clankery-overdrive-started-event",
+        "position": {
+          "x": 100,
+          "y": 100
+        },
+        "outs": {
+          "out": {
+            "connection": "Fj9xjDp1saOq4FLn:ins:in"
+          }
+        }
+      },
+      {
+        "id": "Fj9xjDp1saOq4FLn",
+        "type": "extract-token",
+        "position": {
+          "x": 420,
+          "y": 100
+        },
+        "inputs": {
+          "input": {
+            "connection": "0055b32QZpnNtPOv:outputs:target"
+          }
+        },
+        "outs": {
+          "out": {
+            "connection": "OS2sEs1F6fI1jwf9:ins:in"
+          }
+        },
+        "custom": {
+          "outputs": {
+            "HBLsf2XRNWN3yxuh": {
+              "id": "HBLsf2XRNWN3yxuh",
+              "label": "Center",
+              "slug": "path",
+              "input": "object.center",
+              "type": "point",
+              "isArray": false
+            }
+          }
+        }
+      },
+      {
+        "id": "OS2sEs1F6fI1jwf9",
+        "type": "ping-scene",
+        "position": {
+          "x": 740,
+          "y": 100
+        },
+        "inputs": {
+          "position": {
+            "connection": "Fj9xjDp1saOq4FLn:outputs:HBLsf2XRNWN3yxuh"
+          },
+          "all": {
+            "value": true
+          },
+          "instances": {
+            "value": 1
+          }
+        }
+      }
+    ]
+  }
+]

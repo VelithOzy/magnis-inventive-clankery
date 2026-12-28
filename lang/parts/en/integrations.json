@@ -1,0 +1,102 @@
+{
+  "CLANKERY": {
+    "Integrations": {
+      "Dailies": {
+        "Ally": "Ally {number}",
+        "None": "No one"
+      },
+      "Trigger": {
+        "FullCharge": "Charge is full. Any more would be lost, so this is the time for an unstable action.",
+        "OfferTitle": "Out of Charge",
+        "OfferText": "You spent your last Charge and can still take an Overdrive action this round. Use Fiddling Movement?",
+        "HostileAura": "That aura is trouble, and you have Charge to spare. Explosive Leap can get you out.",
+        "EncounterEnd": "The encounter is over and the Charge is gone. Until the next one, unstable actions need time to build up power first."
+      }
+    }
+  },
+  "trigger-engine": {
+    "pf2e-trigger": {
+      "tag": {
+        "clankery": { "title": "Inventive Clankery" }
+      },
+      "node": {
+        "event": {
+          "clankery-charge-gained-event": {
+            "title": "Charge Gained",
+            "tooltip": "Starts when an inventor gains Charge.",
+            "outputs": { "amount": { "title": "Amount Gained" }, "value": { "title": "Charge Now" }, "max": { "title": "Maximum Charge" } }
+          },
+          "clankery-charge-spent-event": {
+            "title": "Charge Spent",
+            "tooltip": "Starts when an inventor loses or spends Charge.",
+            "outputs": { "amount": { "title": "Amount Spent" }, "value": { "title": "Charge Now" }, "max": { "title": "Maximum Charge" } }
+          },
+          "clankery-overdrive-started-event": {
+            "title": "Overdrive Started",
+            "tooltip": "Starts when an inventor goes from no Charge to at least 1.",
+            "outputs": { "value": { "title": "Charge Now" }, "max": { "title": "Maximum Charge" } }
+          },
+          "clankery-overdrive-ended-event": {
+            "title": "Overdrive Ended",
+            "tooltip": "Starts when an inventor is left with no Charge."
+          },
+          "clankery-overdrive-check-event": {
+            "title": "Overdrive Check Rolled",
+            "tooltip": "Starts after an inventor rolls the check that can give Charge.",
+            "outputs": { "gained": { "title": "Charge Gained" }, "action": { "title": "Action" } }
+          },
+          "clankery-unstable-used-event": {
+            "title": "Unstable Action Used",
+            "tooltip": "Starts after an inventor finishes an unstable action.",
+            "inputs": { "action": { "title": "Action", "options": { "any": "Any unstable action" } } },
+            "outputs": { "action": { "title": "Action" }, "spent": { "title": "Charge Spent" }, "held": { "title": "Charge Held Before" } }
+          }
+        },
+        "condition": {
+          "clankery-has-charge": {
+            "title": "Has Charge",
+            "tooltip": "Compares the inventor's current Charge with a number. False for anyone else.",
+            "inputs": { "compare": { "title": "Charge Is" }, "amount": { "title": "Amount" } }
+          },
+          "clankery-in-overdrive": {
+            "title": "Is in Overdrive",
+            "tooltip": "True while the inventor has at least 1 Charge."
+          },
+          "clankery-can-overdrive": {
+            "title": "Can Overdrive",
+            "tooltip": "True while the inventor has an Overdrive action left this round. Always true outside encounters."
+          }
+        },
+        "action": {
+          "clankery-modify-charge": {
+            "title": "Modify Charge",
+            "tooltip": "Adds, spends or sets Charge, between 0 and the maximum. Charge cannot go up outside an encounter.",
+            "inputs": {
+              "mode": { "title": "Change", "options": { "add": "Add", "spend": "Spend", "set": "Set to" } },
+              "amount": { "title": "Amount" }
+            },
+            "outputs": { "value": { "title": "Charge Now" }, "changed": { "title": "Real Change" } }
+          },
+          "clankery-use-action": {
+            "title": "Use Clankery Action",
+            "tooltip": "Opens the action for the inventor's player, who can still cancel it.",
+            "inputs": { "action": { "title": "Action" } },
+            "outs": { "true": "Used", "false": "Not used" }
+          },
+          "clankery-roll-overdrive": {
+            "title": "Roll Overdrive Check",
+            "tooltip": "Asks the inventor's player for an Overdrive check and applies its result.",
+            "outputs": { "gained": { "title": "Charge Gained" } }
+          }
+        },
+        "value": {
+          "clankery-get-charge": {
+            "title": "Get Charge",
+            "tooltip": "The inventor's Charge. Everything is 0 for anyone else.",
+            "outputs": { "value": { "title": "Current" }, "max": { "title": "Maximum" }, "missing": { "title": "Missing" } }
+          }
+        }
+      }
+    }
+  }
+}

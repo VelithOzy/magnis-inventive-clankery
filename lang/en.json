@@ -1,0 +1,650 @@
+{
+  "CLANKERY": {
+    "Area": {
+      "Target": "Target",
+      "Damage": "Damage",
+      "Healing": "Healing",
+      "Persistent": "{formula} persistent {type}",
+      "Feet": "{feet} feet",
+      "HitPoints": "{amount} HP",
+      "UseTargets": "Use my targets",
+      "NoTargets": "Target the creatures in the area first.",
+      "NoSave": "{name} has no {save} save.",
+      "NoDamageRoll": "The damage roll of this card is gone. Apply the damage by hand.",
+      "EndGrab": "the grab ends",
+      "SpeedPenalty": "-{feet} feet to all Speeds for 1 round",
+      "ConditionRound": "{name} for 1 round",
+      "ConditionTurn": "{name} until the end of its next turn",
+      "Push": "pushed {feet} feet",
+      "MortarCentre": "If the light mortar is your innovation, the area starts from the mortar, and you may leave your own space out of it.",
+      "Gigavolt": "Gigavolt: when the line meets a solid barrier, it can bounce at an angle you choose until its full length is used. It hits each creature once.",
+      "GigavoltCone": "The line can end in a cone at the first barrier:",
+      "ConeLength": "Gigavolt cone",
+      "ConeLengthHint": "Feet of line left at the first barrier, to turn into a cone. It needs {charge} Charges spent. Leave 0 for no cone.",
+      "GroundFire": "The area is difficult terrain until the start of your next turn. A creature that moves through it rolls a save:",
+      "LeapDistance": "Jump up to",
+      "LeapFall": "Move the token yourself, in any direction. Without solid ground at the end, you fall after your next action or at the end of your turn.",
+      "NoHealingTarget": "{name} found nobody to heal. Target a living creature next to you that was not healed by it in the last 10 minutes.",
+      "HealingApplied": "Already applied to {name}.",
+      "SearingImmunity": "The creature cannot benefit from this action again for 10 minutes.",
+      "BleedCheck": "If it has persistent bleed, it can try one flat check at once to end it:",
+      "RollBleed": "Flat check against bleed: {name}",
+      "NothingToRepair": "{name}: your innovation is not damaged.",
+      "RepairTitle": "{name}: Repair",
+      "RepairDC": "Repair DC",
+      "RepairDCHint": "The GM can set another DC.",
+      "RepairResults": "Success restores {success} HP and a critical success {crit} HP. A critical failure deals {damage} damage to the innovation, less its Hardness.",
+      "RepairDamage": "Critical failure: damage to {name} before Hardness",
+      "Repaired": "{name} regains {amount} HP.",
+      "RepairDamaged": "{name} takes {amount} damage.",
+      "RepairNothing": "{name} stays as it was.",
+      "burst": "{distance}-foot burst",
+      "cone": "{distance}-foot cone",
+      "emanation": "{distance}-foot emanation",
+      "line": "{distance}-foot line"
+    },
+    "Settings": {
+      "automation": {
+        "Name": "Automation levels",
+        "Hint": "How much the module does for each action."
+      },
+      "autoRetool": {
+        "Name": "Retool new inventors",
+        "Hint": "When an official inventor enters the world, offers to change it to the Charge version. Official feats added later to an inventor with Charge are changed without asking."
+      },
+      "hardCap": {
+        "Name": "At most two Overdrive checks per round",
+        "Hint": "Table ruling: Legendary Overdrive and a critical success do not add up to a third Overdrive action in the same round."
+      },
+      "strictOrder": {
+        "Name": "Pay before counting the bonus",
+        "Hint": "Table ruling: the bonus damage of an unstable action counts only the Charge left after paying for it. When off, it counts the Charge held when the action is declared."
+      },
+      "duoDragonCheck": {
+        "Name": "Overdrive check in Duo Dragon Kick",
+        "Hint": "Table ruling: commanding the construct as part of Duo Dragon Kick also allows an Overdrive check."
+      },
+      "shareWithConstruct": {
+        "Name": "Construct shares Overdrive",
+        "Hint": "The construct companion adds the inventor's Charge to its Strike damage."
+      },
+      "deepFreezeUnstable": {
+        "Name": "Deep Freeze is unstable",
+        "Hint": "Treat Deep Freeze as an unstable action, so it adds the unstable bonus damage and works with Unstable Redundancies."
+      },
+      "oilFireBonus": {
+        "Name": "Oil Fire gets the unstable bonus",
+        "Hint": "Table ruling: the persistent fire damage of Oil Fire also gets 2 damage per Charge held, on every result that burns the creature."
+      },
+      "strictMines": {
+        "Name": "Free sea mines need Charge",
+        "Hint": "Table ruling: the free mines of Xidao Sea Mine Drop can be placed only while you hold at least 1 Charge. They still cost none."
+      },
+      "turnPrompts": {
+        "Name": "Turn start prompts",
+        "Hint": "Offer free actions such as Clockwork Celerity to the player when their turn starts."
+      },
+      "consoleOpen": {
+        "Name": "Open the Charge console on its own",
+        "Hint": "Show the console when an encounter starts or your turn begins."
+      },
+      "consolePosition": {
+        "Name": "Console position",
+        "Hint": "Where the Charge console was last placed."
+      },
+      "motion": {
+        "Name": "Animations",
+        "Hint": "Animate the Charge gauge. The reduced motion preference of your system is always respected."
+      },
+      "sheetGauge": {
+        "Name": "Charge gauge on the sheet",
+        "Hint": "Show a small gauge beside Charge, under Resources in the sidebar of the sheet."
+      }
+    },
+    "GM": {
+      "None": "This needs a GM to be connected.",
+      "Failed": "The GM's client did not apply the change. Ask them to make it by hand."
+    },
+    "Requirements": {
+      "NoResource": "{name} has no Charge. Retool the inventor first.",
+      "OnlyUnstable": "Only unstable actions can be used this way, and {name} is not one.",
+      "Innovation": "{name} needs this innovation: {list}.",
+      "Charge": "{name} needs more Charge: at least {min}. You have {held}.",
+      "FullCharge": "This needs full Charge. You have {held} of {max}.",
+      "GrabbedFoe": "Target a creature that is grabbed or restrained.",
+      "NoCompanion": "Your construct companion was not found. Give its player ownership of the companion's actor.",
+      "CompanionAdjacent": "{name} must be adjacent to you.",
+      "OffensiveBoost": "This needs the Offensive Boost modification.",
+      "WearInnovation": "You must be wearing your armor innovation."
+    },
+    "Companion": {
+      "Title": "Construct companion",
+      "Hint": "Which of these constructs is the companion of {name}? You can change it later in the Charge console."
+    },
+    "Innovation": {
+      "armor": "Armor",
+      "weapon": "Weapon",
+      "construct": "Construct",
+      "mortar": "Light mortar"
+    },
+    "Overdrive": {
+      "CheckTitle": "{name}: Overdrive check"
+    },
+    "Use": {
+      "NotEnough": "Not enough Charge for {name}. You have {held}.",
+      "NotOwner": "You do not control {name}.",
+      "Failed": "{name} could not be completed. The Charge it spent was returned. See the browser console (F12) for details.",
+      "Busy": "Finish {name} first."
+    },
+    "Effect": {
+      "overdrive": "You add your Charge to the damage of your Strikes. The counter shows your Charge.",
+      "companion-overdrive": "This construct adds its inventor's Charge to the damage of its Strikes.",
+      "ally-overdrive": "An inventor lent you Charge. Your Strikes deal that much more damage. When this ends, the inventor regains all of it except one.",
+      "shared-overdrive": "An inventor shares Charge with you until the encounter ends. Your Strikes deal that much more damage. When a Strike of yours deals damage, the inventor gains 1 Charge at the start of their next turn.",
+      "strike": "The Charge spent on this Strike still counts for its damage. This ends when the damage is rolled.",
+      "speed-penalty": "Your Speeds are reduced.",
+      "condition": "You have this condition until the effect ends.",
+      "clockwork-celerity": "You are quickened this turn. The extra action is only good for Fiddling Movement or the Overdrive action of your own innovation.",
+      "siege-celerity": "You are quickened this turn. The extra action is only good for loading or Launching your light mortar.",
+      "electrify-armor": "A creature that touches you, or hits you with an unarmed attack or a melee weapon without reach, takes electricity damage. This ends early if you take the armor off.",
+      "geobukseon-retaliation": "You have a bonus to AC and resistance to physical damage.",
+      "searing-immunity": "You cannot benefit from Searing Restoration until this ends.",
+      "aid-prepared": "You are ready to Aid this ally with your gadgets."
+    },
+    "Integrations": {
+      "Dailies": {
+        "Ally": "Ally {number}",
+        "None": "No one"
+      },
+      "Trigger": {
+        "FullCharge": "Charge is full. Any more would be lost, so this is the time for an unstable action.",
+        "OfferTitle": "Out of Charge",
+        "OfferText": "You spent your last Charge and can still take an Overdrive action this round. Use Fiddling Movement?",
+        "HostileAura": "That aura is trouble, and you have Charge to spare. Explosive Leap can get you out.",
+        "EncounterEnd": "The encounter is over and the Charge is gone. Until the next one, unstable actions need time to build up power first."
+      }
+    },
+    "Item": {
+      "inventor": "<p>You build machines that are always one good push away from greatness, and you keep pushing. This version of the inventor runs on <strong>Charge</strong>. Overdrive actions build it, unstable actions burn it, and holding on to it makes your Strikes hit harder.</p><p>Your innovation, its modifications and all other class features are the official ones. Only Overdrive, Explode and the feats that depend on them change. The Clankery compendiums have the new versions of those feats.</p>",
+      "overdrive": "<p>Your gear stores the energy it is fed as Charge. You start each encounter with no Charge, and what is left is gone when the encounter ends. You can hold 2 Charges, 3 from level 3, 4 from level 7 and 5 from level 15. While you hold at least 1 Charge, you are in Overdrive.</p><p><strong>Damage</strong> Each Charge you hold adds 1 damage to your Strikes. If an unstable action deals damage without a Strike, it gets 2 damage per Charge held instead, one time only. Count the Charges you had before paying for the action.</p><p><strong>Overdrive check</strong> When you finish an action with the overdrive trait, roll Crafting against the standard DC for your level: @Check[crafting|dc:@self.level].</p><ul><li><strong>Critical success</strong> You gain 1 Charge, and you can use one more Overdrive action this round.</li><li><strong>Success</strong> You gain 1 Charge.</li><li><strong>Failure</strong> Nothing happens.</li></ul><p><strong>Limit</strong> You can use one Overdrive action per round, counted from the start of your turn to the start of the next one. Several critical successes in the same round still give only one more.</p><p><strong>Actions</strong> Everyone learns @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.5kOPOEbFxIZVlm2r]. Your innovation adds its own: @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.FiOGfYZur1DdScqk] for armor, @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.bj95TKsfx0vN8xlO] for a weapon, @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.L3aj6HX7mRGP4jAS] for a construct, or @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.a0MkOav20oh52Zbf] for a light mortar.</p>",
+      "explode-feature": "<p>You know how to let your innovation blow off its Charge on purpose. You learn @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.qVCfNKwZjdmVVZrS], and feats can teach you more actions with the unstable trait.</p><p><strong>Unstable actions</strong> You need at least 1 Charge to use one. Choose how many Charges to spend, from the minimum of the action up to all you hold. The effects grow with that number, and the Charges leave once the action is resolved. There is no flat check, and nothing locks you out afterwards.</p><p><strong>Outside encounters</strong> You cannot build Charge, but your innovation can still be unstable:</p><ul><li>Keep it warm as an exploration activity. Once per minute you can use an unstable action as if you held 2 Charges.</li><li>Build up pressure for 10 minutes. At the end, use one unstable action right away as if you held as many Charges as you want, up to your maximum.</li></ul>",
+      "expert-overdrive": "<p>You become an expert in Crafting, and you can hold up to 3 Charges.</p>",
+      "master-overdrive": "<p>You become a master in Crafting, and you can hold up to 4 Charges.</p>",
+      "legendary-overdrive": "<p>You become legendary in Crafting, and you can hold up to 5 Charges.</p><p>You can also use one more Overdrive action each round: two, or three after a critical success on an Overdrive check.</p>",
+      "archetype-overdrive": "<p>Optional rule for characters with the inventor archetype. Ask your GM before you add it.</p><p>You store Charge as an inventor does, but never more than 2, whatever your level. You start each encounter with no Charge and lose what is left at the end. Each Charge you hold adds 1 damage to your Strikes.</p><p>You learn @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.5kOPOEbFxIZVlm2r] and can use one Overdrive action per round. Each one ends with an Overdrive check, @Check[crafting|dc:@self.level]: 1 Charge on a success, and also one more Overdrive action this round on a critical success.</p><p>Your unstable actions now spend Charge and need no flat check. Use the versions from the Clankery compendiums.</p>",
+      "fiddling-movement": "<p>You @UUID[Compendium.pf2e.actionspf2e.Item.Bcxarzksqt9ezrs6] while you tighten, wind and tune your gear. The whole movement counts as handling objects, so anything that reacts to a manipulate action can react at any point of it.</p><p>Then make an Overdrive check: @Check[crafting|dc:@self.level].</p>",
+      "kinetic-maneuver": "<p>You put the force of your armor into a trick of the body, and the armor drinks back what is left over. Use one of these actions, with your multiple attack penalty as usual:</p><ul><li>@UUID[Compendium.pf2e.actionspf2e.Item.Dt6B1slsBy8ipJu9]</li><li>@UUID[Compendium.pf2e.actionspf2e.Item.PMbdMWc2QroouFGD]</li><li>@UUID[Compendium.pf2e.actionspf2e.Item.lOE4yjUnETTdaf2T]</li><li>@UUID[Compendium.pf2e.actionspf2e.Item.7blmbDrQFNfdT731]</li><li>@UUID[Compendium.pf2e.actionspf2e.Item.ge56Lu1xXVFYUnLP]</li><li>@UUID[Compendium.pf2e.actionspf2e.Item.XMcnh4cSI32tljXa]</li><li>@UUID[Compendium.pf2e.actionspf2e.Item.VMozDqMMuK5kpoX4]</li></ul><p>Then make an Overdrive check: @Check[crafting|dc:@self.level].</p><p>On a critical success with the chosen action, add the item bonus you had on it to the Overdrive check. If you chose Hide or Sneak, you always get a +1 circumstance bonus to the Overdrive check instead, because the GM keeps their result secret.</p>",
+      "kinetic-strike": "<p>You turn the recoil of a blow into power. Make a melee or ranged @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR] with your weapon innovation.</p><p>Then make an Overdrive check: @Check[crafting|dc:@self.level].</p><p>On a critical hit, add the item bonus of the attack roll to the Overdrive check. A miss still lets you make the check. Resolve the damage of the Strike before you gain the Charge.</p>",
+      "command-construct": "<p>You give your construct innovation an order. With 1 action, it can use 2 actions this turn. With 2 actions, it can use 3.</p><p>Make the Overdrive check at once, before the construct acts: @Check[crafting|dc:@self.level].</p><p>If you spent 2 actions on the order, the check gets a circumstance bonus: +1, or +2 for an advanced construct companion, +3 for an incredible one and +4 for a paragon one.</p><p>With no Overdrive action left this round you can still give orders, but without the check.</p>",
+      "load-light-mortar": "<p>You load your light mortar. It must be deployed and next to you.</p><p>You can make this an Overdrive action. If you do, make an Overdrive check: @Check[crafting|dc:@self.level]. The same goes for the loading that is part of @UUID[Compendium.pf2e.actionspf2e.Item.qYdreGwopQ1ODgC6], with one check for the whole activity.</p>",
+      "launch-light-mortar": "<p>You fire your loaded light mortar at a point you can see. Its range increment is 120 feet, and you can Launch once per round. Creatures in a @Template[burst|distance:10] take @Damage[((2+floor((@actor.level-1)/4))d6+@actor.system.resources.clankeryCharge.value)[bludgeoning]|options:area-damage] damage with a @Check[reflex|against:inventor|basic|options:area-effect] save.</p><p>The damage starts at 2d6 and grows by 1d6 at levels 5, 9, 13 and 17. Like a Strike, it gets 1 damage per Charge you hold. Your Offensive Boost applies too.</p>",
+      "assistive-gadgets": "<p>You prepare a helpful device for an ally within 15 feet. Until the start of your next turn you are ready to @UUID[Compendium.pf2e.actionspf2e.Item.HCl3pzVefiv9ZKQW] that ally, with no other preparation, and you can roll Crafting to do it.</p><p>Then make an Overdrive check: @Check[crafting|dc:@self.level].</p><p>On a critical success, your roll to Aid gets a circumstance bonus equal to the Charges you hold at the moment you make it.</p>",
+      "charge": "<p>You do nothing but feed your machine. Make an Overdrive check with its own results: @Check[crafting|dc:@self.level].</p><ul><li><strong>Critical success</strong> +3 Charges</li><li><strong>Success</strong> +2 Charges</li><li><strong>Failure</strong> +1 Charge</li><li><strong>Critical failure</strong> Nothing</li></ul><p>This check never gives you another Overdrive action.</p>",
+      "magical-sensors": "<p>Your instruments twitch when somebody casts a spell. You gain @UUID[Compendium.pf2e.feats-srd.Item.MjQyTcV8Jiv1Jtln], and you can roll Crafting for it instead of the skill of the spell's tradition.</p><p>When you use it, make an Overdrive check afterwards if you still have an Overdrive action this round: @Check[crafting|dc:@self.level].</p><p>To identify a spell without a roll, you still need the proficiency rank in the skill of its tradition.</p>",
+      "explode": "<p>Your innovation lets out its energy in one burst. Spend at least 1 Charge. Creatures in a @Template[emanation|distance:5] take fire damage with a @Check[reflex|against:inventor|basic|options:area-effect] save. You are at the center if you wear or hold the innovation. Otherwise the construct or the mortar is, and with a mortar you can leave out your own space.</p><p><strong>Damage</strong> 1d6 per Charge spent, plus 2 per Charge you held. The dice per Charge become 2d6 at level 5, 3d6 at level 9 and 4d6 at level 17. Spending everything you hold: @Damage[((max(1,@actor.system.resources.clankeryCharge.value)*ternary(gte(@actor.level,17),4,ternary(gte(@actor.level,9),3,ternary(gte(@actor.level,5),2,1))))d6+2*max(1,@actor.system.resources.clankeryCharge.value))[@actor.flags.system.inventor.explode]|options:area-damage].</p><p><strong>Area</strong> With Breakthrough Innovation you can choose a @Template[emanation|distance:10]. With Revolutionary Innovation you can also choose a @Template[emanation|distance:15].</p>",
+      "explosive-leap": "<p>You point a blast at the ground and ride it. Spend at least 1 Charge and jump up to 15 feet per Charge spent, in any direction.</p><p>If nothing solid is under you at the end, you fall after your next action, or at the end of your turn if you take no other action.</p><p>Your construct innovation can take this action instead of you, as long as you gave it an order this turn. It uses your Charge and your class DC.</p>",
+      "haphazard-repair": "<p><strong>Requirements</strong> You are at full Charge.</p><p>You slap your innovation back into shape. Spend 3 Charges, or 2 if that is your maximum, and @UUID[Compendium.pf2e.actionspf2e.Item.bT3skovyLUtP22ME] your innovation with this one action. You need a repair kit, and you must wear the innovation, hold it or be next to it. You do not need a flat surface.</p><p>The GM sets the DC. The standard one for your level is a good default: @Check[crafting|dc:@self.level].</p>",
+      "oil-fire": "<p><strong>Requirements</strong> You have a creature @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei].</p><p>You spray the creature with hot oil from your armor. Spend at least 1 Charge. It rolls a @Check[reflex|against:inventor] save.</p><ul><li><strong>Critical success</strong> The grab ends.</li><li><strong>Success</strong> The grab ends, and the creature takes 1 persistent fire damage per Charge spent: @Damage[(max(1,@actor.system.resources.clankeryCharge.value))[persistent,fire]].</li><li><strong>Failure</strong> The creature takes 2 persistent fire damage per Charge spent: @Damage[(2*max(1,@actor.system.resources.clankeryCharge.value))[persistent,fire]].</li><li><strong>Critical failure</strong> The creature takes 4 persistent fire damage per Charge spent: @Damage[(4*max(1,@actor.system.resources.clankeryCharge.value))[persistent,fire]].</li></ul><p>The links count on you spending everything you hold. The Charge you hold does not add damage here.</p>",
+      "searing-restoration": "<p>You close wounds with heat and hope. Spend at least 1 Charge. You or a living creature next to you regains 1d10 Hit Points per Charge spent, 2d10 from level 5, 3d10 from level 9 and 4d10 from level 17. Spending everything you hold: @Damage[(max(1,@actor.system.resources.clankeryCharge.value)*ternary(gte(@actor.level,17),4,ternary(gte(@actor.level,9),3,ternary(gte(@actor.level,5),2,1))))d10[healing]].</p><p>If the target has persistent bleed damage, it can try the flat check to end one of them right away, with DC 10. It then cannot benefit from Searing Restoration again for 10 minutes.</p><p>Your construct innovation can take this action instead of you, but not to restore itself.</p>",
+      "wukong-extension": "<p><strong>Access</strong> You come from Tian Xia, or you worship Sun Wukong.</p><p>Your weapon shoots out far past its normal length. Spend at least 2 Charges and make a melee @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR] with your weapon innovation. Its reach is 20 feet, plus 10 feet for each Charge beyond the second: 30 feet with 3, 40 with 4 and 50 with 5.</p><p>The Strike has the usual bonus of 1 damage per Charge you held before paying.</p>",
+      "duo-dragon-kick": "<p><strong>Requirements</strong> Your construct innovation is next to you.</p><p>The two of you take off side by side. Spend at least 1 Charge. You and the construct both @UUID[Compendium.pf2e.actionspf2e.Item.d5I6018Mci2SWokk] in the same direction, and each of you makes one unarmed @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR] either before or after the Leap. This is an order for the construct and uses up its actions for the turn.</p><p><strong>Distance</strong> Per Charge spent, both Leaps go 10 feet farther along the ground, or 5 feet higher.</p><p>Both Strikes have the usual bonus of 1 damage per Charge you held. If both hit the same creature, add their damage together before you apply its resistances and weaknesses.</p>",
+      "megaton-strike": "<p>You empty a pressure chamber into a single hit. Spend at least 1 Charge and make a @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR]. It deals one more weapon damage die per Charge spent.</p><ul><li><strong>Armor</strong> A melee Strike, unarmed or with a weapon that you prepared today.</li><li><strong>Construct</strong> The construct makes the Strike.</li><li><strong>Weapon</strong> A melee or ranged Strike with the innovation.</li></ul><p>The Strike has the usual bonus of 1 damage per Charge you held before paying. The Charges are gone even if you miss.</p>",
+      "clockwork-celerity": "<p><strong>Trigger</strong> Your turn begins.</p><p><strong>Requirements</strong> You hold at least 2 Charges.</p><p>You wind every spring at once. Spend 2 Charges. You are @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl] until the end of the turn. The extra action is only good for @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.5kOPOEbFxIZVlm2r] or for the Overdrive action of your own innovation. The limit of Overdrive actions per round still applies.</p>",
+      "siege-celerity": "<p><strong>Trigger</strong> Your turn begins.</p><p><strong>Requirements</strong> You hold at least 2 Charges.</p><p>Your mortar crew is you, twice as fast. Spend 2 Charges. You are @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl] until the end of the turn. The extra action is only good for loading or Launching your light mortar. You still cannot Launch more than once per round.</p>",
+      "megavolt": "<p>A bolt jumps from your innovation. Spend at least 1 Charge. Creatures in a @Template[line|distance:60] take electricity damage with a @Check[reflex|against:inventor|basic|options:area-effect] save.</p><p><strong>Damage</strong> 1d12 per Charge spent, plus 2 per Charge you held. The dice per Charge become 2d12 at level 9 and 3d12 at level 17. Spending everything you hold: @Damage[((max(1,@actor.system.resources.clankeryCharge.value)*ternary(gte(@actor.level,17),3,ternary(gte(@actor.level,9),2,1)))d12+2*max(1,@actor.system.resources.clankeryCharge.value))[electricity]|options:area-damage].</p><p><strong>Area</strong> With Breakthrough Innovation you can choose a @Template[line|distance:90]. With Revolutionary Innovation you can also choose a @Template[line|distance:120].</p><p>Your construct innovation can take this action instead of you, as long as you gave it an order this turn. It uses your Charge and your class DC.</p>",
+      "silk-bracelet": "<p><strong>Access</strong> You come from Tian Xia.</p><p>You tie an enemy up in poisoned thread. Spend at least 2 Charges and make a melee @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR]. On a hit, the target also rolls a @Check[fortitude|against:inventor] save. The Strike has the usual bonus of 1 damage per Charge you held before paying.</p><ul><li><strong>Critical success</strong> No other effect.</li><li><strong>Success</strong> The target takes a status penalty to all its Speeds for 1 round: 10 feet, plus 5 feet for each Charge beyond the second.</li><li><strong>Failure</strong> The same penalty, and 1d4 persistent poison damage per Charge spent: @Damage[(max(2,@actor.system.resources.clankeryCharge.value))d4[persistent,poison]].</li><li><strong>Critical failure</strong> As a failure, and the target is @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe] until the end of its next turn.</li></ul><p>Your construct innovation can take this action instead of you, as long as you gave it an order this turn. It uses your Charge and your class DC.</p>",
+      "xidao-sea-mine-drop": "<p><strong>Access</strong> You come from Tian Xia.</p><p><strong>Requirements</strong> You are underwater.</p><p>You let go of floating mines. Spend 1 or more Charges and put one mine per Charge in unoccupied spaces within 30 feet. Older mines from this action stop working, and a mine that is out of the water does nothing.</p><p>A mine goes off when a creature that is Small or larger enters its space, or when you set it off with an @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F] action from up to 50 feet away. Creatures in a @Template[emanation|distance:5] around it take @Damage[(max(3,floor(@actor.level/2)))d4[bludgeoning],1d4[piercing]|options:area-damage] damage with a @Check[reflex|against:inventor|basic|options:area-effect] save.</p><p>The mine deals 3d4 bludgeoning at level 6, and 1d4 more at level 8 and every 2 levels after. The Charge you hold does not add damage here.</p><p><strong>Free mines</strong> Each day you can place as many mines without paying as your maximum Charge. They come back at your daily preparations.</p><p>You can take 1 minute to hide a mine. Its Stealth DC is your Crafting DC.</p>",
+      "guardian-lion-roar": "<p>Your innovation roars like a temple guardian. Spend at least 1 Charge. Creatures in the line take sonic damage with a @Check[fortitude|against:inventor|basic|options:area-effect] save, plus 2 damage per Charge you held. Spending everything you hold: @Damage[((max(1,@actor.system.resources.clankeryCharge.value)*ternary(gte(max(1,@actor.system.resources.clankeryCharge.value),3),2,1))d8+2*max(1,@actor.system.resources.clankeryCharge.value))[sonic]|options:area-damage].</p><table><thead><tr><th>Charge spent</th><th>Area</th><th>Damage</th><th>Off-guard for 1 round on</th></tr></thead><tbody><tr><td>1</td><td>@Template[line|distance:10]</td><td>1d8</td><td>a failure or worse</td></tr><tr><td>2</td><td>@Template[line|distance:20]</td><td>2d8</td><td>a failure or worse</td></tr><tr><td>3</td><td>@Template[line|distance:30]</td><td>6d8</td><td>a success or worse</td></tr><tr><td>4</td><td>@Template[line|distance:40]</td><td>8d8</td><td>a success or worse</td></tr><tr><td>5</td><td>@Template[line|distance:50]</td><td>10d8</td><td>a success or worse</td></tr></tbody></table><p>A creature with that result is @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg] for 1 round.</p><p>Your construct innovation can take this action instead of you, as long as you gave it an order this turn. It uses your Charge and your class DC.</p>",
+      "recoiling-relocation": "<p><strong>Trigger</strong> You Launch your light mortar and you are next to it.</p><p>You let the recoil carry you both. Spend at least 1 Charge. You and the mortar move up to half the mortar's Speed per Charge spent, which is 10 feet per Charge at its normal Speed of 20 feet. You must end next to it.</p>",
+      "distracting-explosion": "<p><strong>Trigger</strong> A creature you can reach takes a concentrate action.</p><p>You set off a small blast in its face. Make a melee @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR] against that creature with an attack that benefits from your Offensive Boost. Your multiple attack penalty does not apply, and this attack does not count toward it.</p><p><strong>Unstable</strong> This reaction costs nothing. If you are at full Charge, you can spend all of it. The reaction then has the unstable trait, and a hit disrupts the action.</p><p>The Strike has the usual bonus of 1 damage per Charge you held before paying.</p><p>Your construct innovation can take this reaction instead of you, even outside its turn. It uses up your reaction.</p>",
+      "electrify-armor": "<p><strong>Requirements</strong> You are wearing your armor innovation.</p><p>You run a current through your plates for 1 minute, or until you take the armor off. Spend at least 1 Charge. A creature takes electricity damage, with no save, each time it touches you, hits you with an unarmed attack, or hits you with a melee weapon that does not have reach.</p><table><thead><tr><th>Charge spent</th><th>Damage</th></tr></thead><tbody><tr><td>1</td><td>@Damage[(ternary(gte(@actor.level,15),2,1))d4[electricity]]</td></tr><tr><td>2</td><td>@Damage[(ternary(gte(@actor.level,15),2,1))d6[electricity]]</td></tr><tr><td>3</td><td>@Damage[(ternary(gte(@actor.level,15),2,1))d8[electricity]]</td></tr><tr><td>4</td><td>@Damage[(ternary(gte(@actor.level,15),2,1))d10[electricity]]</td></tr><tr><td>5</td><td>@Damage[(ternary(gte(@actor.level,15),2,1))d12[electricity]]</td></tr></tbody></table><p>With Revolutionary Innovation, roll two dice instead of one. The Charge you hold does not add damage here.</p>",
+      "geobukseon-retaliation": "<p><strong>Access</strong> You come from Tian Xia.</p><p><strong>Trigger</strong> You are about to take damage.</p><p>Your armor snaps shut and answers with spikes and flame. Spend at least 3 Charges.</p><p>Until the end of your next turn you have a +4 circumstance bonus to AC, and resistance to bludgeoning, piercing and slashing damage equal to the Charges spent. The resistance works against the triggering damage. The AC bonus comes too late to change that hit.</p><p>Creatures in a @Template[emanation|distance:5] take 1d4 piercing damage and 1 persistent fire damage per Charge spent, plus 2 piercing damage per Charge you held, with a @Check[reflex|against:inventor|basic|options:area-effect] save. Spending everything you hold: @Damage[((max(3,@actor.system.resources.clankeryCharge.value))d4+2*max(3,@actor.system.resources.clankeryCharge.value))[piercing],(max(3,@actor.system.resources.clankeryCharge.value))[persistent,fire]|options:area-damage].</p>",
+      "celestial-cacophony": "<p><strong>Access</strong> You come from Tian Xia.</p><p>Your weapon throws out fireworks. Spend at least 1 Charge. Creatures in a cone of 10 feet per Charge spent take 2d6 fire and 2d6 sonic damage per Charge spent, plus 2 fire damage per Charge you held, with a @Check[fortitude|against:inventor|basic|options:area-effect] save. Spending everything you hold: @Damage[((2*max(1,@actor.system.resources.clankeryCharge.value))d6+2*max(1,@actor.system.resources.clankeryCharge.value))[fire],(2*max(1,@actor.system.resources.clankeryCharge.value))d6[sonic]|options:area-damage].</p><p><strong>Area</strong> @Template[cone|distance:10], @Template[cone|distance:20], @Template[cone|distance:30], @Template[cone|distance:40], @Template[cone|distance:50].</p><p><strong>Burning ground</strong> Until the start of your next turn the area is difficult terrain. A creature that moves through it rolls a @Check[reflex|against:inventor|options:area-effect] save. On a failure it takes 1d4 persistent fire damage per Charge spent: @Damage[(max(1,@actor.system.resources.clankeryCharge.value))d4[persistent,fire]].</p>",
+      "deep-freeze": "<p>Your cooling system works far too well. Spend at least 1 Charge. Creatures in a cone of 15 feet per Charge spent take 2d8 cold damage per Charge spent, plus 2 per Charge you held, with a @Check[reflex|against:inventor|basic|options:area-effect] save. Spending everything you hold: @Damage[((2*max(1,@actor.system.resources.clankeryCharge.value))d8+2*max(1,@actor.system.resources.clankeryCharge.value))[cold]|options:area-damage].</p><p><strong>Area</strong> @Template[cone|distance:15], @Template[cone|distance:30], @Template[cone|distance:45], @Template[cone|distance:60], @Template[cone|distance:75].</p><p>Creatures that did not get a critical success are also slower for 1 round, as a status penalty to all their Speeds:</p><ul><li><strong>Success</strong> 5 feet.</li><li><strong>Failure</strong> 10 feet.</li><li><strong>Critical failure</strong> 15 feet, and the creature is @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1}.</li></ul><p>Your construct innovation can take this action instead of you, as long as you gave it an order this turn. It uses your Charge and your class DC.</p>",
+      "negate-damage": "<p><strong>Trigger</strong> You are about to take damage.</p><p>Your armor takes the hit for you. Spend at least 1 Charge and reduce the damage by 10 per Charge spent.</p>",
+      "dual-form-kinetics": "<p>Switching the form of your weapon now feeds your machine, or burns through it. Each time you change forms, choose how:</p><ul><li><strong>Normal</strong> Two @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F] actions, as before. Each of them can be an Overdrive action, followed by an Overdrive check: @Check[crafting|dc:@self.level].</li><li><strong>Fast</strong> One Interact action. It has the unstable trait and costs 2 Charges.</li><li><strong>Instant</strong> A free action. It has the manipulate and unstable traits and costs 4 Charges.</li></ul>",
+      "overdrive-ally": "<p><strong>Requirements</strong> You hold at least 1 Charge.</p><p>You hook your power supply up to a friend. Spend at least 1 Charge and pick an ally no more than 30 feet away. Their Strikes deal 1 more damage per Charge spent until their next turn ends.</p><p>When the effect ends, you get back all but 1 of those Charges, up to your maximum. If you gave away everything you had, you are out of Overdrive, but your ally keeps the bonus.</p><p>This action is not unstable.</p>",
+      "shared-overdrive": "<p><strong>Requirements</strong> You hold at least 1 Charge.</p><p>Use @UUID[Compendium.magnis-inventive-clankery.clankery-feats.Item.8R3JvWL19I82B0dQ], but the effect lasts until the encounter ends or until you use Shared Overdrive again. When you replace it, pay for the new one first and then get back all but 1 of the Charges of the old one.</p><p>At the start of your turn, you gain 1 Charge if the ally dealt the extra damage since your last turn.</p><p>This action is not unstable.</p>",
+      "ubiquitous-overdrive": "<p><strong>Requirements</strong> You are at full Charge.</p><p>During your daily preparations, choose up to six willing allies. With this action, every chosen ally within 30 feet gets the effect of @UUID[Compendium.magnis-inventive-clankery.clankery-feats.Item.kVpyMOyEzYuxW0gq].</p><p>Choose how many Charges to spend and pay only once. Each ally gets the full bonus. You get the Charges back once as well, and you gain at most 1 Charge per turn from the damage they deal.</p><p>This action is not unstable.</p>",
+      "gigaton-strike": "<p>When you or your construct innovation hits with @UUID[Compendium.magnis-inventive-clankery.clankery-feats.Item.aQNVUlZVcVMaBPDT], the target rolls a @Check[fortitude|against:inventor] save or is pushed away.</p><ul><li><strong>Critical success</strong> It stays where it is.</li><li><strong>Success</strong> It is pushed 5 feet.</li><li><strong>Failure</strong> It is pushed 5 feet per Charge spent.</li><li><strong>Critical failure</strong> It is pushed 10 feet per Charge spent.</li></ul>",
+      "gigavolt": "<p>The line of your @UUID[Compendium.magnis-inventive-clankery.clankery-feats.Item.FYTfylOAckjjAVXZ] bounces. When it meets a solid barrier, it leaves at an angle you choose and goes on until its length is used up. It still affects each creature only once.</p><p>If you spent 4 or more Charges, you can do this instead at the first barrier: the rest of the line turns into a cone of the same length that points away from the surface. The cone does not bounce.</p>",
+      "unstable-redundancies": "<p><strong>Trigger</strong> You use an unstable action.</p><p>A backup kicks in. The action loses only 1 of your Charges, whatever you chose to spend. You must still hold the full amount, and the effects use that amount.</p><p>It does nothing for an action that costs 1 Charge.</p>",
+      "full-automation": "<p>Your innovation does half of the work by itself. You are always @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]. You can use the extra action only for an Overdrive action, and the limit of Overdrive actions per round still applies.</p>",
+      "expanded-kinetics": "<p>You borrow an idea from another branch of engineering. Choose an innovation that is not yours. You learn its Overdrive action:</p><ul><li><strong>Armor</strong> @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.FiOGfYZur1DdScqk]</li><li><strong>Weapon</strong> @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.bj95TKsfx0vN8xlO], with one weapon or unarmed attack that you choose</li><li><strong>Construct</strong> @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.L3aj6HX7mRGP4jAS], if you have a construct</li><li><strong>Light mortar</strong> @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.a0MkOav20oh52Zbf], if you have a light mortar</li></ul><p><strong>Special</strong> You can take this feat more than once. Choose another innovation each time.</p>",
+      "endless-capacitors": "<p>Your machine never needs a pause. You can use any number of Overdrive actions per round.</p>"
+    },
+    "ItemText": {
+      "Charge": "Charge",
+      "Trait": {
+        "Overdrive": "Overdrive",
+        "OverdriveHint": "After you finish this action, roll Crafting against the standard DC for your level. On a success you gain 1 Charge. On a critical success you can also use one more Overdrive action this round. You can normally use one Overdrive action per round."
+      },
+      "ExpandedKineticsPrompt": "Choose the Overdrive action of another innovation.",
+      "FullAutomationQuickened": "Use the extra action from Full Automation only for an Overdrive action."
+    },
+    "Retool": {
+      "NoActor": "Select the token of the character first.",
+      "Title": "Retool {name}",
+      "Confirm": "Retool",
+      "Cancel": "Cancel",
+      "Changes": "These items change to the Charge version:",
+      "Removes": "These have no use with Charge and are removed:",
+      "Keeps": "The innovation, its modifications and every other choice stay as they are. The character keeps a copy of the official items, and the macro \"Restore Official Inventor\" brings them back.",
+      "Done": "{name} now uses Charge.",
+      "Nothing": "{name} has no official inventor class, or it already uses Charge.",
+      "Failed": "The change to {name} failed. Reload the game and check the character sheet before you try again. The console (F12) shows the error.",
+      "NotRetooled": "{name} has no Charge version of an official item to restore.",
+      "RestoreTitle": "Restore {name}",
+      "RestoreConfirm": "Restore",
+      "RestoreChanges": "These items go back to the official version, and the actions that exist only with Charge are removed:",
+      "Restored": "{name} has the official inventor items again.",
+      "Stay": "These feats have no official version and are still on the character: {feats}."
+    },
+    "Strikes": {
+      "Field": {
+        "attack": "Attack",
+        "penalty": "Multiple attack penalty",
+        "companionAttack": "Construct's attack",
+        "maneuver": "Maneuver",
+        "actions": "Actions you spend"
+      },
+      "Penalty": {
+        "0": "First attack this turn",
+        "1": "Second attack",
+        "2": "Third attack or later"
+      },
+      "PenaltyHint": "Hide and Sneak ignore it.",
+      "Usage": {
+        "melee": "melee",
+        "thrown": "thrown",
+        "ranged": "ranged"
+      },
+      "NoAttack": "{name}: no attack that fits is ready. Draw or equip the weapon first.",
+      "NoTarget": "You had no target, so the result is unknown. Did the attack hit?",
+      "Bonus": "Strike damage from Charge",
+      "ItemBonus": "Item bonus from the critical success",
+      "SecretBonus": "Kinetic Maneuver, secret check",
+      "ExtraDice": "Extra weapon dice",
+      "Reach": "Reach",
+      "SpeedPenalty": "Speed penalty",
+      "Poison": "Persistent poison",
+      "OnHit": "On a hit",
+      "Disrupts": "Disrupts the triggering action",
+      "DamageOnly": "Deals its damage only",
+      "Command": {
+        "Gets": "Your construct gets",
+        "Actions": "{actions} actions this turn",
+        "Bonus": "Bonus to the Overdrive check",
+        "Spend": {
+          "1": "1 action",
+          "2": "2 actions"
+        },
+        "Body": "Roll the Overdrive check before the construct acts. Its Strikes then count the new Charge.",
+        "Open": "Open its sheet"
+      },
+      "Duo": {
+        "Far": "Longer Leap",
+        "High": "Or higher Leap",
+        "TargetHint": "To kick two creatures, target yours first and the construct's second.",
+        "Body": "Move both tokens in the same direction. Each Strike comes at the start or at the end of its Leap. The construct has no more actions this turn.",
+        "Combined": "Both kicks hit the same creature. Apply this roll in place of the two separate ones."
+      },
+      "DualForm": {
+        "Way": "Change of form",
+        "Cost": {
+          "0": "Interact, one of two",
+          "2": "One Interact",
+          "4": "Free action"
+        },
+        "Body": {
+          "0": "The weapon changes form after the second Interact. Until then it does not work.",
+          "2": "The weapon changes form with this one Interact. Equip its other form on your sheet.",
+          "4": "The weapon changes form at once. Equip its other form on your sheet."
+        }
+      }
+    },
+    "Support": {
+      "Ally": "Ally",
+      "Allies": "Allies",
+      "NoAlly": "No ally within {feet} feet. The ally needs a visible token on this scene.",
+      "ChooseAllies": "Choose at least one ally, and at most {max}.",
+      "Movement": "Movement",
+      "Fiddling": "Move your token up to this Speed. The whole movement counts as a manipulate action, so it can trigger reactions to one.",
+      "Charging": "Charge gained by the result of the check:",
+      "AidLater": "You have prepared to Aid this ally before your next turn, and you may roll Crafting for it. If the Overdrive check is a critical success, the Aid check gets a circumstance bonus equal to the Charge you hold when you roll it.",
+      "Aid": "Aid with Crafting",
+      "AidDC": "Aid DC",
+      "AidOver": "You are no longer prepared to Aid this ally.",
+      "OwnTurn": "Use this on your own turn, during an encounter.",
+      "StrikeDamage": "Strike damage",
+      "LoanTurn": "The ally's Strikes deal this much more damage until the end of its next turn.",
+      "LoanEncounter": "These allies' Strikes deal this much more damage until the encounter ends or you share Overdrive again.",
+      "Refund": "Charge you regain when it ends, if the encounter is still going: {amount}.",
+      "Regain": "It ended: regain Charge ({amount})"
+    },
+    "Reactions": {
+      "Answer": "Damage to answer",
+      "LastDamage": "The last {amount} damage taken",
+      "NotApplied": "Damage not applied yet",
+      "Answered": "You already used a reaction on this message.",
+      "Prevents": "Damage prevented",
+      "ReduceFirst": "Take this amount off the damage before you apply it.",
+      "GaveBack": "Regained {amount} HP from the damage already applied.",
+      "GiveBack": "Give back {amount} HP",
+      "StillDying": "You are still dying. If the damage left would not have dropped you to 0 HP, remove the condition by hand.",
+      "Resistance": "Resistance to physical damage",
+      "Physical": "The damage is physical",
+      "PhysicalHint": "The new resistance then also reduces the damage that triggered this reaction.",
+      "Recognize": "Roll Crafting in secret to recognize the spell. The GM compares it with the DC of the spell.",
+      "RecognizeTitle": "{name}: recognize a spell",
+      "Electrified": "For 1 minute, or until you take the armor off, a creature takes this damage when it touches you or hits you with an unarmed attack or a melee weapon without reach. Use the button for a touch.",
+      "HitArmor": "A melee attack hit the electrified armor. The attacker takes the damage.",
+      "RollShock": "Roll electricity damage",
+      "Shocked": "{name} takes this damage for hitting the electrified armor.",
+      "ElectrifyEnded": "The armor is no longer electrified."
+    },
+    "Mortar": {
+      "WithOverdrive": "Load with the overdrive trait",
+      "Loaded": "The light mortar is loaded.",
+      "AlreadyLoaded": "The light mortar is already loaded.",
+      "NotLoaded": "Load the light mortar first.",
+      "AlreadyLaunched": "You can Launch only once per round.",
+      "MoveUpTo": "Move up to",
+      "Relocate": "Move yourself and the light mortar. You must end next to it."
+    },
+    "Mines": {
+      "Free": "Daily mines",
+      "FreeHint": "Left today, at no Charge: {available}.",
+      "Total": "Mines placed",
+      "DamageEach": "Damage of each mine",
+      "ChooseOne": "Place at least one mine.",
+      "Place": "Place each mine in an unoccupied square within 30 feet. You must be underwater. A mine explodes when a Small or larger creature enters its square, or when you Interact to set off one within 50 feet. A mine that is out of the water does nothing, and mines from an earlier use no longer work.",
+      "Mark": "Mark a mine",
+      "Area": "Area around the mine",
+      "Detonate": "Detonate a mine",
+      "Left": "Mines left: {left}",
+      "NoneLeft": "All the mines of this card have exploded.",
+      "Inert": "These mines are inert, because you placed new ones."
+    },
+    "Gauge": {
+      "Charge": "Charge"
+    },
+    "Cost": {
+      "One": "One action",
+      "Two": "Two actions",
+      "Three": "Three actions",
+      "Free": "Free action",
+      "Reaction": "Reaction"
+    },
+    "Kind": {
+      "feeds": "Feeds Charge",
+      "drains": "Drains Charge",
+      "shares": "Shares Charge",
+      "steady": "Leaves Charge alone"
+    },
+    "Console": {
+      "Title": "Charge console",
+      "Open": "Open the Charge console",
+      "Toggle": "Charge console",
+      "ToggleHint": "Opens or closes the Charge console of the selected inventor, or of your own.",
+      "NoInventor": "No inventor found. Select a token that has the Overdrive feature.",
+      "Less": "Remove 1 Charge",
+      "LessHint": "Manual correction: remove 1 Charge",
+      "More": "Add 1 Charge",
+      "MoreHint": "Manual correction: add 1 Charge",
+      "Strikes": "Strike damage",
+      "StrikesHint": "Added to each Strike now: 1 per Charge held.",
+      "StrikesHintAssumed": "Added to Strikes made as part of an unstable action: 1 per Charge you act as if holding.",
+      "Unstable": "Unstable damage",
+      "UnstableHint": "Added once to a damaging unstable action used now: 2 per Charge held, counted before you spend.",
+      "UnstableHintStrict": "Added once to a damaging unstable action used now: 2 per Charge left after you pay for it.",
+      "Checks": "{used} of {limit} Overdrive checks used this round",
+      "ChecksUnlimited": "{used} Overdrive checks used this round, no limit",
+      "OutOfCombat": "Not in an encounter. Charge builds only in one.",
+      "Assume": "Act as if holding",
+      "AssumeAmount": "Charge to act as if holding",
+      "AssumeHint": "For exploration. Choose 2 for a pre-charged innovation, or any amount after 10 minutes of building up. The gauge itself is not spent.",
+      "UpTo": "up to {amount}",
+      "Range": "{low} to {high}",
+      "NoCharge": "No Charge to spend",
+      "NoCheckLeft": "No Overdrive check left this round",
+      "WithoutCheck": "Works, but without an Overdrive check",
+      "Details": "Read {name}",
+      "Empty": "No Charge actions on this character yet. Add them from the Clankery compendiums.",
+      "UndoAction": "Undo {name}",
+      "UndoHint": "Gives back the Charge and what this module counts: Overdrive checks, reaction, mines, mortar and Unstable Redundancies. It also ends the Overdrive that the action lent to allies, and drops a Strike that still waits for its damage. Hit Points and other effects are not restored.",
+      "Companion": "Companion: {name}",
+      "NoCompanion": "not chosen",
+      "CompanionHint": "Choose which construct is your companion"
+    },
+    "Spend": {
+      "Amount": "Charge to spend",
+      "Left": "Charge left",
+      "LeftOf": "{left} of {max}",
+      "Area": "Area",
+      "Performer": "Who does it",
+      "Redundancies": "Use Unstable Redundancies: only 1 Charge leaves the gauge",
+      "Confirm": "Spend {amount}",
+      "Use": "Use it",
+      "Cancel": "Cancel"
+    },
+    "Card": {
+      "Spent": "Charge spent: {spent} of {held}",
+      "SaveDC": "{save} save, DC {dc}",
+      "BasicSaveDC": "Basic {save} save, DC {dc}",
+      "RollSave": "Roll save",
+      "RollAll": "Roll all",
+      "Apply": "Apply",
+      "Applied": "Applied",
+      "TargetGone": "Removed target",
+      "UnknownTarget": "Unknown creature"
+    },
+    "Sheet": {
+      "Use": "Use",
+      "Console": "Charge",
+      "Retool": "Retool"
+    },
+    "Workshop": {
+      "Title": "Clankery workshop",
+      "Open": "Open the workshop",
+      "Hint": "Choose how much the module does for each action, and set the table rulings.",
+      "Mode": {
+        "off": "Off",
+        "charge": "Charge",
+        "full": "Full"
+      },
+      "ModeHint": {
+        "off": "Posts the item card and leaves the rest to you.",
+        "charge": "Tracks Charge and posts a card with links. You roll.",
+        "full": "Also rolls damage, adds a save for each creature you target, and applies effects."
+      },
+      "SetAll": "Set all",
+      "Level": "level {level}",
+      "Rulings": "Table rulings",
+      "Save": "Save workshop",
+      "Saved": "Workshop saved."
+    }
+  },
+  "trigger-engine": {
+    "pf2e-trigger": {
+      "tag": {
+        "clankery": {
+          "title": "Inventive Clankery"
+        }
+      },
+      "node": {
+        "event": {
+          "clankery-charge-gained-event": {
+            "title": "Charge Gained",
+            "tooltip": "Starts when an inventor gains Charge.",
+            "outputs": {
+              "amount": {
+                "title": "Amount Gained"
+              },
+              "value": {
+                "title": "Charge Now"
+              },
+              "max": {
+                "title": "Maximum Charge"
+              }
+            }
+          },
+          "clankery-charge-spent-event": {
+            "title": "Charge Spent",
+            "tooltip": "Starts when an inventor loses or spends Charge.",
+            "outputs": {
+              "amount": {
+                "title": "Amount Spent"
+              },
+              "value": {
+                "title": "Charge Now"
+              },
+              "max": {
+                "title": "Maximum Charge"
+              }
+            }
+          },
+          "clankery-overdrive-started-event": {
+            "title": "Overdrive Started",
+            "tooltip": "Starts when an inventor goes from no Charge to at least 1.",
+            "outputs": {
+              "value": {
+                "title": "Charge Now"
+              },
+              "max": {
+                "title": "Maximum Charge"
+              }
+            }
+          },
+          "clankery-overdrive-ended-event": {
+            "title": "Overdrive Ended",
+            "tooltip": "Starts when an inventor is left with no Charge."
+          },
+          "clankery-overdrive-check-event": {
+            "title": "Overdrive Check Rolled",
+            "tooltip": "Starts after an inventor rolls the check that can give Charge.",
+            "outputs": {
+              "gained": {
+                "title": "Charge Gained"
+              },
+              "action": {
+                "title": "Action"
+              }
+            }
+          },
+          "clankery-unstable-used-event": {
+            "title": "Unstable Action Used",
+            "tooltip": "Starts after an inventor finishes an unstable action.",
+            "inputs": {
+              "action": {
+                "title": "Action",
+                "options": {
+                  "any": "Any unstable action"
+                }
+              }
+            },
+            "outputs": {
+              "action": {
+                "title": "Action"
+              },
+              "spent": {
+                "title": "Charge Spent"
+              },
+              "held": {
+                "title": "Charge Held Before"
+              }
+            }
+          }
+        },
+        "condition": {
+          "clankery-has-charge": {
+            "title": "Has Charge",
+            "tooltip": "Compares the inventor's current Charge with a number. False for anyone else.",
+            "inputs": {
+              "compare": {
+                "title": "Charge Is"
+              },
+              "amount": {
+                "title": "Amount"
+              }
+            }
+          },
+          "clankery-in-overdrive": {
+            "title": "Is in Overdrive",
+            "tooltip": "True while the inventor has at least 1 Charge."
+          },
+          "clankery-can-overdrive": {
+            "title": "Can Overdrive",
+            "tooltip": "True while the inventor has an Overdrive action left this round. Always true outside encounters."
+          }
+        },
+        "action": {
+          "clankery-modify-charge": {
+            "title": "Modify Charge",
+            "tooltip": "Adds, spends or sets Charge, between 0 and the maximum. Charge cannot go up outside an encounter.",
+            "inputs": {
+              "mode": {
+                "title": "Change",
+                "options": {
+                  "add": "Add",
+                  "spend": "Spend",
+                  "set": "Set to"
+                }
+              },
+              "amount": {
+                "title": "Amount"
+              }
+            },
+            "outputs": {
+              "value": {
+                "title": "Charge Now"
+              },
+              "changed": {
+                "title": "Real Change"
+              }
+            }
+          },
+          "clankery-use-action": {
+            "title": "Use Clankery Action",
+            "tooltip": "Opens the action for the inventor's player, who can still cancel it.",
+            "inputs": {
+              "action": {
+                "title": "Action"
+              }
+            },
+            "outs": {
+              "true": "Used",
+              "false": "Not used"
+            }
+          },
+          "clankery-roll-overdrive": {
+            "title": "Roll Overdrive Check",
+            "tooltip": "Asks the inventor's player for an Overdrive check and applies its result.",
+            "outputs": {
+              "gained": {
+                "title": "Charge Gained"
+              }
+            }
+          }
+        },
+        "value": {
+          "clankery-get-charge": {
+            "title": "Get Charge",
+            "tooltip": "The inventor's Charge. Everything is 0 for anyone else.",
+            "outputs": {
+              "value": {
+                "title": "Current"
+              },
+              "max": {
+                "title": "Maximum"
+              },
+              "missing": {
+                "title": "Missing"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

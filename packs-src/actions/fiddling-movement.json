@@ -1,0 +1,51 @@
+{
+  "_id": "5kOPOEbFxIZVlm2r",
+  "_key": "!items!5kOPOEbFxIZVlm2r",
+  "type": "action",
+  "name": "Fiddling Movement",
+  "img": "icons/skills/movement/figure-running-gray.webp",
+  "system": {
+    "slug": "fiddling-movement",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.fiddling-movement]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "interaction",
+    "traits": {
+      "value": [
+        "inventor",
+        "manipulate",
+        "overdrive",
+        "traversal"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "fiddling-movement"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-actions.Item.5kOPOEbFxIZVlm2r"
+  }
+}

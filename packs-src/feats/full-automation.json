@@ -1,0 +1,77 @@
+{
+  "_id": "hAhpxmWaoPZvtdZP",
+  "_key": "!items!hAhpxmWaoPZvtdZP",
+  "type": "feat",
+  "name": "Full Automation",
+  "img": "icons/commodities/tech/cog-gold.webp",
+  "system": {
+    "slug": "full-automation",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.full-automation]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl",
+        "inMemoryOnly": true
+      },
+      {
+        "key": "ItemAlteration",
+        "itemType": "condition",
+        "mode": "add",
+        "property": "description",
+        "predicate": [
+          "item:granter:id:{item|id}"
+        ],
+        "value": [
+          {
+            "text": "CLANKERY.ItemText.FullAutomationQuickened"
+          }
+        ]
+      }
+    ],
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "category": "class",
+    "level": {
+      "value": 20
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "full-automation"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.hAhpxmWaoPZvtdZP"
+  }
+}

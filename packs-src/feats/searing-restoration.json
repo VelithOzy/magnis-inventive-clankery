@@ -1,0 +1,61 @@
+{
+  "_id": "jgS2pMBIEILY6IjJ",
+  "_key": "!items!jgS2pMBIEILY6IjJ",
+  "type": "feat",
+  "name": "Searing Restoration",
+  "img": "icons/magic/life/heart-area-circle-red-green.webp",
+  "system": {
+    "slug": "searing-restoration",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.searing-restoration]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "class",
+    "level": {
+      "value": 2
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "fire",
+        "healing",
+        "inventor",
+        "manipulate",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "searing-restoration"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.jgS2pMBIEILY6IjJ"
+  }
+}

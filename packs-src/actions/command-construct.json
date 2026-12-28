@@ -1,0 +1,51 @@
+{
+  "_id": "L3aj6HX7mRGP4jAS",
+  "_key": "!items!L3aj6HX7mRGP4jAS",
+  "type": "action",
+  "name": "Command Construct",
+  "img": "icons/creatures/magical/construct-iron-stomping-yellow.webp",
+  "system": {
+    "slug": "command-construct",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.command-construct]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "interaction",
+    "traits": {
+      "value": [
+        "auditory",
+        "concentrate",
+        "inventor",
+        "overdrive"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "command-construct"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-actions.Item.L3aj6HX7mRGP4jAS"
+  }
+}

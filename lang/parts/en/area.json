@@ -1,0 +1,43 @@
+{
+  "CLANKERY": {
+    "Area": {
+      "Target": "Target",
+      "Damage": "Damage",
+      "Healing": "Healing",
+      "Persistent": "{formula} persistent {type}",
+      "Feet": "{feet} feet",
+      "HitPoints": "{amount} HP",
+      "UseTargets": "Use my targets",
+      "NoTargets": "Target the creatures in the area first.",
+      "NoSave": "{name} has no {save} save.",
+      "NoDamageRoll": "The damage roll of this card is gone. Apply the damage by hand.",
+      "EndGrab": "the grab ends",
+      "SpeedPenalty": "-{feet} feet to all Speeds for 1 round",
+      "ConditionRound": "{name} for 1 round",
+      "ConditionTurn": "{name} until the end of its next turn",
+      "Push": "pushed {feet} feet",
+      "MortarCentre": "If the light mortar is your innovation, the area starts from the mortar, and you may leave your own space out of it.",
+      "Gigavolt": "Gigavolt: when the line meets a solid barrier, it can bounce at an angle you choose until its full length is used. It hits each creature once.",
+      "GigavoltCone": "The line can end in a cone at the first barrier:",
+      "ConeLength": "Gigavolt cone",
+      "ConeLengthHint": "Feet of line left at the first barrier, to turn into a cone. It needs {charge} Charges spent. Leave 0 for no cone.",
+      "GroundFire": "The area is difficult terrain until the start of your next turn. A creature that moves through it rolls a save:",
+      "LeapDistance": "Jump up to",
+      "LeapFall": "Move the token yourself, in any direction. Without solid ground at the end, you fall after your next action or at the end of your turn.",
+      "NoHealingTarget": "{name} found nobody to heal. Target a living creature next to you that was not healed by it in the last 10 minutes.",
+      "HealingApplied": "Already applied to {name}.",
+      "SearingImmunity": "The creature cannot benefit from this action again for 10 minutes.",
+      "BleedCheck": "If it has persistent bleed, it can try one flat check at once to end it:",
+      "RollBleed": "Flat check against bleed: {name}",
+      "NothingToRepair": "{name}: your innovation is not damaged.",
+      "RepairTitle": "{name}: Repair",
+      "RepairDC": "Repair DC",
+      "RepairDCHint": "The GM can set another DC.",
+      "RepairResults": "Success restores {success} HP and a critical success {crit} HP. A critical failure deals {damage} damage to the innovation, less its Hardness.",
+      "RepairDamage": "Critical failure: damage to {name} before Hardness",
+      "Repaired": "{name} regains {amount} HP.",
+      "RepairDamaged": "{name} takes {amount} damage.",
+      "RepairNothing": "{name} stays as it was."
+    }
+  }
+}

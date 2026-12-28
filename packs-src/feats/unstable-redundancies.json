@@ -1,0 +1,61 @@
+{
+  "_id": "6pkxW0qLoAeZVsqI",
+  "_key": "!items!6pkxW0qLoAeZVsqI",
+  "type": "feat",
+  "name": "Unstable Redundancies",
+  "img": "icons/commodities/tech/cylinder-blue.webp",
+  "system": {
+    "slug": "unstable-redundancies",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.unstable-redundancies]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "frequency": {
+      "max": 1,
+      "per": "PT10M"
+    },
+    "category": "class",
+    "level": {
+      "value": 14
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "unstable-redundancies"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.6pkxW0qLoAeZVsqI"
+  }
+}

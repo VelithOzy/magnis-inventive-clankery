@@ -1,0 +1,19 @@
+{
+  "_id": "o8ec6kysncQ5YJAP",
+  "_key": "!macros!o8ec6kysncQ5YJAP",
+  "name": "Restore Official Inventor",
+  "type": "script",
+  "scope": "global",
+  "img": "icons/commodities/tech/blueprint.webp",
+  "command": "if (actor) await game.modules.get(\"magnis-inventive-clankery\").api.restore(actor);\nelse ui.notifications.warn(game.i18n.localize(\"CLANKERY.Retool.NoActor\"));",
+  "ownership": {
+    "default": 1
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-macros.Macro.o8ec6kysncQ5YJAP"
+  }
+}

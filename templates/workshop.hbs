@@ -1,0 +1,47 @@
+<div class="clankery-workshop__body">
+  <div class="clankery-workshop__scroll">
+    <dl class="clankery-legend">
+      <div><dt>{{localize "CLANKERY.Workshop.Mode.off"}}</dt><dd>{{localize "CLANKERY.Workshop.ModeHint.off"}}</dd></div>
+      <div><dt>{{localize "CLANKERY.Workshop.Mode.charge"}}</dt><dd>{{localize "CLANKERY.Workshop.ModeHint.charge"}}</dd></div>
+      <div><dt>{{localize "CLANKERY.Workshop.Mode.full"}}</dt><dd>{{localize "CLANKERY.Workshop.ModeHint.full"}}</dd></div>
+    </dl>
+    {{#each groups}}
+      <section class="clankery-group" data-group="{{id}}">
+        <header class="clankery-workshop__header">
+          {{{shape}}}
+          <h3 class="clankery-group__label">{{label}}</h3>
+          <span class="clankery-workshop__bulk">
+            <span>{{localize "CLANKERY.Workshop.SetAll"}}</span>
+            {{#each modes}}
+              <button type="button" data-action="bulk" data-group="{{../id}}" data-mode="{{mode}}">{{label}}</button>
+            {{/each}}
+          </span>
+        </header>
+        {{#each entries}}
+          <fieldset class="clankery-workshop__row">
+            <legend>{{name}}</legend>
+            <span class="clankery-workshop__name" aria-hidden="true">{{name}} <small>{{localize "CLANKERY.Workshop.Level" level=level}}</small></span>
+            <span class="clankery-switch">
+              {{#each modes}}
+                <label><input type="radio" name="mode.{{../id}}" value="{{mode}}" {{checked selected}} /><span>{{label}}</span></label>
+              {{/each}}
+            </span>
+          </fieldset>
+        {{/each}}
+      </section>
+    {{/each}}
+    <section class="clankery-group">
+      <h3 class="clankery-group__label">{{localize "CLANKERY.Workshop.Rulings"}}</h3>
+      {{#each rulings}}
+        <div class="clankery-ruling">
+          <input type="checkbox" id="clankery-ruling-{{key}}" name="ruling.{{key}}" {{checked value}} aria-describedby="clankery-hint-{{key}}" />
+          <label for="clankery-ruling-{{key}}">{{name}}</label>
+          <p class="clankery-hint" id="clankery-hint-{{key}}">{{hint}}</p>
+        </div>
+      {{/each}}
+    </section>
+  </div>
+  <footer class="clankery-foot">
+    <button type="submit" class="clankery-foot__button"><i class="fa-solid fa-floppy-disk" inert></i> {{localize "CLANKERY.Workshop.Save"}}</button>
+  </footer>
+</div>

@@ -1,0 +1,72 @@
+{
+  "_id": "KsIs1LfFEy7C4DTE",
+  "_key": "!items!KsIs1LfFEy7C4DTE",
+  "type": "effect",
+  "name": "Effect: Deep Freeze",
+  "img": "systems/pf2e/icons/conditions/encumbered.webp",
+  "system": {
+    "slug": "effect-deep-freeze",
+    "description": {
+      "value": "<p>@Localize[CLANKERY.Effect.speed-penalty]</p>"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selector": "all-speeds",
+        "type": "status",
+        "value": "-(5 * @item.badge.value)"
+      },
+      {
+        "key": "GrantItem",
+        "uuid": "Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3",
+        "inMemoryOnly": true,
+        "predicate": [
+          {
+            "gte": [
+              "parent:badge:value",
+              3
+            ]
+          }
+        ]
+      }
+    ],
+    "duration": {
+      "sustained": false,
+      "value": 1,
+      "unit": "rounds",
+      "expiry": "turn-start"
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": {
+      "type": "counter",
+      "value": 1,
+      "min": 1,
+      "max": 3
+    },
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-effects.Item.KsIs1LfFEy7C4DTE"
+  }
+}

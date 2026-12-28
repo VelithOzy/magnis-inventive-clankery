@@ -1,0 +1,63 @@
+{
+  "_id": "gMzsHHszjmed1A88",
+  "_key": "!items!gMzsHHszjmed1A88",
+  "type": "feat",
+  "name": "Electrify Armor",
+  "img": "icons/commodities/tech/plating-metal-armor-piston.webp",
+  "system": {
+    "slug": "electrify-armor",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.electrify-armor]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "class",
+    "level": {
+      "value": 10
+    },
+    "prerequisites": {
+      "value": [
+        {
+          "value": "armor innovation"
+        }
+      ]
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor",
+        "manipulate",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "electrify-armor"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.gMzsHHszjmed1A88"
+  }
+}

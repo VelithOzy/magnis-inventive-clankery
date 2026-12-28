@@ -1,0 +1,102 @@
+{
+  "CLANKERY": {
+    "Gauge": { "Charge": "Charge" },
+    "Cost": {
+      "One": "Uma ação",
+      "Two": "Duas ações",
+      "Three": "Três ações",
+      "Free": "Ação livre",
+      "Reaction": "Reação"
+    },
+    "Kind": {
+      "feeds": "Geram Charge",
+      "drains": "Gastam Charge",
+      "shares": "Compartilham Charge",
+      "steady": "Não mexem na Charge"
+    },
+    "Area": {
+      "burst": "explosão de {distance} pés",
+      "cone": "cone de {distance} pés",
+      "emanation": "emanação de {distance} pés",
+      "line": "linha de {distance} pés"
+    },
+    "Console": {
+      "Title": "Console de Charge",
+      "Open": "Abrir o console de Charge",
+      "Toggle": "Console de Charge",
+      "ToggleHint": "Abre ou fecha o console de Charge do inventor selecionado, ou do seu.",
+      "NoInventor": "Nenhum inventor encontrado. Selecione um token que tenha a característica Overdrive.",
+      "Less": "Remover 1 Charge",
+      "LessHint": "Correção manual: remover 1 Charge",
+      "More": "Adicionar 1 Charge",
+      "MoreHint": "Correção manual: adicionar 1 Charge",
+      "Strikes": "Dano de Strike",
+      "StrikesHint": "Somado a cada Strike agora: 1 por Charge acumulada.",
+      "StrikesHintAssumed": "Somado aos Strikes que fazem parte de uma ação unstable: 1 por Charge que você age como se tivesse.",
+      "Unstable": "Dano unstable",
+      "UnstableHint": "Somado uma vez a uma ação unstable de dano usada agora: 2 por Charge acumulada, contadas antes de gastar.",
+      "UnstableHintStrict": "Somado uma vez a uma ação unstable de dano usada agora: 2 por Charge que sobra depois de pagar.",
+      "Checks": "{used} de {limit} testes de Overdrive usados nesta rodada",
+      "ChecksUnlimited": "{used} testes de Overdrive usados nesta rodada, sem limite",
+      "OutOfCombat": "Fora de um encontro. Charge só se acumula durante um.",
+      "Assume": "Agir como se tivesse",
+      "AssumeAmount": "Charge que você age como se tivesse",
+      "AssumeHint": "Para exploração. Escolha 2 para uma inovação pré-carregada, ou qualquer valor depois de 10 minutos de preparo. O medidor não é gasto.",
+      "UpTo": "até {amount}",
+      "Range": "{low} a {high}",
+      "NoCharge": "Nenhuma Charge para gastar",
+      "NoCheckLeft": "Nenhum teste restante nesta rodada",
+      "WithoutCheck": "Funciona, mas sem teste de Overdrive",
+      "Details": "Ler {name}",
+      "Empty": "Este personagem ainda não tem ações de Charge. Adicione-as pelos compêndios do Clankery.",
+      "UndoAction": "Desfazer {name}",
+      "UndoHint": "Devolve a Charge e o que este módulo conta: testes de Overdrive, reação, minas, morteiro e Unstable Redundancies. Também encerra o Overdrive que a ação emprestou a aliados e descarta um Strike que ainda espera o dano. Pontos de Vida e outros efeitos não voltam.",
+      "Companion": "Companheiro: {name}",
+      "NoCompanion": "não escolhido",
+      "CompanionHint": "Escolher qual construto é o seu companheiro"
+    },
+    "Spend": {
+      "Amount": "Charge a gastar",
+      "Left": "Charge restante",
+      "LeftOf": "{left} de {max}",
+      "Area": "Área",
+      "Performer": "Quem executa",
+      "Redundancies": "Usar Unstable Redundancies: só 1 Charge sai do medidor",
+      "Confirm": "Gastar {amount}",
+      "Use": "Usar",
+      "Cancel": "Cancelar"
+    },
+    "Card": {
+      "Spent": "Charge gasta: {spent} de {held}",
+      "SaveDC": "Salvamento de {save}, CD {dc}",
+      "BasicSaveDC": "Salvamento básico de {save}, CD {dc}",
+      "RollSave": "Rolar salvamento",
+      "RollAll": "Rolar todos",
+      "Apply": "Aplicar",
+      "Applied": "Aplicado",
+      "TargetGone": "Alvo removido",
+      "UnknownTarget": "Criatura desconhecida"
+    },
+    "Sheet": {
+      "Use": "Usar",
+      "Console": "Charge",
+      "Retool": "Converter"
+    },
+    "Workshop": {
+      "Title": "Oficina do Clankery",
+      "Open": "Abrir a oficina",
+      "Hint": "Escolha quanto o módulo faz por cada ação e defina as decisões de mesa.",
+      "Mode": { "off": "Desligado", "charge": "Charge", "full": "Completo" },
+      "ModeHint": {
+        "off": "Publica o card do item e deixa o resto com você.",
+        "charge": "Controla a Charge e publica um card com links. Você rola.",
+        "full": "Também rola o dano, adiciona um salvamento para cada criatura marcada como alvo e aplica os efeitos."
+      },
+      "SetAll": "Mudar todos",
+      "Level": "nível {level}",
+      "Rulings": "Decisões de mesa",
+      "Save": "Salvar oficina",
+      "Saved": "Oficina salva."
+    }
+  }
+}

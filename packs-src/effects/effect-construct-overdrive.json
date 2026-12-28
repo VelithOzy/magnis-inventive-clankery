@@ -1,0 +1,63 @@
+{
+  "_id": "YXt0PadscMrhRk1i",
+  "_key": "!items!YXt0PadscMrhRk1i",
+  "type": "effect",
+  "name": "Effect: Construct Overdrive",
+  "img": "systems/pf2e/icons/features/feats/overdrive-critical-success.webp",
+  "system": {
+    "slug": "effect-construct-overdrive",
+    "description": {
+      "value": "<p>@Localize[CLANKERY.Effect.companion-overdrive]</p>"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [
+      {
+        "key": "RollOption",
+        "option": "self:effect:overdrive-success"
+      },
+      {
+        "key": "FlatModifier",
+        "selector": "strike-damage",
+        "slug": "overdrive",
+        "value": "@item.badge.value"
+      }
+    ],
+    "duration": {
+      "sustained": false,
+      "value": -1,
+      "unit": "encounter",
+      "expiry": null
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": {
+      "type": "counter",
+      "value": 1,
+      "min": 1,
+      "max": 5
+    },
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-effects.Item.YXt0PadscMrhRk1i"
+  }
+}

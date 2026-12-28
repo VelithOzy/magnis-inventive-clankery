@@ -1,0 +1,650 @@
+{
+  "CLANKERY": {
+    "Area": {
+      "Target": "Alvo",
+      "Damage": "Dano",
+      "Healing": "Cura",
+      "Persistent": "{formula} persistent {type}",
+      "Feet": "{feet} pés",
+      "HitPoints": "{amount} PV",
+      "UseTargets": "Usar meus alvos",
+      "NoTargets": "Marque antes as criaturas da área como alvo.",
+      "NoSave": "{name} não tem salvamento de {save}.",
+      "NoDamageRoll": "A rolagem de dano deste card não existe mais. Aplique o dano manualmente.",
+      "EndGrab": "o agarrão termina",
+      "SpeedPenalty": "-{feet} pés em todas as Velocidades por 1 rodada",
+      "ConditionRound": "{name} por 1 rodada",
+      "ConditionTurn": "{name} até o fim do próximo turno dela",
+      "Push": "empurrada {feet} pés",
+      "MortarCentre": "Se o morteiro leve é a sua inovação, a área parte dele, e você pode deixar o seu espaço de fora.",
+      "Gigavolt": "Gigavolt: quando a linha encontra uma barreira sólida, ela pode ricochetear no ângulo que você escolher até usar todo o comprimento. Cada criatura é atingida uma vez.",
+      "GigavoltCone": "A linha pode terminar em um cone na primeira barreira:",
+      "ConeLength": "Cone do Gigavolt",
+      "ConeLengthHint": "Pés de linha que sobram na primeira barreira, para virar um cone. Exige gastar {charge} Charges. Deixe 0 para não ter cone.",
+      "GroundFire": "A área é terreno difícil até o início do seu próximo turno. Uma criatura que se move por ela rola um salvamento:",
+      "LeapDistance": "Salte até",
+      "LeapFall": "Mova o token você mesmo, em qualquer direção. Sem chão firme no fim, você cai depois da sua próxima ação ou no fim do turno.",
+      "NoHealingTarget": "{name} não achou ninguém para curar. Marque como alvo uma criatura viva ao seu lado que não tenha recebido essa cura nos últimos 10 minutos.",
+      "HealingApplied": "Já aplicada em {name}.",
+      "SearingImmunity": "A criatura não pode se beneficiar desta ação de novo por 10 minutos.",
+      "BleedCheck": "Se ela tem persistent bleed, pode tentar na hora um teste simples para encerrá-lo:",
+      "RollBleed": "Teste simples contra bleed: {name}",
+      "NothingToRepair": "{name}: a sua inovação não está danificada.",
+      "RepairTitle": "{name}: Repair",
+      "RepairDC": "CD de Repair",
+      "RepairDCHint": "O mestre pode definir outra CD.",
+      "RepairResults": "Um sucesso restaura {success} PV e um sucesso crítico, {crit} PV. Uma falha crítica causa {damage} de dano à inovação, menos a Dureza dela.",
+      "RepairDamage": "Falha crítica: dano em {name} antes da Dureza",
+      "Repaired": "{name} recupera {amount} PV.",
+      "RepairDamaged": "{name} sofre {amount} de dano.",
+      "RepairNothing": "{name} continua como estava.",
+      "burst": "explosão de {distance} pés",
+      "cone": "cone de {distance} pés",
+      "emanation": "emanação de {distance} pés",
+      "line": "linha de {distance} pés"
+    },
+    "Settings": {
+      "automation": {
+        "Name": "Níveis de automação",
+        "Hint": "Quanto o módulo faz em cada ação."
+      },
+      "autoRetool": {
+        "Name": "Converter novos inventores",
+        "Hint": "Quando um inventor oficial entra no mundo, oferece a conversão para a versão com Charge. Talentos oficiais adicionados depois a um inventor com Charge são trocados sem perguntar."
+      },
+      "hardCap": {
+        "Name": "No máximo dois testes de Overdrive por rodada",
+        "Hint": "Decisão de mesa: Legendary Overdrive e um sucesso crítico não se somam para dar uma terceira ação de Overdrive na mesma rodada."
+      },
+      "strictOrder": {
+        "Name": "Pagar antes de contar o bônus",
+        "Hint": "Decisão de mesa: o dano adicional de uma ação unstable conta só a Charge que sobra depois do custo. Desligado, conta a Charge acumulada quando a ação é declarada."
+      },
+      "duoDragonCheck": {
+        "Name": "Teste de Overdrive em Duo Dragon Kick",
+        "Hint": "Decisão de mesa: comandar o construto como parte de Duo Dragon Kick também permite um teste de Overdrive."
+      },
+      "shareWithConstruct": {
+        "Name": "Construto compartilha o Overdrive",
+        "Hint": "O construto companheiro soma a Charge do inventor ao dano dos próprios Strikes."
+      },
+      "deepFreezeUnstable": {
+        "Name": "Deep Freeze é unstable",
+        "Hint": "Trata Deep Freeze como uma ação unstable: ela recebe o dano adicional dessas ações e funciona com Unstable Redundancies."
+      },
+      "oilFireBonus": {
+        "Name": "Oil Fire recebe o bônus das ações unstable",
+        "Hint": "Decisão de mesa: o dano persistent fire de Oil Fire também recebe 2 de dano por Charge acumulada, em todo resultado que queima a criatura."
+      },
+      "strictMines": {
+        "Name": "Minas grátis exigem Charge",
+        "Hint": "Decisão de mesa: as minas grátis de Xidao Sea Mine Drop só podem ser colocadas enquanto você tiver pelo menos 1 Charge. Elas continuam sem custo."
+      },
+      "turnPrompts": {
+        "Name": "Avisos no início do turno",
+        "Hint": "Oferece ao jogador ações livres como Clockwork Celerity quando o turno dele começa."
+      },
+      "consoleOpen": {
+        "Name": "Abrir o console de Charge sozinho",
+        "Hint": "Mostra o console quando um encontro começa ou quando chega o seu turno."
+      },
+      "consolePosition": {
+        "Name": "Posição do console",
+        "Hint": "Onde o console de Charge foi deixado pela última vez."
+      },
+      "motion": {
+        "Name": "Animações",
+        "Hint": "Anima o medidor de Charge. A preferência de movimento reduzido do seu sistema é sempre respeitada."
+      },
+      "sheetGauge": {
+        "Name": "Medidor de Charge na ficha",
+        "Hint": "Mostra um pequeno medidor ao lado de Charge, em Recursos, na barra lateral da ficha."
+      }
+    },
+    "GM": {
+      "None": "Isto precisa de um mestre conectado.",
+      "Failed": "O cliente do mestre não aplicou a mudança. Peça para ele fazer isso à mão."
+    },
+    "Requirements": {
+      "NoResource": "{name} não tem Charge. Converta o inventor primeiro.",
+      "OnlyUnstable": "Só ações unstable podem ser usadas assim, e {name} não é uma delas.",
+      "Innovation": "{name} precisa desta inovação: {list}.",
+      "Charge": "{name} precisa de mais Charge: pelo menos {min}. Você tem {held}.",
+      "FullCharge": "Isto precisa da Charge completa. Você tem {held} de {max}.",
+      "GrabbedFoe": "Marque como alvo uma criatura que esteja grabbed ou restrained.",
+      "NoCompanion": "Seu construto companheiro não foi encontrado. Dê ao jogador a posse do ator do construto.",
+      "CompanionAdjacent": "{name} precisa estar adjacente a você.",
+      "OffensiveBoost": "Isto precisa da modificação Offensive Boost.",
+      "WearInnovation": "Você precisa estar vestindo sua inovação de armadura."
+    },
+    "Companion": {
+      "Title": "Construto companheiro",
+      "Hint": "Qual destes construtos é o companheiro de {name}? Você pode mudar isso depois no console de Charge."
+    },
+    "Innovation": {
+      "armor": "Armadura",
+      "weapon": "Arma",
+      "construct": "Construto",
+      "mortar": "Morteiro leve"
+    },
+    "Overdrive": {
+      "CheckTitle": "{name}: teste de Overdrive"
+    },
+    "Use": {
+      "NotEnough": "Charge insuficiente para {name}. Você tem {held}.",
+      "NotOwner": "Você não controla {name}.",
+      "Failed": "Não foi possível concluir {name}. A Charge gasta foi devolvida. Veja o console do navegador (F12) para detalhes.",
+      "Busy": "Termine {name} primeiro."
+    },
+    "Effect": {
+      "overdrive": "Você soma sua Charge ao dano dos seus Strikes. O contador mostra a sua Charge.",
+      "companion-overdrive": "Este construto soma a Charge do inventor ao dano dos próprios Strikes.",
+      "ally-overdrive": "Um inventor emprestou Charge para você. Seus Strikes causam esse valor a mais de dano. Quando isto termina, o inventor recupera tudo menos uma.",
+      "shared-overdrive": "Um inventor compartilha Charge com você até o fim do encontro. Seus Strikes causam esse valor a mais de dano. Quando um Strike seu causa dano, o inventor ganha 1 Charge no início do próximo turno dele.",
+      "strike": "A Charge gasta neste Strike ainda conta no dano dele. Isto termina quando o dano é rolado.",
+      "speed-penalty": "Suas Velocidades estão reduzidas.",
+      "condition": "Você tem esta condição até o efeito terminar.",
+      "clockwork-celerity": "Você está quickened neste turno. A ação extra só serve para Fiddling Movement ou para a ação de Overdrive da sua própria inovação.",
+      "siege-celerity": "Você está quickened neste turno. A ação extra só serve para carregar o morteiro leve ou usar Launch.",
+      "electrify-armor": "Uma criatura que toca em você, ou que acerta você com um ataque desarmado ou uma arma corpo a corpo sem alcance, sofre dano electricity. Isto termina antes se você tirar a armadura.",
+      "geobukseon-retaliation": "Você tem bônus na CA e resistência a dano físico.",
+      "searing-immunity": "Você não pode se beneficiar de Searing Restoration até isto terminar.",
+      "aid-prepared": "Você está pronto para usar Aid neste aliado com suas engenhocas."
+    },
+    "Integrations": {
+      "Dailies": {
+        "Ally": "Aliado {number}",
+        "None": "Ninguém"
+      },
+      "Trigger": {
+        "FullCharge": "Charge no máximo. Qualquer ganho a mais se perde, então é hora de uma ação unstable.",
+        "OfferTitle": "Sem Charge",
+        "OfferText": "Você gastou sua última Charge e ainda pode fazer uma ação de Overdrive nesta rodada. Usar Fiddling Movement?",
+        "HostileAura": "Essa aura é encrenca, e você tem Charge de sobra. Explosive Leap pode tirar você daí.",
+        "EncounterEnd": "O encontro acabou e a Charge se foi. Até o próximo, ações unstable precisam de tempo para acumular energia antes."
+      }
+    },
+    "Item": {
+      "inventor": "<p>Você constrói máquinas que estão sempre a um empurrão da grandeza, e nunca para de empurrar. Esta versão do inventor funciona com <strong>Charge</strong>. Ações de Overdrive acumulam Charge, ações unstable queimam Charge, e guardar Charge deixa os seus Strikes mais fortes.</p><p>Sua inovação, as modificações dela e todas as outras características de classe são as oficiais. Só mudam Overdrive, Explode e os talentos que dependem deles. As novas versões desses talentos estão nos compêndios Clankery.</p>",
+      "overdrive": "<p>Seu equipamento guarda como Charge a energia que recebe. Você começa cada encontro sem Charge, e o que sobrar some quando o encontro termina. Você pode ter 2 Charges, 3 a partir do nível 3, 4 a partir do nível 7 e 5 a partir do nível 15. Enquanto tiver pelo menos 1 Charge, você está em Overdrive.</p><p><strong>Dano</strong> Cada Charge que você tem soma 1 de dano aos seus Strikes. Se uma ação unstable causa dano sem um Strike, ela recebe 2 de dano por Charge, uma única vez. Conte as Charges que você tinha antes de pagar pela ação.</p><p><strong>Teste de Overdrive</strong> Ao terminar uma ação com o traço overdrive, role Crafting contra a CD padrão do seu nível: @Check[crafting|dc:@self.level].</p><ul><li><strong>Sucesso crítico</strong> Você ganha 1 Charge e pode usar mais uma ação de Overdrive nesta rodada.</li><li><strong>Sucesso</strong> Você ganha 1 Charge.</li><li><strong>Falha</strong> Nada acontece.</li></ul><p><strong>Limite</strong> Você pode usar uma ação de Overdrive por rodada, contada do início do seu turno até o início do próximo. Vários sucessos críticos na mesma rodada continuam dando só uma a mais.</p><p><strong>Ações</strong> Todo inventor aprende @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.5kOPOEbFxIZVlm2r]. Sua inovação acrescenta a dela: @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.FiOGfYZur1DdScqk] para armadura, @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.bj95TKsfx0vN8xlO] para arma, @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.L3aj6HX7mRGP4jAS] para construto ou @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.a0MkOav20oh52Zbf] para morteiro leve.</p>",
+      "explode-feature": "<p>Você sabe fazer sua inovação soltar a Charge de propósito. Você aprende @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.qVCfNKwZjdmVVZrS], e talentos podem ensinar outras ações com o traço unstable.</p><p><strong>Ações unstable</strong> Você precisa de pelo menos 1 Charge para usar uma. Escolha quantas Charges gastar, do mínimo da ação até todas as que você tem. Os efeitos crescem com esse número, e as Charges saem depois que a ação é resolvida. Não há teste simples, e nada bloqueia você depois.</p><p><strong>Fora de encontros</strong> Você não acumula Charge, mas sua inovação ainda pode ser unstable:</p><ul><li>Mantenha a máquina aquecida como atividade de exploração. Uma vez por minuto, você pode usar uma ação unstable como se tivesse 2 Charges.</li><li>Acumule pressão por 10 minutos. No fim, use na hora uma ação unstable como se tivesse quantas Charges quiser, até o seu máximo.</li></ul>",
+      "expert-overdrive": "<p>Você se torna expert em Crafting e pode ter até 3 Charges.</p>",
+      "master-overdrive": "<p>Você se torna master em Crafting e pode ter até 4 Charges.</p>",
+      "legendary-overdrive": "<p>Você se torna legendary em Crafting e pode ter até 5 Charges.</p><p>Você também pode usar mais uma ação de Overdrive em cada rodada: duas, ou três depois de um sucesso crítico em um teste de Overdrive.</p>",
+      "archetype-overdrive": "<p>Regra opcional para personagens com o arquétipo de inventor. Fale com o mestre antes de adicionar.</p><p>Você guarda Charge como um inventor, mas nunca mais do que 2, em qualquer nível. Você começa cada encontro sem Charge e perde no fim o que sobrar. Cada Charge que você tem soma 1 de dano aos seus Strikes.</p><p>Você aprende @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.5kOPOEbFxIZVlm2r] e pode usar uma ação de Overdrive por rodada. Cada uma termina com um teste de Overdrive, @Check[crafting|dc:@self.level]: 1 Charge em um sucesso e, em um sucesso crítico, também mais uma ação de Overdrive nesta rodada.</p><p>Suas ações unstable agora gastam Charge e não precisam de teste simples. Use as versões dos compêndios Clankery.</p>",
+      "fiddling-movement": "<p>Você usa @UUID[Compendium.pf2e.actionspf2e.Item.Bcxarzksqt9ezrs6] enquanto aperta, dá corda e ajusta o equipamento. O movimento inteiro conta como mexer em objetos, então tudo que reage a uma ação de manipulate pode reagir em qualquer ponto dele.</p><p>Depois, faça um teste de Overdrive: @Check[crafting|dc:@self.level].</p>",
+      "kinetic-maneuver": "<p>Você põe a força da armadura em um golpe de corpo, e ela aproveita o que sobra. Use uma destas ações, com a penalidade de ataques múltiplos normal:</p><ul><li>@UUID[Compendium.pf2e.actionspf2e.Item.Dt6B1slsBy8ipJu9]</li><li>@UUID[Compendium.pf2e.actionspf2e.Item.PMbdMWc2QroouFGD]</li><li>@UUID[Compendium.pf2e.actionspf2e.Item.lOE4yjUnETTdaf2T]</li><li>@UUID[Compendium.pf2e.actionspf2e.Item.7blmbDrQFNfdT731]</li><li>@UUID[Compendium.pf2e.actionspf2e.Item.ge56Lu1xXVFYUnLP]</li><li>@UUID[Compendium.pf2e.actionspf2e.Item.XMcnh4cSI32tljXa]</li><li>@UUID[Compendium.pf2e.actionspf2e.Item.VMozDqMMuK5kpoX4]</li></ul><p>Depois, faça um teste de Overdrive: @Check[crafting|dc:@self.level].</p><p>Em um sucesso crítico na ação escolhida, some ao teste de Overdrive o bônus de item que você teve nela. Se escolheu Hide ou Sneak, você sempre recebe +1 de bônus de circunstância no teste de Overdrive em vez disso, porque o mestre mantém o resultado em segredo.</p>",
+      "kinetic-strike": "<p>Você transforma o coice de um golpe em energia. Faça um @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR] corpo a corpo ou à distância com a sua inovação de arma.</p><p>Depois, faça um teste de Overdrive: @Check[crafting|dc:@self.level].</p><p>Em um acerto crítico, some ao teste de Overdrive o bônus de item da rolagem de ataque. Mesmo errando, você faz o teste. Resolva o dano do Strike antes de ganhar a Charge.</p>",
+      "command-construct": "<p>Você dá uma ordem ao seu construto. Com 1 ação, ele pode usar 2 ações neste turno. Com 2 ações, ele pode usar 3.</p><p>Faça o teste de Overdrive na hora, antes de o construto agir: @Check[crafting|dc:@self.level].</p><p>Se você gastou 2 ações na ordem, o teste recebe um bônus de circunstância: +1, ou +2 para um construto advanced, +3 para um incredible e +4 para um paragon.</p><p>Sem ação de Overdrive sobrando na rodada, você ainda pode dar ordens, mas sem o teste.</p>",
+      "load-light-mortar": "<p>Você carrega o seu morteiro leve. Ele precisa estar montado e ao seu lado.</p><p>Você pode fazer disto uma ação de Overdrive. Nesse caso, faça um teste de Overdrive: @Check[crafting|dc:@self.level]. O mesmo vale para a recarga que faz parte de @UUID[Compendium.pf2e.actionspf2e.Item.qYdreGwopQ1ODgC6], com um único teste para a atividade inteira.</p>",
+      "launch-light-mortar": "<p>Você dispara o morteiro leve carregado em um ponto que consegue ver. O incremento de alcance é de 120 pés, e você pode usar Launch uma vez por rodada. Criaturas em um @Template[burst|distance:10] sofrem @Damage[((2+floor((@actor.level-1)/4))d6+@actor.system.resources.clankeryCharge.value)[bludgeoning]|options:area-damage] de dano, com salvamento @Check[reflex|against:inventor|basic|options:area-effect].</p><p>O dano começa em 2d6 e cresce 1d6 nos níveis 5, 9, 13 e 17. Como em um Strike, soma 1 de dano por Charge que você tem. O seu Offensive Boost também vale.</p>",
+      "assistive-gadgets": "<p>Você prepara um aparelho útil para um aliado a até 15 pés. Até o início do seu próximo turno, você está pronto para usar @UUID[Compendium.pf2e.actionspf2e.Item.HCl3pzVefiv9ZKQW] nesse aliado, sem outra preparação, e pode rolar Crafting para isso.</p><p>Depois, faça um teste de Overdrive: @Check[crafting|dc:@self.level].</p><p>Em um sucesso crítico, a sua rolagem de Aid recebe um bônus de circunstância igual às Charges que você tiver no momento em que rolar.</p>",
+      "charge": "<p>Você não faz nada além de alimentar a máquina. Faça um teste de Overdrive com resultados próprios: @Check[crafting|dc:@self.level].</p><ul><li><strong>Sucesso crítico</strong> +3 Charges</li><li><strong>Sucesso</strong> +2 Charges</li><li><strong>Falha</strong> +1 Charge</li><li><strong>Falha crítica</strong> Nada</li></ul><p>Este teste nunca dá outra ação de Overdrive.</p>",
+      "magical-sensors": "<p>Seus instrumentos tremem quando alguém conjura uma magia. Você ganha @UUID[Compendium.pf2e.feats-srd.Item.MjQyTcV8Jiv1Jtln] e pode rolar Crafting no lugar da perícia da tradição da magia.</p><p>Quando usar essa reação, faça depois um teste de Overdrive, se ainda tiver uma ação de Overdrive nesta rodada: @Check[crafting|dc:@self.level].</p><p>Para identificar uma magia sem rolar, você ainda precisa do grau de proficiência na perícia da tradição dela.</p>",
+      "explode": "<p>Sua inovação solta a energia de uma vez. Gaste pelo menos 1 Charge. Criaturas em uma @Template[emanation|distance:5] sofrem dano fire, com salvamento @Check[reflex|against:inventor|basic|options:area-effect]. Você é o centro se veste ou segura a inovação. Senão, o centro é o construto ou o morteiro, e com um morteiro você pode deixar de fora o seu próprio espaço.</p><p><strong>Dano</strong> 1d6 por Charge gasta, mais 2 por Charge que você tinha. Os dados por Charge passam a 2d6 no nível 5, 3d6 no nível 9 e 4d6 no nível 17. Gastando tudo o que você tem: @Damage[((max(1,@actor.system.resources.clankeryCharge.value)*ternary(gte(@actor.level,17),4,ternary(gte(@actor.level,9),3,ternary(gte(@actor.level,5),2,1))))d6+2*max(1,@actor.system.resources.clankeryCharge.value))[@actor.flags.system.inventor.explode]|options:area-damage].</p><p><strong>Área</strong> Com Breakthrough Innovation, você pode escolher uma @Template[emanation|distance:10]. Com Revolutionary Innovation, também pode escolher uma @Template[emanation|distance:15].</p>",
+      "explosive-leap": "<p>Você aponta uma explosão para o chão e pega carona nela. Gaste pelo menos 1 Charge e salte até 15 pés por Charge gasta, em qualquer direção.</p><p>Se não houver nada firme embaixo de você no fim, você cai depois da sua próxima ação, ou no fim do turno se não fizer outra ação.</p><p>Seu construto pode fazer esta ação no seu lugar, desde que você tenha dado uma ordem a ele neste turno. Ele usa a sua Charge e a sua CD de classe.</p>",
+      "haphazard-repair": "<p><strong>Requisitos</strong> Você está com a Charge no máximo.</p><p>Você conserta sua inovação na marra. Gaste 3 Charges, ou 2 se esse for o seu máximo, e use @UUID[Compendium.pf2e.actionspf2e.Item.bT3skovyLUtP22ME] na sua inovação com esta única ação. Você precisa de um kit de reparo e tem que estar vestindo a inovação, segurando a inovação ou ao lado dela. Não precisa de uma superfície plana.</p><p>O mestre define a CD. A CD padrão do seu nível é uma boa escolha: @Check[crafting|dc:@self.level].</p>",
+      "oil-fire": "<p><strong>Requisitos</strong> Você está com uma criatura @UUID[Compendium.pf2e.conditionitems.Item.kWc1fhmv9LBiTuei].</p><p>Você borrifa óleo quente da armadura na criatura. Gaste pelo menos 1 Charge. Ela faz um salvamento @Check[reflex|against:inventor].</p><ul><li><strong>Sucesso crítico</strong> O agarrão termina.</li><li><strong>Sucesso</strong> O agarrão termina, e a criatura sofre 1 de dano persistent fire por Charge gasta: @Damage[(max(1,@actor.system.resources.clankeryCharge.value))[persistent,fire]].</li><li><strong>Falha</strong> A criatura sofre 2 de dano persistent fire por Charge gasta: @Damage[(2*max(1,@actor.system.resources.clankeryCharge.value))[persistent,fire]].</li><li><strong>Falha crítica</strong> A criatura sofre 4 de dano persistent fire por Charge gasta: @Damage[(4*max(1,@actor.system.resources.clankeryCharge.value))[persistent,fire]].</li></ul><p>Os links consideram que você gasta tudo o que tem. A Charge que você guarda não soma dano aqui.</p>",
+      "searing-restoration": "<p>Você fecha feridas com calor e esperança. Gaste pelo menos 1 Charge. Você ou uma criatura viva ao seu lado recupera 1d10 Pontos de Vida por Charge gasta, 2d10 a partir do nível 5, 3d10 a partir do nível 9 e 4d10 a partir do nível 17. Gastando tudo o que você tem: @Damage[(max(1,@actor.system.resources.clankeryCharge.value)*ternary(gte(@actor.level,17),4,ternary(gte(@actor.level,9),3,ternary(gte(@actor.level,5),2,1))))d10[healing]].</p><p>Se o alvo tem dano persistent bleed, ele pode tentar na hora o teste simples para encerrar um deles, com CD 10. Depois disso, ele não pode se beneficiar de Searing Restoration de novo por 10 minutos.</p><p>Seu construto pode fazer esta ação no seu lugar, mas não para restaurar a si mesmo.</p>",
+      "wukong-extension": "<p><strong>Acesso</strong> Você vem de Tian Xia ou cultua Sun Wukong.</p><p>Sua arma dispara muito além do comprimento normal. Gaste pelo menos 2 Charges e faça um @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR] corpo a corpo com a sua inovação de arma. O alcance dela é de 20 pés, mais 10 pés para cada Charge além da segunda: 30 pés com 3, 40 com 4 e 50 com 5.</p><p>O Strike tem o bônus normal de 1 de dano por Charge que você tinha antes de pagar.</p>",
+      "duo-dragon-kick": "<p><strong>Requisitos</strong> Seu construto está ao seu lado.</p><p>Vocês dois decolam lado a lado. Gaste pelo menos 1 Charge. Você e o construto usam @UUID[Compendium.pf2e.actionspf2e.Item.d5I6018Mci2SWokk] na mesma direção, e cada um faz um @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR] desarmado antes ou depois do salto. Isto é uma ordem para o construto e usa todas as ações dele no turno.</p><p><strong>Distância</strong> Por Charge gasta, os dois saltos vão 10 pés mais longe na horizontal ou 5 pés mais alto.</p><p>Os dois Strikes têm o bônus normal de 1 de dano por Charge que você tinha. Se os dois acertarem a mesma criatura, some o dano antes de aplicar as resistências e fraquezas dela.</p>",
+      "megaton-strike": "<p>Você descarrega uma câmara de pressão em um só golpe. Gaste pelo menos 1 Charge e faça um @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR]. Ele causa mais um dado de dano da arma por Charge gasta.</p><ul><li><strong>Armadura</strong> Um Strike corpo a corpo, desarmado ou com uma arma que você preparou hoje.</li><li><strong>Construto</strong> O construto faz o Strike.</li><li><strong>Arma</strong> Um Strike corpo a corpo ou à distância com a inovação.</li></ul><p>O Strike tem o bônus normal de 1 de dano por Charge que você tinha antes de pagar. As Charges são gastas mesmo se você errar.</p>",
+      "clockwork-celerity": "<p><strong>Gatilho</strong> Seu turno começa.</p><p><strong>Requisitos</strong> Você tem pelo menos 2 Charges.</p><p>Você dá corda em todas as molas ao mesmo tempo. Gaste 2 Charges. Você fica @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl] até o fim do turno. A ação extra só serve para @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.5kOPOEbFxIZVlm2r] ou para a ação de Overdrive da sua própria inovação. O limite de ações de Overdrive por rodada continua valendo.</p>",
+      "siege-celerity": "<p><strong>Gatilho</strong> Seu turno começa.</p><p><strong>Requisitos</strong> Você tem pelo menos 2 Charges.</p><p>A equipe do morteiro é você, com o dobro da velocidade. Gaste 2 Charges. Você fica @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl] até o fim do turno. A ação extra só serve para carregar o morteiro leve ou usar Launch. Você continua limitado a um Launch por rodada.</p>",
+      "megavolt": "<p>Um raio salta da sua inovação. Gaste pelo menos 1 Charge. Criaturas em uma @Template[line|distance:60] sofrem dano electricity, com salvamento @Check[reflex|against:inventor|basic|options:area-effect].</p><p><strong>Dano</strong> 1d12 por Charge gasta, mais 2 por Charge que você tinha. Os dados por Charge passam a 2d12 no nível 9 e 3d12 no nível 17. Gastando tudo o que você tem: @Damage[((max(1,@actor.system.resources.clankeryCharge.value)*ternary(gte(@actor.level,17),3,ternary(gte(@actor.level,9),2,1)))d12+2*max(1,@actor.system.resources.clankeryCharge.value))[electricity]|options:area-damage].</p><p><strong>Área</strong> Com Breakthrough Innovation, você pode escolher uma @Template[line|distance:90]. Com Revolutionary Innovation, também pode escolher uma @Template[line|distance:120].</p><p>Seu construto pode fazer esta ação no seu lugar, desde que você tenha dado uma ordem a ele neste turno. Ele usa a sua Charge e a sua CD de classe.</p>",
+      "silk-bracelet": "<p><strong>Acesso</strong> Você vem de Tian Xia.</p><p>Você enrola um inimigo em fio envenenado. Gaste pelo menos 2 Charges e faça um @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR] corpo a corpo. Se acertar, o alvo também faz um salvamento @Check[fortitude|against:inventor]. O Strike tem o bônus normal de 1 de dano por Charge que você tinha antes de pagar.</p><ul><li><strong>Sucesso crítico</strong> Nenhum outro efeito.</li><li><strong>Sucesso</strong> O alvo sofre uma penalidade de estado em todas as Velocidades por 1 rodada: 10 pés, mais 5 pés para cada Charge além da segunda.</li><li><strong>Falha</strong> A mesma penalidade, e 1d4 de dano persistent poison por Charge gasta: @Damage[(max(2,@actor.system.resources.clankeryCharge.value))d4[persistent,poison]].</li><li><strong>Falha crítica</strong> Como na falha, e o alvo fica @UUID[Compendium.pf2e.conditionitems.Item.eIcWbB5o3pP6OIMe] até o fim do próximo turno dele.</li></ul><p>Seu construto pode fazer esta ação no seu lugar, desde que você tenha dado uma ordem a ele neste turno. Ele usa a sua Charge e a sua CD de classe.</p>",
+      "xidao-sea-mine-drop": "<p><strong>Acesso</strong> Você vem de Tian Xia.</p><p><strong>Requisitos</strong> Você está debaixo d'água.</p><p>Você solta minas flutuantes. Gaste 1 ou mais Charges e coloque uma mina por Charge em espaços desocupados a até 30 pés. As minas anteriores desta ação param de funcionar, e uma mina fora da água não faz nada.</p><p>Uma mina explode quando uma criatura Pequena ou maior entra no espaço dela, ou quando você a detona com uma ação de @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F] a até 50 pés de distância. Criaturas em uma @Template[emanation|distance:5] em volta dela sofrem @Damage[(max(3,floor(@actor.level/2)))d4[bludgeoning],1d4[piercing]|options:area-damage] de dano, com salvamento @Check[reflex|against:inventor|basic|options:area-effect].</p><p>A mina causa 3d4 de dano bludgeoning no nível 6, e mais 1d4 no nível 8 e a cada 2 níveis depois. A Charge que você guarda não soma dano aqui.</p><p><strong>Minas grátis</strong> A cada dia, você pode colocar sem pagar um total de minas igual ao seu máximo de Charge. Elas voltam nos seus preparativos diários.</p><p>Você pode levar 1 minuto para esconder uma mina. A CD de Stealth dela é a sua CD de Crafting.</p>",
+      "guardian-lion-roar": "<p>Sua inovação ruge como um guardião de templo. Gaste pelo menos 1 Charge. Criaturas na linha sofrem dano sonic, com salvamento @Check[fortitude|against:inventor|basic|options:area-effect], mais 2 de dano por Charge que você tinha. Gastando tudo o que você tem: @Damage[((max(1,@actor.system.resources.clankeryCharge.value)*ternary(gte(max(1,@actor.system.resources.clankeryCharge.value),3),2,1))d8+2*max(1,@actor.system.resources.clankeryCharge.value))[sonic]|options:area-damage].</p><table><thead><tr><th>Charge gasta</th><th>Área</th><th>Dano</th><th>Off-guard por 1 rodada em</th></tr></thead><tbody><tr><td>1</td><td>@Template[line|distance:10]</td><td>1d8</td><td>falha ou pior</td></tr><tr><td>2</td><td>@Template[line|distance:20]</td><td>2d8</td><td>falha ou pior</td></tr><tr><td>3</td><td>@Template[line|distance:30]</td><td>6d8</td><td>sucesso ou pior</td></tr><tr><td>4</td><td>@Template[line|distance:40]</td><td>8d8</td><td>sucesso ou pior</td></tr><tr><td>5</td><td>@Template[line|distance:50]</td><td>10d8</td><td>sucesso ou pior</td></tr></tbody></table><p>Uma criatura com esse resultado fica @UUID[Compendium.pf2e.conditionitems.Item.AJh5ex99aV6VTggg] por 1 rodada.</p><p>Seu construto pode fazer esta ação no seu lugar, desde que você tenha dado uma ordem a ele neste turno. Ele usa a sua Charge e a sua CD de classe.</p>",
+      "recoiling-relocation": "<p><strong>Gatilho</strong> Você usa Launch com o seu morteiro leve e está ao lado dele.</p><p>Você deixa o coice levar vocês dois. Gaste pelo menos 1 Charge. Você e o morteiro se movem até metade da Velocidade do morteiro por Charge gasta, o que dá 10 pés por Charge com a Velocidade normal de 20 pés. Você precisa terminar ao lado dele.</p>",
+      "distracting-explosion": "<p><strong>Gatilho</strong> Uma criatura ao seu alcance usa uma ação de concentrate.</p><p>Você detona uma pequena explosão na cara dela. Faça um @UUID[Compendium.pf2e.actionspf2e.Item.VjxZFuUXrCU94MWR] corpo a corpo contra essa criatura com um ataque que se beneficia do seu Offensive Boost. A sua penalidade de ataques múltiplos não se aplica, e este ataque não conta para ela.</p><p><strong>Unstable</strong> Esta reação não custa nada. Se você estiver com a Charge no máximo, pode gastar tudo. A reação então tem o traço unstable, e um acerto interrompe a ação.</p><p>O Strike tem o bônus normal de 1 de dano por Charge que você tinha antes de pagar.</p><p>Seu construto pode usar esta reação no seu lugar, mesmo fora do turno dele. Ela gasta a sua reação.</p>",
+      "electrify-armor": "<p><strong>Requisitos</strong> Você está vestindo a sua inovação de armadura.</p><p>Você passa uma corrente pelas placas por 1 minuto, ou até tirar a armadura. Gaste pelo menos 1 Charge. Uma criatura sofre dano electricity, sem salvamento, cada vez que toca em você, acerta você com um ataque desarmado ou acerta você com uma arma corpo a corpo sem alcance.</p><table><thead><tr><th>Charge gasta</th><th>Dano</th></tr></thead><tbody><tr><td>1</td><td>@Damage[(ternary(gte(@actor.level,15),2,1))d4[electricity]]</td></tr><tr><td>2</td><td>@Damage[(ternary(gte(@actor.level,15),2,1))d6[electricity]]</td></tr><tr><td>3</td><td>@Damage[(ternary(gte(@actor.level,15),2,1))d8[electricity]]</td></tr><tr><td>4</td><td>@Damage[(ternary(gte(@actor.level,15),2,1))d10[electricity]]</td></tr><tr><td>5</td><td>@Damage[(ternary(gte(@actor.level,15),2,1))d12[electricity]]</td></tr></tbody></table><p>Com Revolutionary Innovation, role dois dados em vez de um. A Charge que você guarda não soma dano aqui.</p>",
+      "geobukseon-retaliation": "<p><strong>Acesso</strong> Você vem de Tian Xia.</p><p><strong>Gatilho</strong> Você está prestes a sofrer dano.</p><p>Sua armadura se fecha e responde com espinhos e chamas. Gaste pelo menos 3 Charges.</p><p>Até o fim do seu próximo turno, você tem +4 de bônus de circunstância na CA e resistência a dano bludgeoning, piercing e slashing igual às Charges gastas. A resistência vale contra o dano do gatilho. O bônus na CA chega tarde demais para mudar esse acerto.</p><p>Criaturas em uma @Template[emanation|distance:5] sofrem 1d4 de dano piercing e 1 de dano persistent fire por Charge gasta, mais 2 de dano piercing por Charge que você tinha, com salvamento @Check[reflex|against:inventor|basic|options:area-effect]. Gastando tudo o que você tem: @Damage[((max(3,@actor.system.resources.clankeryCharge.value))d4+2*max(3,@actor.system.resources.clankeryCharge.value))[piercing],(max(3,@actor.system.resources.clankeryCharge.value))[persistent,fire]|options:area-damage].</p>",
+      "celestial-cacophony": "<p><strong>Acesso</strong> Você vem de Tian Xia.</p><p>Sua arma solta fogos de artifício. Gaste pelo menos 1 Charge. Criaturas em um cone de 10 pés por Charge gasta sofrem 2d6 de dano fire e 2d6 de dano sonic por Charge gasta, mais 2 de dano fire por Charge que você tinha, com salvamento @Check[fortitude|against:inventor|basic|options:area-effect]. Gastando tudo o que você tem: @Damage[((2*max(1,@actor.system.resources.clankeryCharge.value))d6+2*max(1,@actor.system.resources.clankeryCharge.value))[fire],(2*max(1,@actor.system.resources.clankeryCharge.value))d6[sonic]|options:area-damage].</p><p><strong>Área</strong> @Template[cone|distance:10], @Template[cone|distance:20], @Template[cone|distance:30], @Template[cone|distance:40], @Template[cone|distance:50].</p><p><strong>Chão em chamas</strong> Até o início do seu próximo turno, a área é terreno difícil. Uma criatura que se mova por ela faz um salvamento @Check[reflex|against:inventor|options:area-effect]. Em uma falha, ela sofre 1d4 de dano persistent fire por Charge gasta: @Damage[(max(1,@actor.system.resources.clankeryCharge.value))d4[persistent,fire]].</p>",
+      "deep-freeze": "<p>Seu sistema de refrigeração funciona bem até demais. Gaste pelo menos 1 Charge. Criaturas em um cone de 15 pés por Charge gasta sofrem 2d8 de dano cold por Charge gasta, mais 2 por Charge que você tinha, com salvamento @Check[reflex|against:inventor|basic|options:area-effect]. Gastando tudo o que você tem: @Damage[((2*max(1,@actor.system.resources.clankeryCharge.value))d8+2*max(1,@actor.system.resources.clankeryCharge.value))[cold]|options:area-damage].</p><p><strong>Área</strong> @Template[cone|distance:15], @Template[cone|distance:30], @Template[cone|distance:45], @Template[cone|distance:60], @Template[cone|distance:75].</p><p>Criaturas que não tiveram um sucesso crítico também ficam mais lentas por 1 rodada, como penalidade de estado em todas as Velocidades:</p><ul><li><strong>Sucesso</strong> 5 pés.</li><li><strong>Falha</strong> 10 pés.</li><li><strong>Falha crítica</strong> 15 pés, e a criatura fica @UUID[Compendium.pf2e.conditionitems.Item.xYTAsEpcJE1Ccni3]{Slowed 1}.</li></ul><p>Seu construto pode fazer esta ação no seu lugar, desde que você tenha dado uma ordem a ele neste turno. Ele usa a sua Charge e a sua CD de classe.</p>",
+      "negate-damage": "<p><strong>Gatilho</strong> Você está prestes a sofrer dano.</p><p>Sua armadura leva o golpe por você. Gaste pelo menos 1 Charge e reduza o dano em 10 por Charge gasta.</p>",
+      "dual-form-kinetics": "<p>Trocar a forma da sua arma agora alimenta a máquina ou queima o que ela tem. Cada vez que trocar de forma, escolha como:</p><ul><li><strong>Normal</strong> Duas ações de @UUID[Compendium.pf2e.actionspf2e.Item.pvQ5rY2zrtPI614F], como antes. Cada uma pode ser uma ação de Overdrive, seguida de um teste de Overdrive: @Check[crafting|dc:@self.level].</li><li><strong>Rápida</strong> Uma ação de Interact. Ela tem o traço unstable e custa 2 Charges.</li><li><strong>Instantânea</strong> Uma ação livre. Ela tem os traços manipulate e unstable e custa 4 Charges.</li></ul>",
+      "overdrive-ally": "<p><strong>Requisitos</strong> Você tem pelo menos 1 Charge.</p><p>Você liga um amigo na sua fonte de energia. Gaste pelo menos 1 Charge e escolha um aliado a até 30 pés. Até o fim do próximo turno dele, os Strikes dele causam mais 1 de dano por Charge gasta.</p><p>Quando o efeito termina, você recebe de volta todas essas Charges menos 1, até o seu máximo. Se deu tudo o que tinha, você sai de Overdrive, mas o aliado mantém o bônus.</p><p>Esta ação não é unstable.</p>",
+      "shared-overdrive": "<p><strong>Requisitos</strong> Você tem pelo menos 1 Charge.</p><p>Use @UUID[Compendium.magnis-inventive-clankery.clankery-feats.Item.8R3JvWL19I82B0dQ], mas o efeito dura até o encontro terminar ou até você usar Shared Overdrive de novo. Ao trocar, pague primeiro pelo novo e depois receba de volta as Charges do antigo menos 1.</p><p>No início do seu turno, você ganha 1 Charge se o aliado causou o dano extra desde o seu último turno.</p><p>Esta ação não é unstable.</p>",
+      "ubiquitous-overdrive": "<p><strong>Requisitos</strong> Você está com a Charge no máximo.</p><p>Nos seus preparativos diários, escolha até seis aliados que concordem. Com esta ação, todos os escolhidos a até 30 pés recebem o efeito de @UUID[Compendium.magnis-inventive-clankery.clankery-feats.Item.kVpyMOyEzYuxW0gq].</p><p>Escolha quantas Charges gastar e pague só uma vez. Cada aliado recebe o bônus inteiro. Você também recebe as Charges de volta uma única vez, e ganha no máximo 1 Charge por turno com o dano que eles causam.</p><p>Esta ação não é unstable.</p>",
+      "gigaton-strike": "<p>Quando você ou o seu construto acerta com @UUID[Compendium.magnis-inventive-clankery.clankery-feats.Item.aQNVUlZVcVMaBPDT], o alvo faz um salvamento @Check[fortitude|against:inventor] para não ser empurrado.</p><ul><li><strong>Sucesso crítico</strong> Ele fica onde está.</li><li><strong>Sucesso</strong> Ele é empurrado 5 pés.</li><li><strong>Falha</strong> Ele é empurrado 5 pés por Charge gasta.</li><li><strong>Falha crítica</strong> Ele é empurrado 10 pés por Charge gasta.</li></ul>",
+      "gigavolt": "<p>A linha do seu @UUID[Compendium.magnis-inventive-clankery.clankery-feats.Item.FYTfylOAckjjAVXZ] ricocheteia. Quando encontra uma barreira sólida, ela sai em um ângulo que você escolhe e segue até usar todo o comprimento. Ela continua afetando cada criatura só uma vez.</p><p>Se você gastou 4 ou mais Charges, pode fazer isto na primeira barreira: o resto da linha vira um cone do mesmo comprimento, apontado para longe da superfície. O cone não ricocheteia.</p>",
+      "unstable-redundancies": "<p><strong>Gatilho</strong> Você usa uma ação unstable.</p><p>Um sistema reserva entra em ação. A ação tira só 1 das suas Charges, seja qual for o valor que você escolheu gastar. Você ainda precisa ter o valor inteiro, e os efeitos usam esse valor.</p><p>Isto não muda nada em uma ação que custa 1 Charge.</p>",
+      "full-automation": "<p>Sua inovação faz metade do trabalho sozinha. Você está sempre @UUID[Compendium.pf2e.conditionitems.Item.nlCjDvLMf2EkV2dl]. A ação extra só serve para uma ação de Overdrive, e o limite de ações de Overdrive por rodada continua valendo.</p>",
+      "expanded-kinetics": "<p>Você pega emprestada uma ideia de outro ramo da engenharia. Escolha uma inovação que não seja a sua. Você aprende a ação de Overdrive dela:</p><ul><li><strong>Armadura</strong> @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.FiOGfYZur1DdScqk]</li><li><strong>Arma</strong> @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.bj95TKsfx0vN8xlO], com uma arma ou um ataque desarmado que você escolher</li><li><strong>Construto</strong> @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.L3aj6HX7mRGP4jAS], se você tiver um construto</li><li><strong>Morteiro leve</strong> @UUID[Compendium.magnis-inventive-clankery.clankery-actions.Item.a0MkOav20oh52Zbf], se você tiver um morteiro leve</li></ul><p><strong>Especial</strong> Você pode pegar este talento mais de uma vez. Escolha outra inovação a cada vez.</p>",
+      "endless-capacitors": "<p>Sua máquina nunca precisa de uma pausa. Você pode usar qualquer número de ações de Overdrive por rodada.</p>"
+    },
+    "ItemText": {
+      "Charge": "Charge",
+      "Trait": {
+        "Overdrive": "Overdrive",
+        "OverdriveHint": "Ao terminar esta ação, role Crafting contra a CD padrão do seu nível. Em um sucesso, você ganha 1 Charge. Em um sucesso crítico, também pode usar mais uma ação de Overdrive nesta rodada. Normalmente você pode usar uma ação de Overdrive por rodada."
+      },
+      "ExpandedKineticsPrompt": "Escolha a ação de Overdrive de outra inovação.",
+      "FullAutomationQuickened": "Use a ação extra de Full Automation só para uma ação de Overdrive."
+    },
+    "Retool": {
+      "NoActor": "Selecione antes o token do personagem.",
+      "Title": "Converter {name}",
+      "Confirm": "Converter",
+      "Cancel": "Cancelar",
+      "Changes": "Estes itens mudam para a versão com Charge:",
+      "Removes": "Estes não têm uso com Charge e são removidos:",
+      "Keeps": "A inovação, as modificações dela e todas as outras escolhas ficam como estão. O personagem guarda uma cópia dos itens oficiais, e a macro \"Restore Official Inventor\" traz todos de volta.",
+      "Done": "{name} agora usa Charge.",
+      "Nothing": "{name} não tem a classe oficial de inventor, ou já usa Charge.",
+      "Failed": "A troca dos itens de {name} falhou. Recarregue o jogo e confira a ficha antes de tentar de novo. O console (F12) mostra o erro.",
+      "NotRetooled": "{name} não tem nenhum item com Charge que possa voltar à versão oficial.",
+      "RestoreTitle": "Restaurar {name}",
+      "RestoreConfirm": "Restaurar",
+      "RestoreChanges": "Estes itens voltam à versão oficial, e as ações que só existem com Charge são removidas:",
+      "Restored": "{name} tem de novo os itens oficiais de inventor.",
+      "Stay": "Estes talentos não têm versão oficial e continuam no personagem: {feats}."
+    },
+    "Strikes": {
+      "Field": {
+        "attack": "Ataque",
+        "penalty": "Penalidade de ataques múltiplos",
+        "companionAttack": "Ataque do construto",
+        "maneuver": "Manobra",
+        "actions": "Ações que você gasta"
+      },
+      "Penalty": {
+        "0": "Primeiro ataque do turno",
+        "1": "Segundo ataque",
+        "2": "Terceiro ataque em diante"
+      },
+      "PenaltyHint": "Não vale para Hide e Sneak.",
+      "Usage": {
+        "melee": "corpo a corpo",
+        "thrown": "arremesso",
+        "ranged": "à distância"
+      },
+      "NoAttack": "{name}: nenhum ataque válido está pronto. Saque ou equipe a arma primeiro.",
+      "NoTarget": "Você não tinha um alvo, então o resultado é desconhecido. O ataque acertou?",
+      "Bonus": "Dano do Strike pela Charge",
+      "ItemBonus": "Bônus de item do sucesso crítico",
+      "SecretBonus": "Kinetic Maneuver, teste secreto",
+      "ExtraDice": "Dados de arma extras",
+      "Reach": "Alcance",
+      "SpeedPenalty": "Penalidade na Velocidade",
+      "Poison": "Persistent poison",
+      "OnHit": "Se acertar",
+      "Disrupts": "Interrompe a ação que serviu de gatilho",
+      "DamageOnly": "Só causa o dano",
+      "Command": {
+        "Gets": "Seu construto recebe",
+        "Actions": "{actions} ações neste turno",
+        "Bonus": "Bônus no teste de Overdrive",
+        "Spend": {
+          "1": "1 ação",
+          "2": "2 ações"
+        },
+        "Body": "Role o teste de Overdrive antes de o construto agir. Os Strikes dele já contam a nova Charge.",
+        "Open": "Abrir a ficha dele"
+      },
+      "Duo": {
+        "Far": "Leap mais longo",
+        "High": "Ou Leap mais alto",
+        "TargetHint": "Para chutar duas criaturas, marque primeiro o seu alvo e depois o do construto.",
+        "Body": "Mova os dois tokens na mesma direção. Cada Strike acontece no começo ou no fim do Leap. O construto não tem mais ações neste turno.",
+        "Combined": "Os dois chutes acertaram a mesma criatura. Aplique esta rolagem no lugar das duas separadas."
+      },
+      "DualForm": {
+        "Way": "Troca de forma",
+        "Cost": {
+          "0": "Interact, um de dois",
+          "2": "Um único Interact",
+          "4": "Ação livre"
+        },
+        "Body": {
+          "0": "A arma muda de forma depois do segundo Interact. Até lá, ela não funciona.",
+          "2": "A arma muda de forma com este único Interact. Equipe a outra forma na sua ficha.",
+          "4": "A arma muda de forma na hora. Equipe a outra forma na sua ficha."
+        }
+      }
+    },
+    "Support": {
+      "Ally": "Aliado",
+      "Allies": "Aliados",
+      "NoAlly": "Nenhum aliado a até {feet} pés. O aliado precisa de um token visível nesta cena.",
+      "ChooseAllies": "Escolha pelo menos um aliado e no máximo {max}.",
+      "Movement": "Movimento",
+      "Fiddling": "Mova o seu token até esta Velocidade. O movimento inteiro conta como uma ação de manipulate, então pode provocar reações a ela.",
+      "Charging": "Charge ganha conforme o resultado do teste:",
+      "AidLater": "Você se preparou para dar Aid a este aliado antes do seu próximo turno e pode rolar Crafting para isso. Se o teste de Overdrive for um sucesso crítico, o teste de Aid recebe um bônus de circunstância igual à Charge que você tiver ao rolar.",
+      "Aid": "Aid com Crafting",
+      "AidDC": "CD do Aid",
+      "AidOver": "Você não está mais preparado para dar Aid a este aliado.",
+      "OwnTurn": "Use isto no seu próprio turno, durante um encontro.",
+      "StrikeDamage": "Dano dos Strikes",
+      "LoanTurn": "Os Strikes do aliado causam este dano a mais até o fim do próximo turno dele.",
+      "LoanEncounter": "Os Strikes destes aliados causam este dano a mais até o encontro acabar ou você compartilhar o Overdrive de novo.",
+      "Refund": "Charge que você recupera quando acabar, se o encontro ainda estiver em andamento: {amount}.",
+      "Regain": "Acabou: recuperar Charge ({amount})"
+    },
+    "Reactions": {
+      "Answer": "Dano a responder",
+      "LastDamage": "O último dano sofrido: {amount}",
+      "NotApplied": "Dano que ainda não foi aplicado",
+      "Answered": "Você já usou uma reação nesta mensagem.",
+      "Prevents": "Dano evitado",
+      "ReduceFirst": "Desconte este valor do dano antes de aplicar.",
+      "GaveBack": "Recuperou {amount} PV do dano já aplicado.",
+      "GiveBack": "Devolver {amount} PV",
+      "StillDying": "Você continua dying. Se o dano restante não teria levado você a 0 PV, remova a condição manualmente.",
+      "Resistance": "Resistência a dano físico",
+      "Physical": "O dano é físico",
+      "PhysicalHint": "Nesse caso, a nova resistência também reduz o dano que provocou esta reação.",
+      "Recognize": "Role Crafting em segredo para reconhecer a magia. O mestre compara o resultado com a CD da magia.",
+      "RecognizeTitle": "{name}: reconhecer uma magia",
+      "Electrified": "Por 1 minuto, ou até você tirar a armadura, uma criatura sofre este dano quando toca em você ou acerta você com um ataque desarmado ou uma arma corpo a corpo sem alcance. Use o botão no caso de um toque.",
+      "HitArmor": "Um ataque corpo a corpo acertou a armadura eletrificada. O atacante sofre o dano.",
+      "RollShock": "Rolar dano electricity",
+      "Shocked": "{name} sofre este dano por acertar a armadura eletrificada.",
+      "ElectrifyEnded": "A armadura não está mais eletrificada."
+    },
+    "Mortar": {
+      "WithOverdrive": "Carregar com o traço overdrive",
+      "Loaded": "O morteiro leve está carregado.",
+      "AlreadyLoaded": "O morteiro leve já está carregado.",
+      "NotLoaded": "Carregue o morteiro leve primeiro.",
+      "AlreadyLaunched": "Você só pode usar Launch uma vez por rodada.",
+      "MoveUpTo": "Mover até",
+      "Relocate": "Mova você e o morteiro leve. Você precisa terminar ao lado dele."
+    },
+    "Mines": {
+      "Free": "Minas diárias",
+      "FreeHint": "Restam hoje, sem gastar Charge: {available}.",
+      "Total": "Minas colocadas",
+      "DamageEach": "Dano de cada mina",
+      "ChooseOne": "Coloque pelo menos uma mina.",
+      "Place": "Coloque cada mina em um quadrado desocupado a até 30 pés. Você precisa estar debaixo d'água. Uma mina explode quando uma criatura Pequena ou maior entra no quadrado dela, ou quando você usa Interact para detonar uma a até 50 pés. Uma mina fora da água não faz nada, e as minas de um uso anterior não funcionam mais.",
+      "Mark": "Marcar uma mina",
+      "Area": "Área em volta da mina",
+      "Detonate": "Detonar uma mina",
+      "Left": "Minas restantes: {left}",
+      "NoneLeft": "Todas as minas deste card já explodiram.",
+      "Inert": "Estas minas estão inertes, porque você colocou outras."
+    },
+    "Gauge": {
+      "Charge": "Charge"
+    },
+    "Cost": {
+      "One": "Uma ação",
+      "Two": "Duas ações",
+      "Three": "Três ações",
+      "Free": "Ação livre",
+      "Reaction": "Reação"
+    },
+    "Kind": {
+      "feeds": "Geram Charge",
+      "drains": "Gastam Charge",
+      "shares": "Compartilham Charge",
+      "steady": "Não mexem na Charge"
+    },
+    "Console": {
+      "Title": "Console de Charge",
+      "Open": "Abrir o console de Charge",
+      "Toggle": "Console de Charge",
+      "ToggleHint": "Abre ou fecha o console de Charge do inventor selecionado, ou do seu.",
+      "NoInventor": "Nenhum inventor encontrado. Selecione um token que tenha a característica Overdrive.",
+      "Less": "Remover 1 Charge",
+      "LessHint": "Correção manual: remover 1 Charge",
+      "More": "Adicionar 1 Charge",
+      "MoreHint": "Correção manual: adicionar 1 Charge",
+      "Strikes": "Dano de Strike",
+      "StrikesHint": "Somado a cada Strike agora: 1 por Charge acumulada.",
+      "StrikesHintAssumed": "Somado aos Strikes que fazem parte de uma ação unstable: 1 por Charge que você age como se tivesse.",
+      "Unstable": "Dano unstable",
+      "UnstableHint": "Somado uma vez a uma ação unstable de dano usada agora: 2 por Charge acumulada, contadas antes de gastar.",
+      "UnstableHintStrict": "Somado uma vez a uma ação unstable de dano usada agora: 2 por Charge que sobra depois de pagar.",
+      "Checks": "{used} de {limit} testes de Overdrive usados nesta rodada",
+      "ChecksUnlimited": "{used} testes de Overdrive usados nesta rodada, sem limite",
+      "OutOfCombat": "Fora de um encontro. Charge só se acumula durante um.",
+      "Assume": "Agir como se tivesse",
+      "AssumeAmount": "Charge que você age como se tivesse",
+      "AssumeHint": "Para exploração. Escolha 2 para uma inovação pré-carregada, ou qualquer valor depois de 10 minutos de preparo. O medidor não é gasto.",
+      "UpTo": "até {amount}",
+      "Range": "{low} a {high}",
+      "NoCharge": "Nenhuma Charge para gastar",
+      "NoCheckLeft": "Nenhum teste restante nesta rodada",
+      "WithoutCheck": "Funciona, mas sem teste de Overdrive",
+      "Details": "Ler {name}",
+      "Empty": "Este personagem ainda não tem ações de Charge. Adicione-as pelos compêndios do Clankery.",
+      "UndoAction": "Desfazer {name}",
+      "UndoHint": "Devolve a Charge e o que este módulo conta: testes de Overdrive, reação, minas, morteiro e Unstable Redundancies. Também encerra o Overdrive que a ação emprestou a aliados e descarta um Strike que ainda espera o dano. Pontos de Vida e outros efeitos não voltam.",
+      "Companion": "Companheiro: {name}",
+      "NoCompanion": "não escolhido",
+      "CompanionHint": "Escolher qual construto é o seu companheiro"
+    },
+    "Spend": {
+      "Amount": "Charge a gastar",
+      "Left": "Charge restante",
+      "LeftOf": "{left} de {max}",
+      "Area": "Área",
+      "Performer": "Quem executa",
+      "Redundancies": "Usar Unstable Redundancies: só 1 Charge sai do medidor",
+      "Confirm": "Gastar {amount}",
+      "Use": "Usar",
+      "Cancel": "Cancelar"
+    },
+    "Card": {
+      "Spent": "Charge gasta: {spent} de {held}",
+      "SaveDC": "Salvamento de {save}, CD {dc}",
+      "BasicSaveDC": "Salvamento básico de {save}, CD {dc}",
+      "RollSave": "Rolar salvamento",
+      "RollAll": "Rolar todos",
+      "Apply": "Aplicar",
+      "Applied": "Aplicado",
+      "TargetGone": "Alvo removido",
+      "UnknownTarget": "Criatura desconhecida"
+    },
+    "Sheet": {
+      "Use": "Usar",
+      "Console": "Charge",
+      "Retool": "Converter"
+    },
+    "Workshop": {
+      "Title": "Oficina do Clankery",
+      "Open": "Abrir a oficina",
+      "Hint": "Escolha quanto o módulo faz por cada ação e defina as decisões de mesa.",
+      "Mode": {
+        "off": "Desligado",
+        "charge": "Charge",
+        "full": "Completo"
+      },
+      "ModeHint": {
+        "off": "Publica o card do item e deixa o resto com você.",
+        "charge": "Controla a Charge e publica um card com links. Você rola.",
+        "full": "Também rola o dano, adiciona um salvamento para cada criatura marcada como alvo e aplica os efeitos."
+      },
+      "SetAll": "Mudar todos",
+      "Level": "nível {level}",
+      "Rulings": "Decisões de mesa",
+      "Save": "Salvar oficina",
+      "Saved": "Oficina salva."
+    }
+  },
+  "trigger-engine": {
+    "pf2e-trigger": {
+      "tag": {
+        "clankery": {
+          "title": "Inventive Clankery"
+        }
+      },
+      "node": {
+        "event": {
+          "clankery-charge-gained-event": {
+            "title": "Charge ganha",
+            "tooltip": "Começa quando um inventor ganha Charge.",
+            "outputs": {
+              "amount": {
+                "title": "Quantidade ganha"
+              },
+              "value": {
+                "title": "Charge atual"
+              },
+              "max": {
+                "title": "Charge máxima"
+              }
+            }
+          },
+          "clankery-charge-spent-event": {
+            "title": "Charge gasta",
+            "tooltip": "Começa quando um inventor perde ou gasta Charge.",
+            "outputs": {
+              "amount": {
+                "title": "Quantidade gasta"
+              },
+              "value": {
+                "title": "Charge atual"
+              },
+              "max": {
+                "title": "Charge máxima"
+              }
+            }
+          },
+          "clankery-overdrive-started-event": {
+            "title": "Overdrive começou",
+            "tooltip": "Começa quando um inventor sai de nenhuma Charge para pelo menos 1.",
+            "outputs": {
+              "value": {
+                "title": "Charge atual"
+              },
+              "max": {
+                "title": "Charge máxima"
+              }
+            }
+          },
+          "clankery-overdrive-ended-event": {
+            "title": "Overdrive terminou",
+            "tooltip": "Começa quando um inventor fica sem nenhuma Charge."
+          },
+          "clankery-overdrive-check-event": {
+            "title": "Teste de Overdrive rolado",
+            "tooltip": "Começa depois que um inventor rola o teste que pode dar Charge.",
+            "outputs": {
+              "gained": {
+                "title": "Charge ganha"
+              },
+              "action": {
+                "title": "Ação"
+              }
+            }
+          },
+          "clankery-unstable-used-event": {
+            "title": "Ação unstable usada",
+            "tooltip": "Começa depois que um inventor termina uma ação unstable.",
+            "inputs": {
+              "action": {
+                "title": "Ação",
+                "options": {
+                  "any": "Qualquer ação unstable"
+                }
+              }
+            },
+            "outputs": {
+              "action": {
+                "title": "Ação"
+              },
+              "spent": {
+                "title": "Charge gasta"
+              },
+              "held": {
+                "title": "Charge antes do uso"
+              }
+            }
+          }
+        },
+        "condition": {
+          "clankery-has-charge": {
+            "title": "Tem Charge",
+            "tooltip": "Compara a Charge atual do inventor com um número. Falso para qualquer outro alvo.",
+            "inputs": {
+              "compare": {
+                "title": "Charge é"
+              },
+              "amount": {
+                "title": "Quantidade"
+              }
+            }
+          },
+          "clankery-in-overdrive": {
+            "title": "Está em Overdrive",
+            "tooltip": "Verdadeiro enquanto o inventor tem pelo menos 1 Charge."
+          },
+          "clankery-can-overdrive": {
+            "title": "Pode usar Overdrive",
+            "tooltip": "Verdadeiro enquanto o inventor ainda tem uma ação de Overdrive nesta rodada. Sempre verdadeiro fora de encontros."
+          }
+        },
+        "action": {
+          "clankery-modify-charge": {
+            "title": "Alterar Charge",
+            "tooltip": "Adiciona, gasta ou define a Charge, entre 0 e o máximo. A Charge não pode subir fora de um encontro.",
+            "inputs": {
+              "mode": {
+                "title": "Mudança",
+                "options": {
+                  "add": "Adicionar",
+                  "spend": "Gastar",
+                  "set": "Definir como"
+                }
+              },
+              "amount": {
+                "title": "Quantidade"
+              }
+            },
+            "outputs": {
+              "value": {
+                "title": "Charge atual"
+              },
+              "changed": {
+                "title": "Mudança real"
+              }
+            }
+          },
+          "clankery-use-action": {
+            "title": "Usar ação do Clankery",
+            "tooltip": "Abre a ação para o jogador do inventor, que ainda pode cancelar.",
+            "inputs": {
+              "action": {
+                "title": "Ação"
+              }
+            },
+            "outs": {
+              "true": "Usou",
+              "false": "Não usou"
+            }
+          },
+          "clankery-roll-overdrive": {
+            "title": "Rolar teste de Overdrive",
+            "tooltip": "Pede um teste de Overdrive ao jogador do inventor e aplica o resultado.",
+            "outputs": {
+              "gained": {
+                "title": "Charge ganha"
+              }
+            }
+          }
+        },
+        "value": {
+          "clankery-get-charge": {
+            "title": "Obter Charge",
+            "tooltip": "A Charge do inventor. Tudo é 0 para qualquer outro alvo.",
+            "outputs": {
+              "value": {
+                "title": "Atual"
+              },
+              "max": {
+                "title": "Máximo"
+              },
+              "missing": {
+                "title": "Faltando"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

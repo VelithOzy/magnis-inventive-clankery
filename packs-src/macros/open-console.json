@@ -1,0 +1,19 @@
+{
+  "_id": "kW4CILSFoHvNPpyE",
+  "_key": "!macros!kW4CILSFoHvNPpyE",
+  "name": "Open Clankery Console",
+  "type": "script",
+  "scope": "global",
+  "img": "icons/commodities/tech/dial-meter-gauge-blue.webp",
+  "command": "game.modules.get(\"magnis-inventive-clankery\").api.openConsole();",
+  "ownership": {
+    "default": 1
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-macros.Macro.kW4CILSFoHvNPpyE"
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "id": "magnis-inventive-clankery",
+  "type": "module",
+  "title": "Magni's Inventive Clankery",
+  "description": "A Charge based inventor for Pathfinder 2e: build Charge with Overdrive checks and spend it on unstable actions, with a console, automation, compendiums and Trigger Engine nodes.",
+  "version": "0.9.0",
+  "authors": [
+    {
+      "name": "VelithOzy",
+      "url": "https://github.com/VelithOzy"
+    }
+  ],
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "8.7.0"
+        }
+      }
+    ],
+    "recommends": [
+      {
+        "id": "trigger-engine",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/reonZ/trigger-engine/master/module.json"
+      },
+      {
+        "id": "pf2e-toolbelt",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/reonZ/pf2e-toolbelt/master/module.json"
+      },
+      {
+        "id": "pf2e-dailies",
+        "type": "module",
+        "manifest": "https://raw.githubusercontent.com/reonZ/pf2e-dailies/master/module.json"
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/clankery.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "pt-BR",
+      "name": "Português (Brasil)",
+      "path": "lang/pt-BR.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "clankery-features",
+      "label": "Clankery Class and Features",
+      "path": "packs/clankery-features",
+      "type": "Item",
+      "system": "pf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "clankery-feats",
+      "label": "Clankery Feats",
+      "path": "packs/clankery-feats",
+      "type": "Item",
+      "system": "pf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "clankery-actions",
+      "label": "Clankery Actions",
+      "path": "packs/clankery-actions",
+      "type": "Item",
+      "system": "pf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "clankery-effects",
+      "label": "Clankery Effects",
+      "path": "packs/clankery-effects",
+      "type": "Item",
+      "system": "pf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "clankery-macros",
+      "label": "Clankery Macros",
+      "path": "packs/clankery-macros",
+      "type": "Macro",
+      "system": "pf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "clankery-guide",
+      "label": "Clankery Manual",
+      "path": "packs/clankery-guide",
+      "type": "JournalEntry",
+      "system": "pf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Magni's Inventive Clankery",
+      "sorting": "m",
+      "color": "#7a4a1e",
+      "packs": [
+        "clankery-features",
+        "clankery-feats",
+        "clankery-actions",
+        "clankery-effects",
+        "clankery-macros",
+        "clankery-guide"
+      ]
+    }
+  ],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "pf2e-homebrew": {
+        "featTraits": {
+          "overdrive": {
+            "label": "CLANKERY.ItemText.Trait.Overdrive",
+            "description": "CLANKERY.ItemText.Trait.OverdriveHint"
+          }
+        }
+      }
+    }
+  },
+  "url": "https://github.com/VelithOzy/magnis-inventive-clankery",
+  "manifest": "https://github.com/VelithOzy/magnis-inventive-clankery/releases/latest/download/module.json",
+  "download": "https://github.com/VelithOzy/magnis-inventive-clankery/releases/download/v0.9.0/magnis-inventive-clankery-0.9.0.zip",
+  "readme": "https://github.com/VelithOzy/magnis-inventive-clankery/blob/main/README.md",
+  "changelog": "https://github.com/VelithOzy/magnis-inventive-clankery/blob/main/CHANGELOG.md",
+  "bugs": "https://github.com/VelithOzy/magnis-inventive-clankery/issues",
+  "license": "LICENSE"
+}

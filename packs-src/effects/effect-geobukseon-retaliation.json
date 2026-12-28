@@ -1,0 +1,68 @@
+{
+  "_id": "QS5S6pLL3bbVEeyC",
+  "_key": "!items!QS5S6pLL3bbVEeyC",
+  "type": "effect",
+  "name": "Effect: Geobukseon Retaliation",
+  "img": "icons/equipment/shoulder/pauldron-spiked-bone.webp",
+  "system": {
+    "slug": "effect-geobukseon-retaliation",
+    "description": {
+      "value": "<p>@Localize[CLANKERY.Effect.geobukseon-retaliation]</p>"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [
+      {
+        "key": "FlatModifier",
+        "selector": "ac",
+        "type": "circumstance",
+        "value": 4
+      },
+      {
+        "key": "Resistance",
+        "type": "physical",
+        "value": "@item.badge.value"
+      }
+    ],
+    "duration": {
+      "sustained": false,
+      "value": 1,
+      "unit": "rounds",
+      "expiry": "turn-end"
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": {
+      "type": "counter",
+      "value": 3,
+      "min": 3,
+      "max": 5
+    },
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "until": "next-turn-end"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-effects.Item.QS5S6pLL3bbVEeyC"
+  }
+}

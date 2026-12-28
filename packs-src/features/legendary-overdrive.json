@@ -1,0 +1,64 @@
+{
+  "_id": "3HSdJmIS0JY9FWda",
+  "_key": "!items!3HSdJmIS0JY9FWda",
+  "type": "feat",
+  "name": "Legendary Overdrive",
+  "img": "systems/pf2e/icons/features/classes/legendary-overdrive.webp",
+  "system": {
+    "slug": "legendary-overdrive",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.legendary-overdrive]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [
+      {
+        "key": "ActiveEffectLike",
+        "mode": "upgrade",
+        "path": "system.skills.crafting.rank",
+        "value": 4
+      }
+    ],
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "category": "classfeature",
+    "level": {
+      "value": 15
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "legendary-overdrive"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-features.Item.3HSdJmIS0JY9FWda"
+  }
+}

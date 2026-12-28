@@ -1,0 +1,112 @@
+{
+  "CLANKERY": {
+    "Settings": {
+      "automation": {
+        "Name": "Automation levels",
+        "Hint": "How much the module does for each action."
+      },
+      "autoRetool": {
+        "Name": "Retool new inventors",
+        "Hint": "When an official inventor enters the world, offers to change it to the Charge version. Official feats added later to an inventor with Charge are changed without asking."
+      },
+      "hardCap": {
+        "Name": "At most two Overdrive checks per round",
+        "Hint": "Table ruling: Legendary Overdrive and a critical success do not add up to a third Overdrive action in the same round."
+      },
+      "strictOrder": {
+        "Name": "Pay before counting the bonus",
+        "Hint": "Table ruling: the bonus damage of an unstable action counts only the Charge left after paying for it. When off, it counts the Charge held when the action is declared."
+      },
+      "duoDragonCheck": {
+        "Name": "Overdrive check in Duo Dragon Kick",
+        "Hint": "Table ruling: commanding the construct as part of Duo Dragon Kick also allows an Overdrive check."
+      },
+      "shareWithConstruct": {
+        "Name": "Construct shares Overdrive",
+        "Hint": "The construct companion adds the inventor's Charge to its Strike damage."
+      },
+      "deepFreezeUnstable": {
+        "Name": "Deep Freeze is unstable",
+        "Hint": "Treat Deep Freeze as an unstable action, so it adds the unstable bonus damage and works with Unstable Redundancies."
+      },
+      "oilFireBonus": {
+        "Name": "Oil Fire gets the unstable bonus",
+        "Hint": "Table ruling: the persistent fire damage of Oil Fire also gets 2 damage per Charge held, on every result that burns the creature."
+      },
+      "strictMines": {
+        "Name": "Free sea mines need Charge",
+        "Hint": "Table ruling: the free mines of Xidao Sea Mine Drop can be placed only while you hold at least 1 Charge. They still cost none."
+      },
+      "turnPrompts": {
+        "Name": "Turn start prompts",
+        "Hint": "Offer free actions such as Clockwork Celerity to the player when their turn starts."
+      },
+      "consoleOpen": {
+        "Name": "Open the Charge console on its own",
+        "Hint": "Show the console when an encounter starts or your turn begins."
+      },
+      "consolePosition": {
+        "Name": "Console position",
+        "Hint": "Where the Charge console was last placed."
+      },
+      "motion": {
+        "Name": "Animations",
+        "Hint": "Animate the Charge gauge. The reduced motion preference of your system is always respected."
+      },
+      "sheetGauge": {
+        "Name": "Charge gauge on the sheet",
+        "Hint": "Show a small gauge beside Charge, under Resources in the sidebar of the sheet."
+      }
+    },
+    "GM": {
+      "None": "This needs a GM to be connected.",
+      "Failed": "The GM's client did not apply the change. Ask them to make it by hand."
+    },
+    "Requirements": {
+      "NoResource": "{name} has no Charge. Retool the inventor first.",
+      "OnlyUnstable": "Only unstable actions can be used this way, and {name} is not one.",
+      "Innovation": "{name} needs this innovation: {list}.",
+      "Charge": "{name} needs more Charge: at least {min}. You have {held}.",
+      "FullCharge": "This needs full Charge. You have {held} of {max}.",
+      "GrabbedFoe": "Target a creature that is grabbed or restrained.",
+      "NoCompanion": "Your construct companion was not found. Give its player ownership of the companion's actor.",
+      "CompanionAdjacent": "{name} must be adjacent to you.",
+      "OffensiveBoost": "This needs the Offensive Boost modification.",
+      "WearInnovation": "You must be wearing your armor innovation."
+    },
+    "Companion": {
+      "Title": "Construct companion",
+      "Hint": "Which of these constructs is the companion of {name}? You can change it later in the Charge console."
+    },
+    "Innovation": {
+      "armor": "Armor",
+      "weapon": "Weapon",
+      "construct": "Construct",
+      "mortar": "Light mortar"
+    },
+    "Overdrive": {
+      "CheckTitle": "{name}: Overdrive check"
+    },
+    "Use": {
+      "NotEnough": "Not enough Charge for {name}. You have {held}.",
+      "NotOwner": "You do not control {name}.",
+      "Failed": "{name} could not be completed. The Charge it spent was returned. See the browser console (F12) for details.",
+      "Busy": "Finish {name} first."
+    },
+    "Effect": {
+      "overdrive": "You add your Charge to the damage of your Strikes. The counter shows your Charge.",
+      "companion-overdrive": "This construct adds its inventor's Charge to the damage of its Strikes.",
+      "ally-overdrive": "An inventor lent you Charge. Your Strikes deal that much more damage. When this ends, the inventor regains all of it except one.",
+      "shared-overdrive": "An inventor shares Charge with you until the encounter ends. Your Strikes deal that much more damage. When a Strike of yours deals damage, the inventor gains 1 Charge at the start of their next turn.",
+      "strike": "The Charge spent on this Strike still counts for its damage. This ends when the damage is rolled.",
+      "speed-penalty": "Your Speeds are reduced.",
+      "condition": "You have this condition until the effect ends.",
+      "clockwork-celerity": "You are quickened this turn. The extra action is only good for Fiddling Movement or the Overdrive action of your own innovation.",
+      "siege-celerity": "You are quickened this turn. The extra action is only good for loading or Launching your light mortar.",
+      "electrify-armor": "A creature that touches you, or hits you with an unarmed attack or a melee weapon without reach, takes electricity damage. This ends early if you take the armor off.",
+      "geobukseon-retaliation": "You have a bonus to AC and resistance to physical damage.",
+      "searing-immunity": "You cannot benefit from Searing Restoration until this ends.",
+      "aid-prepared": "You are ready to Aid this ally with your gadgets."
+    }
+  }
+}

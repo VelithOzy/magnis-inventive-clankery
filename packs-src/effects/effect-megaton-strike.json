@@ -1,0 +1,63 @@
+{
+  "_id": "TXNOfcWwS4U1FGl6",
+  "_key": "!items!TXNOfcWwS4U1FGl6",
+  "type": "effect",
+  "name": "Effect: Megaton Strike",
+  "img": "icons/skills/melee/strike-hammer-destructive-orange.webp",
+  "system": {
+    "slug": "effect-megaton-strike",
+    "description": {
+      "value": "<p>@Localize[CLANKERY.Effect.strike]</p>"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [
+      {
+        "key": "DamageDice",
+        "selector": "strike-damage",
+        "slug": "megaton-strike",
+        "diceNumber": "@item.badge.value"
+      }
+    ],
+    "duration": {
+      "sustained": false,
+      "value": 0,
+      "unit": "rounds",
+      "expiry": "turn-end"
+    },
+    "tokenIcon": {
+      "show": true
+    },
+    "badge": {
+      "type": "counter",
+      "value": 1,
+      "min": 1,
+      "max": 5
+    },
+    "level": {
+      "value": 1
+    },
+    "traits": {
+      "value": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "until": "turn"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-effects.Item.TXNOfcWwS4U1FGl6"
+  }
+}

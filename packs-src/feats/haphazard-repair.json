@@ -1,0 +1,58 @@
+{
+  "_id": "VPzOaxRThpYuVxB4",
+  "_key": "!items!VPzOaxRThpYuVxB4",
+  "type": "feat",
+  "name": "Haphazard Repair",
+  "img": "icons/tools/hand/wrench-iron-grey.webp",
+  "system": {
+    "slug": "haphazard-repair",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.haphazard-repair]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "class",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "haphazard-repair"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.VPzOaxRThpYuVxB4"
+  }
+}

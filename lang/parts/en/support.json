@@ -1,0 +1,67 @@
+{
+  "CLANKERY": {
+    "Support": {
+      "Ally": "Ally",
+      "Allies": "Allies",
+      "NoAlly": "No ally within {feet} feet. The ally needs a visible token on this scene.",
+      "ChooseAllies": "Choose at least one ally, and at most {max}.",
+      "Movement": "Movement",
+      "Fiddling": "Move your token up to this Speed. The whole movement counts as a manipulate action, so it can trigger reactions to one.",
+      "Charging": "Charge gained by the result of the check:",
+      "AidLater": "You have prepared to Aid this ally before your next turn, and you may roll Crafting for it. If the Overdrive check is a critical success, the Aid check gets a circumstance bonus equal to the Charge you hold when you roll it.",
+      "Aid": "Aid with Crafting",
+      "AidDC": "Aid DC",
+      "AidOver": "You are no longer prepared to Aid this ally.",
+      "OwnTurn": "Use this on your own turn, during an encounter.",
+      "StrikeDamage": "Strike damage",
+      "LoanTurn": "The ally's Strikes deal this much more damage until the end of its next turn.",
+      "LoanEncounter": "These allies' Strikes deal this much more damage until the encounter ends or you share Overdrive again.",
+      "Refund": "Charge you regain when it ends, if the encounter is still going: {amount}.",
+      "Regain": "It ended: regain Charge ({amount})"
+    },
+    "Reactions": {
+      "Answer": "Damage to answer",
+      "LastDamage": "The last {amount} damage taken",
+      "NotApplied": "Damage not applied yet",
+      "Answered": "You already used a reaction on this message.",
+      "Prevents": "Damage prevented",
+      "ReduceFirst": "Take this amount off the damage before you apply it.",
+      "GaveBack": "Regained {amount} HP from the damage already applied.",
+      "GiveBack": "Give back {amount} HP",
+      "StillDying": "You are still dying. If the damage left would not have dropped you to 0 HP, remove the condition by hand.",
+      "Resistance": "Resistance to physical damage",
+      "Physical": "The damage is physical",
+      "PhysicalHint": "The new resistance then also reduces the damage that triggered this reaction.",
+      "Recognize": "Roll Crafting in secret to recognize the spell. The GM compares it with the DC of the spell.",
+      "RecognizeTitle": "{name}: recognize a spell",
+      "Electrified": "For 1 minute, or until you take the armor off, a creature takes this damage when it touches you or hits you with an unarmed attack or a melee weapon without reach. Use the button for a touch.",
+      "HitArmor": "A melee attack hit the electrified armor. The attacker takes the damage.",
+      "RollShock": "Roll electricity damage",
+      "Shocked": "{name} takes this damage for hitting the electrified armor.",
+      "ElectrifyEnded": "The armor is no longer electrified."
+    },
+    "Mortar": {
+      "WithOverdrive": "Load with the overdrive trait",
+      "Loaded": "The light mortar is loaded.",
+      "AlreadyLoaded": "The light mortar is already loaded.",
+      "NotLoaded": "Load the light mortar first.",
+      "AlreadyLaunched": "You can Launch only once per round.",
+      "MoveUpTo": "Move up to",
+      "Relocate": "Move yourself and the light mortar. You must end next to it."
+    },
+    "Mines": {
+      "Free": "Daily mines",
+      "FreeHint": "Left today, at no Charge: {available}.",
+      "Total": "Mines placed",
+      "DamageEach": "Damage of each mine",
+      "ChooseOne": "Place at least one mine.",
+      "Place": "Place each mine in an unoccupied square within 30 feet. You must be underwater. A mine explodes when a Small or larger creature enters its square, or when you Interact to set off one within 50 feet. A mine that is out of the water does nothing, and mines from an earlier use no longer work.",
+      "Mark": "Mark a mine",
+      "Area": "Area around the mine",
+      "Detonate": "Detonate a mine",
+      "Left": "Mines left: {left}",
+      "NoneLeft": "All the mines of this card have exploded.",
+      "Inert": "These mines are inert, because you placed new ones."
+    }
+  }
+}

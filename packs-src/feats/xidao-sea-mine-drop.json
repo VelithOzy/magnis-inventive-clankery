@@ -1,0 +1,62 @@
+{
+  "_id": "hDGn0dskq5U9HjBR",
+  "_key": "!items!hDGn0dskq5U9HjBR",
+  "type": "feat",
+  "name": "Xidao Sea Mine Drop",
+  "img": "icons/weapons/thrown/bomb-spiked-purple.webp",
+  "system": {
+    "slug": "xidao-sea-mine-drop",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.xidao-sea-mine-drop]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "category": "class",
+    "level": {
+      "value": 6
+    },
+    "prerequisites": {
+      "value": [
+        {
+          "value": "Diving Armor"
+        }
+      ]
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "uncommon",
+      "value": [
+        "inventor",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "xidao-sea-mine-drop"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.hDGn0dskq5U9HjBR"
+  }
+}

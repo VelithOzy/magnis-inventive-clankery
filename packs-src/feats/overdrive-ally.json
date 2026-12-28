@@ -1,0 +1,62 @@
+{
+  "_id": "8R3JvWL19I82B0dQ",
+  "_key": "!items!8R3JvWL19I82B0dQ",
+  "type": "feat",
+  "name": "Overdrive Ally",
+  "img": "icons/commodities/tech/cable-end.webp",
+  "system": {
+    "slug": "overdrive-ally",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.overdrive-ally]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "class",
+    "level": {
+      "value": 8
+    },
+    "prerequisites": {
+      "value": [
+        {
+          "value": "Overdrive"
+        }
+      ]
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor",
+        "manipulate"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "overdrive-ally"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.8R3JvWL19I82B0dQ"
+  }
+}

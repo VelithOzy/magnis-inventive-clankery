@@ -1,0 +1,62 @@
+{
+  "_id": "cByb2QfJQWyFLKBj",
+  "_key": "!items!cByb2QfJQWyFLKBj",
+  "type": "feat",
+  "name": "Duo Dragon Kick",
+  "img": "icons/skills/movement/feet-spurred-boots-brown.webp",
+  "system": {
+    "slug": "duo-dragon-kick",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.duo-dragon-kick]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "category": "class",
+    "level": {
+      "value": 4
+    },
+    "prerequisites": {
+      "value": [
+        {
+          "value": "construct innovation"
+        }
+      ]
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "duo-dragon-kick"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.cByb2QfJQWyFLKBj"
+  }
+}

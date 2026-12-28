@@ -1,0 +1,63 @@
+{
+  "_id": "n9nGxT23UYDuSjgc",
+  "_key": "!items!n9nGxT23UYDuSjgc",
+  "type": "feat",
+  "name": "Recoiling Relocation",
+  "img": "icons/commodities/tech/platform-spring.webp",
+  "system": {
+    "slug": "recoiling-relocation",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.recoiling-relocation]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "free"
+    },
+    "actions": {
+      "value": null
+    },
+    "category": "class",
+    "level": {
+      "value": 8
+    },
+    "prerequisites": {
+      "value": [
+        {
+          "value": "Munitions Master Dedication"
+        }
+      ]
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "archetype",
+        "flourish",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "recoiling-relocation"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.n9nGxT23UYDuSjgc"
+  }
+}

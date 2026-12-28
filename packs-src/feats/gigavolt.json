@@ -1,0 +1,61 @@
+{
+  "_id": "LqkzNMKfi6m3G9rv",
+  "_key": "!items!LqkzNMKfi6m3G9rv",
+  "type": "feat",
+  "name": "Gigavolt",
+  "img": "icons/commodities/tech/tube-chamber-lightning.webp",
+  "system": {
+    "slug": "gigavolt",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.gigavolt]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "passive"
+    },
+    "actions": {
+      "value": null
+    },
+    "category": "class",
+    "level": {
+      "value": 12
+    },
+    "prerequisites": {
+      "value": [
+        {
+          "value": "Megavolt"
+        }
+      ]
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "inventor"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "gigavolt"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.LqkzNMKfi6m3G9rv"
+  }
+}

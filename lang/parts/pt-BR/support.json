@@ -1,0 +1,67 @@
+{
+  "CLANKERY": {
+    "Support": {
+      "Ally": "Aliado",
+      "Allies": "Aliados",
+      "NoAlly": "Nenhum aliado a até {feet} pés. O aliado precisa de um token visível nesta cena.",
+      "ChooseAllies": "Escolha pelo menos um aliado e no máximo {max}.",
+      "Movement": "Movimento",
+      "Fiddling": "Mova o seu token até esta Velocidade. O movimento inteiro conta como uma ação de manipulate, então pode provocar reações a ela.",
+      "Charging": "Charge ganha conforme o resultado do teste:",
+      "AidLater": "Você se preparou para dar Aid a este aliado antes do seu próximo turno e pode rolar Crafting para isso. Se o teste de Overdrive for um sucesso crítico, o teste de Aid recebe um bônus de circunstância igual à Charge que você tiver ao rolar.",
+      "Aid": "Aid com Crafting",
+      "AidDC": "CD do Aid",
+      "AidOver": "Você não está mais preparado para dar Aid a este aliado.",
+      "OwnTurn": "Use isto no seu próprio turno, durante um encontro.",
+      "StrikeDamage": "Dano dos Strikes",
+      "LoanTurn": "Os Strikes do aliado causam este dano a mais até o fim do próximo turno dele.",
+      "LoanEncounter": "Os Strikes destes aliados causam este dano a mais até o encontro acabar ou você compartilhar o Overdrive de novo.",
+      "Refund": "Charge que você recupera quando acabar, se o encontro ainda estiver em andamento: {amount}.",
+      "Regain": "Acabou: recuperar Charge ({amount})"
+    },
+    "Reactions": {
+      "Answer": "Dano a responder",
+      "LastDamage": "O último dano sofrido: {amount}",
+      "NotApplied": "Dano que ainda não foi aplicado",
+      "Answered": "Você já usou uma reação nesta mensagem.",
+      "Prevents": "Dano evitado",
+      "ReduceFirst": "Desconte este valor do dano antes de aplicar.",
+      "GaveBack": "Recuperou {amount} PV do dano já aplicado.",
+      "GiveBack": "Devolver {amount} PV",
+      "StillDying": "Você continua dying. Se o dano restante não teria levado você a 0 PV, remova a condição manualmente.",
+      "Resistance": "Resistência a dano físico",
+      "Physical": "O dano é físico",
+      "PhysicalHint": "Nesse caso, a nova resistência também reduz o dano que provocou esta reação.",
+      "Recognize": "Role Crafting em segredo para reconhecer a magia. O mestre compara o resultado com a CD da magia.",
+      "RecognizeTitle": "{name}: reconhecer uma magia",
+      "Electrified": "Por 1 minuto, ou até você tirar a armadura, uma criatura sofre este dano quando toca em você ou acerta você com um ataque desarmado ou uma arma corpo a corpo sem alcance. Use o botão no caso de um toque.",
+      "HitArmor": "Um ataque corpo a corpo acertou a armadura eletrificada. O atacante sofre o dano.",
+      "RollShock": "Rolar dano electricity",
+      "Shocked": "{name} sofre este dano por acertar a armadura eletrificada.",
+      "ElectrifyEnded": "A armadura não está mais eletrificada."
+    },
+    "Mortar": {
+      "WithOverdrive": "Carregar com o traço overdrive",
+      "Loaded": "O morteiro leve está carregado.",
+      "AlreadyLoaded": "O morteiro leve já está carregado.",
+      "NotLoaded": "Carregue o morteiro leve primeiro.",
+      "AlreadyLaunched": "Você só pode usar Launch uma vez por rodada.",
+      "MoveUpTo": "Mover até",
+      "Relocate": "Mova você e o morteiro leve. Você precisa terminar ao lado dele."
+    },
+    "Mines": {
+      "Free": "Minas diárias",
+      "FreeHint": "Restam hoje, sem gastar Charge: {available}.",
+      "Total": "Minas colocadas",
+      "DamageEach": "Dano de cada mina",
+      "ChooseOne": "Coloque pelo menos uma mina.",
+      "Place": "Coloque cada mina em um quadrado desocupado a até 30 pés. Você precisa estar debaixo d'água. Uma mina explode quando uma criatura Pequena ou maior entra no quadrado dela, ou quando você usa Interact para detonar uma a até 50 pés. Uma mina fora da água não faz nada, e as minas de um uso anterior não funcionam mais.",
+      "Mark": "Marcar uma mina",
+      "Area": "Área em volta da mina",
+      "Detonate": "Detonar uma mina",
+      "Left": "Minas restantes: {left}",
+      "NoneLeft": "Todas as minas deste card já explodiram.",
+      "Inert": "Estas minas estão inertes, porque você colocou outras."
+    }
+  }
+}

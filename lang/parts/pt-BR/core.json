@@ -1,0 +1,112 @@
+{
+  "CLANKERY": {
+    "Settings": {
+      "automation": {
+        "Name": "Níveis de automação",
+        "Hint": "Quanto o módulo faz em cada ação."
+      },
+      "autoRetool": {
+        "Name": "Converter novos inventores",
+        "Hint": "Quando um inventor oficial entra no mundo, oferece a conversão para a versão com Charge. Talentos oficiais adicionados depois a um inventor com Charge são trocados sem perguntar."
+      },
+      "hardCap": {
+        "Name": "No máximo dois testes de Overdrive por rodada",
+        "Hint": "Decisão de mesa: Legendary Overdrive e um sucesso crítico não se somam para dar uma terceira ação de Overdrive na mesma rodada."
+      },
+      "strictOrder": {
+        "Name": "Pagar antes de contar o bônus",
+        "Hint": "Decisão de mesa: o dano adicional de uma ação unstable conta só a Charge que sobra depois do custo. Desligado, conta a Charge acumulada quando a ação é declarada."
+      },
+      "duoDragonCheck": {
+        "Name": "Teste de Overdrive em Duo Dragon Kick",
+        "Hint": "Decisão de mesa: comandar o construto como parte de Duo Dragon Kick também permite um teste de Overdrive."
+      },
+      "shareWithConstruct": {
+        "Name": "Construto compartilha o Overdrive",
+        "Hint": "O construto companheiro soma a Charge do inventor ao dano dos próprios Strikes."
+      },
+      "deepFreezeUnstable": {
+        "Name": "Deep Freeze é unstable",
+        "Hint": "Trata Deep Freeze como uma ação unstable: ela recebe o dano adicional dessas ações e funciona com Unstable Redundancies."
+      },
+      "oilFireBonus": {
+        "Name": "Oil Fire recebe o bônus das ações unstable",
+        "Hint": "Decisão de mesa: o dano persistent fire de Oil Fire também recebe 2 de dano por Charge acumulada, em todo resultado que queima a criatura."
+      },
+      "strictMines": {
+        "Name": "Minas grátis exigem Charge",
+        "Hint": "Decisão de mesa: as minas grátis de Xidao Sea Mine Drop só podem ser colocadas enquanto você tiver pelo menos 1 Charge. Elas continuam sem custo."
+      },
+      "turnPrompts": {
+        "Name": "Avisos no início do turno",
+        "Hint": "Oferece ao jogador ações livres como Clockwork Celerity quando o turno dele começa."
+      },
+      "consoleOpen": {
+        "Name": "Abrir o console de Charge sozinho",
+        "Hint": "Mostra o console quando um encontro começa ou quando chega o seu turno."
+      },
+      "consolePosition": {
+        "Name": "Posição do console",
+        "Hint": "Onde o console de Charge foi deixado pela última vez."
+      },
+      "motion": {
+        "Name": "Animações",
+        "Hint": "Anima o medidor de Charge. A preferência de movimento reduzido do seu sistema é sempre respeitada."
+      },
+      "sheetGauge": {
+        "Name": "Medidor de Charge na ficha",
+        "Hint": "Mostra um pequeno medidor ao lado de Charge, em Recursos, na barra lateral da ficha."
+      }
+    },
+    "GM": {
+      "None": "Isto precisa de um mestre conectado.",
+      "Failed": "O cliente do mestre não aplicou a mudança. Peça para ele fazer isso à mão."
+    },
+    "Requirements": {
+      "NoResource": "{name} não tem Charge. Converta o inventor primeiro.",
+      "OnlyUnstable": "Só ações unstable podem ser usadas assim, e {name} não é uma delas.",
+      "Innovation": "{name} precisa desta inovação: {list}.",
+      "Charge": "{name} precisa de mais Charge: pelo menos {min}. Você tem {held}.",
+      "FullCharge": "Isto precisa da Charge completa. Você tem {held} de {max}.",
+      "GrabbedFoe": "Marque como alvo uma criatura que esteja grabbed ou restrained.",
+      "NoCompanion": "Seu construto companheiro não foi encontrado. Dê ao jogador a posse do ator do construto.",
+      "CompanionAdjacent": "{name} precisa estar adjacente a você.",
+      "OffensiveBoost": "Isto precisa da modificação Offensive Boost.",
+      "WearInnovation": "Você precisa estar vestindo sua inovação de armadura."
+    },
+    "Companion": {
+      "Title": "Construto companheiro",
+      "Hint": "Qual destes construtos é o companheiro de {name}? Você pode mudar isso depois no console de Charge."
+    },
+    "Innovation": {
+      "armor": "Armadura",
+      "weapon": "Arma",
+      "construct": "Construto",
+      "mortar": "Morteiro leve"
+    },
+    "Overdrive": {
+      "CheckTitle": "{name}: teste de Overdrive"
+    },
+    "Use": {
+      "NotEnough": "Charge insuficiente para {name}. Você tem {held}.",
+      "NotOwner": "Você não controla {name}.",
+      "Failed": "Não foi possível concluir {name}. A Charge gasta foi devolvida. Veja o console do navegador (F12) para detalhes.",
+      "Busy": "Termine {name} primeiro."
+    },
+    "Effect": {
+      "overdrive": "Você soma sua Charge ao dano dos seus Strikes. O contador mostra a sua Charge.",
+      "companion-overdrive": "Este construto soma a Charge do inventor ao dano dos próprios Strikes.",
+      "ally-overdrive": "Um inventor emprestou Charge para você. Seus Strikes causam esse valor a mais de dano. Quando isto termina, o inventor recupera tudo menos uma.",
+      "shared-overdrive": "Um inventor compartilha Charge com você até o fim do encontro. Seus Strikes causam esse valor a mais de dano. Quando um Strike seu causa dano, o inventor ganha 1 Charge no início do próximo turno dele.",
+      "strike": "A Charge gasta neste Strike ainda conta no dano dele. Isto termina quando o dano é rolado.",
+      "speed-penalty": "Suas Velocidades estão reduzidas.",
+      "condition": "Você tem esta condição até o efeito terminar.",
+      "clockwork-celerity": "Você está quickened neste turno. A ação extra só serve para Fiddling Movement ou para a ação de Overdrive da sua própria inovação.",
+      "siege-celerity": "Você está quickened neste turno. A ação extra só serve para carregar o morteiro leve ou usar Launch.",
+      "electrify-armor": "Uma criatura que toca em você, ou que acerta você com um ataque desarmado ou uma arma corpo a corpo sem alcance, sofre dano electricity. Isto termina antes se você tirar a armadura.",
+      "geobukseon-retaliation": "Você tem bônus na CA e resistência a dano físico.",
+      "searing-immunity": "Você não pode se beneficiar de Searing Restoration até isto terminar.",
+      "aid-prepared": "Você está pronto para usar Aid neste aliado com suas engenhocas."
+    }
+  }
+}

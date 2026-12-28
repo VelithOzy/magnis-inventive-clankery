@@ -1,0 +1,60 @@
+{
+  "_id": "j1EVpIpGqOcv8Bbv",
+  "_key": "!items!j1EVpIpGqOcv8Bbv",
+  "type": "feat",
+  "name": "Guardian Lion Roar",
+  "img": "icons/magic/sonic/scream-wail-shout-teal.webp",
+  "system": {
+    "slug": "guardian-lion-roar",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.guardian-lion-roar]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "category": "class",
+    "level": {
+      "value": 8
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "auditory",
+        "inventor",
+        "sonic",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "guardian-lion-roar"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.j1EVpIpGqOcv8Bbv"
+  }
+}

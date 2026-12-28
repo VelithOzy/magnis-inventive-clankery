@@ -1,0 +1,60 @@
+{
+  "_id": "FYTfylOAckjjAVXZ",
+  "_key": "!items!FYTfylOAckjjAVXZ",
+  "type": "feat",
+  "name": "Megavolt",
+  "img": "icons/magic/lightning/bolt-strike-forked-blue.webp",
+  "system": {
+    "slug": "megavolt",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.megavolt]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 2
+    },
+    "category": "class",
+    "level": {
+      "value": 6
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "electricity",
+        "inventor",
+        "manipulate",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "megavolt"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.FYTfylOAckjjAVXZ"
+  }
+}

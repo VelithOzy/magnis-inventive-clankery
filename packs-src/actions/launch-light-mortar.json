@@ -1,0 +1,49 @@
+{
+  "_id": "QomiZc42TpOpehZJ",
+  "_key": "!items!QomiZc42TpOpehZJ",
+  "type": "action",
+  "name": "Launch Light Mortar",
+  "img": "icons/weapons/artillery/cannon-engraved-gold.webp",
+  "system": {
+    "slug": "launch-light-mortar",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.launch-light-mortar]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "offensive",
+    "traits": {
+      "value": [
+        "attack",
+        "inventor"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "launch-light-mortar"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-actions.Item.QomiZc42TpOpehZJ"
+  }
+}

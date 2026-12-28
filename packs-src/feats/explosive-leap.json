@@ -1,0 +1,60 @@
+{
+  "_id": "X2RHTm9izvHah1kf",
+  "_key": "!items!X2RHTm9izvHah1kf",
+  "type": "feat",
+  "name": "Explosive Leap",
+  "img": "icons/skills/movement/feet-bladed-boots-fire.webp",
+  "system": {
+    "slug": "explosive-leap",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.explosive-leap]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "class",
+    "level": {
+      "value": 1
+    },
+    "prerequisites": {
+      "value": []
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "fire",
+        "inventor",
+        "move",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "explosive-leap"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.X2RHTm9izvHah1kf"
+  }
+}

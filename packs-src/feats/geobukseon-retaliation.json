@@ -1,0 +1,64 @@
+{
+  "_id": "YLXsCzFBHqyabtJH",
+  "_key": "!items!YLXsCzFBHqyabtJH",
+  "type": "feat",
+  "name": "Geobukseon Retaliation",
+  "img": "icons/magic/fire/barrier-shield-explosion-yellow.webp",
+  "system": {
+    "slug": "geobukseon-retaliation",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.geobukseon-retaliation]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "reaction"
+    },
+    "actions": {
+      "value": null
+    },
+    "category": "class",
+    "level": {
+      "value": 10
+    },
+    "prerequisites": {
+      "value": [
+        {
+          "value": "armor innovation"
+        }
+      ]
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "uncommon",
+      "value": [
+        "fire",
+        "inventor",
+        "modification",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "geobukseon-retaliation"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.YLXsCzFBHqyabtJH"
+  }
+}

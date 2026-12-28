@@ -1,0 +1,64 @@
+{
+  "_id": "OzjD1oTxQRjGZ0MD",
+  "_key": "!items!OzjD1oTxQRjGZ0MD",
+  "type": "feat",
+  "name": "Oil Fire",
+  "img": "icons/magic/fire/flame-burning-hand-orange.webp",
+  "system": {
+    "slug": "oil-fire",
+    "description": {
+      "value": "@Localize[CLANKERY.Item.oil-fire]"
+    },
+    "publication": {
+      "title": "Magni's Inventive Clankery",
+      "authors": "VelithOzy",
+      "remaster": true
+    },
+    "rules": [],
+    "actionType": {
+      "value": "action"
+    },
+    "actions": {
+      "value": 1
+    },
+    "category": "class",
+    "level": {
+      "value": 2
+    },
+    "prerequisites": {
+      "value": [
+        {
+          "value": "armor innovation"
+        }
+      ]
+    },
+    "onlyLevel1": false,
+    "maxTakable": 1,
+    "traits": {
+      "rarity": "common",
+      "value": [
+        "fire",
+        "inventor",
+        "manipulate",
+        "unstable"
+      ],
+      "otherTags": []
+    },
+    "_migration": {
+      "version": 0.961,
+      "previous": null
+    }
+  },
+  "effects": [],
+  "flags": {
+    "magnis-inventive-clankery": {
+      "action": "oil-fire"
+    }
+  },
+  "_stats": {
+    "coreVersion": "14.371",
+    "systemId": "pf2e",
+    "systemVersion": "8.7.2",
+    "compendiumSource": "Compendium.magnis-inventive-clankery.clankery-feats.Item.OzjD1oTxQRjGZ0MD"
+  }
+}

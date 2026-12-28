@@ -1,0 +1,22 @@
+{
+  "CLANKERY": {
+    "Retool": {
+      "NoActor": "Select the token of the character first.",
+      "Title": "Retool {name}",
+      "Confirm": "Retool",
+      "Cancel": "Cancel",
+      "Changes": "These items change to the Charge version:",
+      "Removes": "These have no use with Charge and are removed:",
+      "Keeps": "The innovation, its modifications and every other choice stay as they are. The character keeps a copy of the official items, and the macro \"Restore Official Inventor\" brings them back.",
+      "Done": "{name} now uses Charge.",
+      "Nothing": "{name} has no official inventor class, or it already uses Charge.",
+      "Failed": "The change to {name} failed. Reload the game and check the character sheet before you try again. The console (F12) shows the error.",
+      "NotRetooled": "{name} has no Charge version of an official item to restore.",
+      "RestoreTitle": "Restore {name}",
+      "RestoreConfirm": "Restore",
+      "RestoreChanges": "These items go back to the official version, and the actions that exist only with Charge are removed:",
+      "Restored": "{name} has the official inventor items again.",
+      "Stay": "These feats have no official version and are still on the character: {feats}."
+    }
+  }
+}
