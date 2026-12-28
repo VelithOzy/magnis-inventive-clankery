@@ -98,8 +98,15 @@ export const controlShape = (kind) =>
 const GLYPHS = { 1: "1", 2: "2", 3: "3", free: "F", reaction: "R" };
 const COST_LABELS = { 1: "One", 2: "Two", 3: "Three", free: "Free", reaction: "Reaction" };
 
-/** PF2e action symbol for a catalog cost, with its name for screen readers. Empty for passive entries. */
-export function actionGlyph(cost) {
+/** The cost on the item itself, because a table may have edited it. Items without one use the cost of the catalog. */
+function costOf(entry, item) {
+  const { type, value } = item?.actionCost ?? {};
+  return (type === "action" ? value : type) ?? entry.cost;
+}
+
+/** PF2e action symbol for the cost of an action, with its name for screen readers. Empty for passive entries. */
+export function actionGlyph(entry, item) {
+  const cost = costOf(entry, item);
   if (!GLYPHS[cost]) return raw("");
   return html`<span class="action-glyph" role="img" aria-label="${t(`Cost.${COST_LABELS[cost]}`)}">${GLYPHS[cost]}</span>`;
 }

@@ -15,7 +15,7 @@
       },
       "strictOrder": {
         "Name": "Pay before counting the bonus",
-        "Hint": "Table ruling: the bonus damage of an unstable action counts only the Charge left after paying for it. When off, it counts the Charge held when the action is declared."
+        "Hint": "Table ruling: the bonus of an unstable action counts only the Charge left after paying for it. When off, it counts the Charge held when the action is declared."
       },
       "duoDragonCheck": {
         "Name": "Overdrive check in Duo Dragon Kick",
@@ -29,9 +29,17 @@
         "Name": "Deep Freeze is unstable",
         "Hint": "Treat Deep Freeze as an unstable action, so it adds the unstable bonus damage and works with Unstable Redundancies."
       },
-      "oilFireBonus": {
-        "Name": "Oil Fire gets the unstable bonus",
-        "Hint": "Table ruling: the persistent fire damage of Oil Fire also gets 2 damage per Charge held, on every result that burns the creature."
+      "unstableBonusAll": {
+        "Name": "Unstable bonus on every roll",
+        "Hint": "Table ruling: healing, persistent damage and damage that comes later also get 2 per Charge held when they come from an unstable action. When off, only direct damage does. The item texts describe it as on."
+      },
+      "unstableStrikes": {
+        "Name": "Unstable bonus on Strikes",
+        "Hint": "Table ruling: Strikes made as part of an unstable action get 2 damage per Charge held instead of 1. The item texts describe it as on."
+      },
+      "critCharge": {
+        "Name": "Charge on critical hits",
+        "Hint": "Table ruling: in an encounter, a critical hit with a Strike gives the inventor 1 Charge after the damage roll, whatever the innovation. Strikes of the construct companion count too."
       },
       "strictMines": {
         "Name": "Free sea mines need Charge",
@@ -99,6 +107,7 @@
       "ally-overdrive": "An inventor lent you Charge. Your Strikes deal that much more damage. When this ends, the inventor regains all of it except one.",
       "shared-overdrive": "An inventor shares Charge with you until the encounter ends. Your Strikes deal that much more damage. When a Strike of yours deals damage, the inventor gains 1 Charge at the start of their next turn.",
       "strike": "The Charge spent on this Strike still counts for its damage. This ends when the damage is rolled.",
+      "megaton-manual": "Your Strikes deal one more weapon damage die for each Charge on the counter. If you have already paid, add the bonus of that Charge by hand.",
       "speed-penalty": "Your Speeds are reduced.",
       "condition": "You have this condition until the effect ends.",
       "clockwork-celerity": "You are quickened this turn. The extra action is only good for Fiddling Movement or the Overdrive action of your own innovation.",

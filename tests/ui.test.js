@@ -13,11 +13,12 @@ stubModules({
 });
 installFoundry();
 const { html, raw } = await import("../scripts/ui/html.js");
-const { chargeState, controlKind, gauge, KINDS, motionClass, needleAngle, scale } = await import("../scripts/ui/gauge.js");
+const { actionGlyph, chargeState, controlKind, gauge, KINDS, motionClass, needleAngle, scale } = await import("../scripts/ui/gauge.js");
 const { actionGroups, ClankeryConsole, consoleContext, register: registerConsole } = await import("../scripts/ui/console.js");
 const { previewLines, promptChoice, promptSpend, readSpend, spendMarkup } = await import("../scripts/ui/dialog.js");
 const { liveMarkup, postCard } = await import("../scripts/ui/card.js");
 const { saveWorkshop, workshopGroups } = await import("../scripts/ui/workshop.js");
+const { register: registerSheet } = await import("../scripts/ui/sheet.js");
 const settings = await import("../scripts/core/settings.js");
 const { useOverdriveSlot } = await import("../scripts/core/state.js");
 
@@ -89,6 +90,59 @@ describe("gauge", () => {
     assert.equal(controlKind(getEntry("explode")), "drains");
     assert.equal(controlKind(getEntry("overdrive-ally")), "shares");
     assert.equal(controlKind(getEntry("launch-light-mortar")), "steady");
+  });
+});
+
+describe("actions on the character sheet", () => {
+  /** A row as the system draws it, with only the parts that the module touches. */
+  function makeRow(id) {
+    const [image, buttons, classes] = [{ src: "systems/pf2e/icons/actions/OneAction.webp" }, [], []];
+    const parts = { ".item-image img": image, ".button-group": { append: (button) => buttons.push(button) } };
+    return { dataset: { itemId: id }, classList: { add: (name) => classes.push(name) }, querySelector: (selector) => parts[selector] ?? null, image, buttons, classes };
+  }
+  function render(actor) {
+    const rows = actor.items.contents.map(({ id }) => makeRow(id));
+    globalThis.document = { createElement: () => ({ addEventListener() {} }) };
+    registerSheet();
+    Hooks.callAll("renderCharacterSheetPF2e", { actor }, [{ querySelector: () => null, querySelectorAll: () => rows }]);
+    delete globalThis.document;
+    return Object.fromEntries(actor.items.contents.map(({ slug }, index) => [slug, rows[index]]));
+  }
+  const items = [
+    action("oil-fire", { img: "oil.webp", actionCost: { type: "action", value: 1 } }),
+    action("explode", { img: "explode.webp", actionCost: { type: "action", value: 1 } }),
+    { type: "action", slug: "stride", img: "stride.webp" },
+  ];
+
+  test("our actions show their image and get one button, marked so that the stylesheet hides the others", () => {
+    const rows = render(makeActor({ owner: "player", items }));
+    assert.equal(rows["oil-fire"].image.src, "oil.webp");
+    assert.deepEqual(rows["oil-fire"].classes, ["clankery-action"]);
+    assert.deepEqual(rows["oil-fire"].buttons.map(({ className }) => className), ["use-action clankery-use"]);
+    assert.match(readFileSync("styles/clankery.css", "utf8"), /\.clankery-action \.button-group \.use-action:not\(\.clankery-use\) \{ display: none; \}/);
+    assert.match(rows.stride.image.src, /OneAction/);
+    assert.deepEqual([rows.stride.buttons, rows.stride.classes], [[], []]);
+  });
+
+  test("someone who may only look sees the image without a button", () => {
+    const actor = makeActor({ items });
+    world.asUser("player");
+    const rows = render(actor);
+    assert.equal(rows["oil-fire"].image.src, "oil.webp");
+    assert.deepEqual([rows["oil-fire"].buttons, rows["oil-fire"].classes], [[], []]);
+  });
+
+  test("the button shows the cost of the item, also when the table has edited it", () => {
+    const rows = render(makeActor({ owner: "player", items }));
+    assert.equal(getEntry("explode").cost, "2");
+    assert.match(String(rows.explode.buttons[0].innerHTML), /One">1</);
+  });
+
+  test("costs", () => {
+    const glyph = (id, actionCost) => String(actionGlyph(getEntry(id), actionCost === undefined ? undefined : { actionCost })).match(/>(\w)</)?.[1] ?? null;
+    assert.deepEqual([glyph("explode"), glyph("explode", null)], ["2", "2"]);
+    assert.deepEqual([glyph("explode", { type: "free", value: null }), glyph("explode", { type: "reaction", value: null })], ["F", "R"]);
+    assert.equal(glyph("explode", { type: "action", value: 3 }), "3");
   });
 });
 
@@ -215,7 +269,9 @@ describe("console", () => {
     assert.deepEqual(bonuses(4), ["+4", "up to +6"]);
     assert.deepEqual(bonuses(1), ["+1", "+0"]);
     assert.deepEqual(bonuses(0), ["+0", "+0"]);
-    assert.deepEqual(bonuses(0, 4), ["up to +3", "up to +6"], "these Strikes are part of unstable actions");
+    assert.deepEqual(bonuses(0, 4), ["up to +6", "up to +6"], "these Strikes are part of unstable actions");
+    await game.settings.set(MODULE_ID, "unstableStrikes", false);
+    assert.deepEqual(bonuses(0, 4), ["up to +3", "up to +6"]);
     assert.match(consoleContext(inventor()).unstableHint, /UnstableHintStrict$/);
   });
 });

@@ -7,7 +7,7 @@
   "system": {
     "slug": "effect-megaton-strike",
     "description": {
-      "value": "<p>@Localize[CLANKERY.Effect.strike]</p>"
+      "value": "<p>@Localize[CLANKERY.Effect.megaton-manual]</p>"
     },
     "publication": {
       "title": "Magni's Inventive Clankery",

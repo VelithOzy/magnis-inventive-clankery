@@ -1,6 +1,6 @@
 # Trigger Engine
 
-With the [Trigger Engine](https://github.com/reonZ/trigger-engine) module active, this module adds its own nodes to the "PF2e Triggers Menu", plus six ready-made triggers. Without Trigger Engine nothing changes.
+With the [Trigger Engine](https://github.com/reonZ/trigger-engine) module active, this module adds its own nodes to the "PF2e Triggers Menu". Without Trigger Engine nothing changes.
 
 All nodes carry the tag "Inventive Clankery", so you can filter by it. "Inventor" below means an actor who has the Charge resource of this module.
 
@@ -48,7 +48,7 @@ Example: Turn Start → Has Charge (`compare`: =, `amount`: 0) → Create Chat M
 - Use Clankery Action opens the normal dialog for the player who owns the inventor, or for the GM if that player is offline. Requirements and costs apply as usual. A closed dialog, a missing requirement or no answer within 2 minutes leads to "Not used".
 - Roll Overdrive Check asks the same user and applies the result. If no Overdrive action is left this round, or the roll is cancelled, `outcome` is null and `gained` is 0.
 
-Example: Check Rolled → Compare Degree of Success (critical success) → Modify Charge (add 1).
+Example: Turn Start → Has Charge (`compare`: =, `amount`: 0) → Modify Charge (add 1).
 
 ## Values
 
@@ -70,21 +70,6 @@ The rule covers only the six events above. Two setups can still loop, so avoid t
 
 - A built-in event that causes itself, such as Check Rolled → Roll Overdrive Check without a condition in between.
 - A circle closed with the Execute Trigger node, because Trigger Engine does not wait for the trigger it starts.
-
-## Ready-made triggers
-
-They are in the folder "Magni's Inventive Clankery" of the triggers menu. All of them start disabled, and they cannot be edited. Enable the ones you like, or duplicate one to change it.
-
-| Trigger | What it does |
-|---|---|
-| Announce full Charge | Posts a message when an inventor reaches their maximum Charge |
-| Offer Fiddling Movement at zero Charge | On the inventor's own turn, after an unstable action spends the last Charge, asks the player whether to use Fiddling Movement. Only if an Overdrive action is still free |
-| Warn about a frightful aura | An inventor with Charge and Explosive Leap who enters an enemy's Frightful Presence gets a reminder that they can leap out |
-| House rule: critical hits refund Charge | A critical hit with the weapon innovation gives 1 Charge |
-| Remind about Charge after the encounter | When Overdrive ends because the encounter is over, explains how unstable actions work until the next one |
-| Ping the inventor when Overdrive starts | Pings the inventor's token for everyone on the scene |
-
-To warn about another aura, duplicate that trigger and change `slug` in the Aura Entered node.
 
 ## Without our nodes
 

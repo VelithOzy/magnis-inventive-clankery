@@ -333,7 +333,7 @@ describe("settings", () => {
     game.settings.register = (scope, key, config) => registered.push([key, config]);
     Hooks.callAll("init");
     const languages = ["en", "pt-BR"].map((lang) => JSON.parse(readFileSync(new URL(`../lang/parts/${lang}/core.json`, import.meta.url), "utf8")));
-    assert.equal(registered.length, 14);
+    assert.equal(registered.length, 16);
     for (const [key, config] of registered) {
       assert.equal(typeof config.default, config.type.name.toLowerCase(), key);
       for (const { CLANKERY } of languages) assert.ok(CLANKERY.Settings[key].Name && CLANKERY.Settings[key].Hint, key);

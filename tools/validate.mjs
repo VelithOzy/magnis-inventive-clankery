@@ -185,7 +185,7 @@ export function validate() {
   const packs = documents.map(({ file, text }) => [file, text]);
   const scripts = read(filesIn("scripts", ".js"));
   const parts = read(LANGUAGES.flatMap((lang) => filesIn(`lang/parts/${lang}`, ".json")));
-  checkLinks(documents, [...packs, ...scripts, ...parts, ...read(filesIn("triggers", ".json"))], report);
+  checkLinks(documents, [...packs, ...scripts, ...parts], report);
   checkKeys([...packs, ...scripts, ...parts, ...read(["module.json", ...filesIn("templates", ".hbs")])], new Set(flatten(languages.en).keys()), report);
   return [...problems];
 }

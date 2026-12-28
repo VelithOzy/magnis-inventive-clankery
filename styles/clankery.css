@@ -627,6 +627,8 @@ body.theme-dark .clankery { color-scheme: dark; }
 .clankery-applied { color: var(--muted); font-size: 0.8125rem; white-space: nowrap; }
 
 .message-buttons .clankery-use .action-glyph { margin-left: 0.25rem; }
+/* Our actions keep one Use button. Others only post the item, which its image already does. */
+.clankery-action .button-group .use-action:not(.clankery-use) { display: none; }
 
 /* Character sheet: the Charge row of the system's sidebar, which is always dark. ---------------------------------- */
 

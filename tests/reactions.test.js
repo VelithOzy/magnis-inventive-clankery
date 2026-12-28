@@ -269,7 +269,7 @@ describe("Electrify Armor", () => {
   test("a melee hit rolls the damage on one client", async () => {
     await activate();
     await attack();
-    assert.equal(damageMessages()[0].rolls[0].formula, "1d8[electricity]");
+    assert.equal(damageMessages()[0].rolls[0].formula, "(1d8 + 8)[electricity]");
     assert.match(damageMessages()[0].flavor, /Ogre/);
     world.asUser("player");
     await attack();
@@ -283,7 +283,7 @@ describe("Electrify Armor", () => {
     await attack({ options: ["item:ranged"] });
     assert.equal(damageMessages().length, 0);
     await attack({ outcome: "criticalSuccess", options: ["item:melee"] });
-    assert.equal(damageMessages()[0].rolls[0].formula, "2d8[electricity]");
+    assert.equal(damageMessages()[0].rolls[0].formula, "(2d8 + 8)[electricity]");
   });
 
   test("a reroll and the middle automation level post a button", async () => {
@@ -295,6 +295,12 @@ describe("Electrify Armor", () => {
     assert.equal(cards.length, 2);
     assert.equal(damageMessages().length, 0);
     await actions.electrify({ actor: inventor });
+    assert.equal(damageMessages()[0].rolls[0].formula, "(1d8 + 8)[electricity]");
+  });
+
+  test("a table can leave the bonus out", async () => {
+    await activate({ settings: { unstableBonusAll: false } });
+    await attack();
     assert.equal(damageMessages()[0].rolls[0].formula, "1d8[electricity]");
   });
 

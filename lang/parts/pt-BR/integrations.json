@@ -4,13 +4,6 @@
       "Dailies": {
         "Ally": "Aliado {number}",
         "None": "Ninguém"
-      },
-      "Trigger": {
-        "FullCharge": "Charge no máximo. Qualquer ganho a mais se perde, então é hora de uma ação unstable.",
-        "OfferTitle": "Sem Charge",
-        "OfferText": "Você gastou sua última Charge e ainda pode fazer uma ação de Overdrive nesta rodada. Usar Fiddling Movement?",
-        "HostileAura": "Essa aura é encrenca, e você tem Charge de sobra. Explosive Leap pode tirar você daí.",
-        "EncounterEnd": "O encontro acabou e a Charge se foi. Até o próximo, ações unstable precisam de tempo para acumular energia antes."
       }
     }
   },

@@ -53,7 +53,7 @@ export function actionGroups(actor, { held, max, checksLeft, virtual }) {
         name: item.name,
         kind,
         shape: controlShape(kind),
-        glyph: actionGlyph(entry.cost),
+        glyph: actionGlyph(entry, item),
         range: chargeRange(entry, kind, options, room),
         blocked,
         spent,
@@ -101,7 +101,7 @@ export function consoleContext(actor, assumed = null) {
     atMin: virtual || value <= 0,
     atMax: virtual || value >= max,
     // Assumed Charge counts only for the Strikes of unstable actions.
-    strikeBonus: virtual ? unstableActionBonus(strikeBonus, held) : signed(strikeBonus(held)),
+    strikeBonus: virtual ? unstableActionBonus(setting("unstableStrikes") ? unstableBonus : strikeBonus, held) : signed(strikeBonus(held)),
     strikesHint: t(virtual ? "Console.StrikesHintAssumed" : "Console.StrikesHint"),
     unstableBonus: unstableActionBonus(unstableBonus, held),
     unstableHint: t(setting("strictOrder") ? "Console.UnstableHintStrict" : "Console.UnstableHint"),

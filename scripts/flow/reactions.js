@@ -9,7 +9,7 @@ import { activeCombatant, getRound, isInventor, isResponsible, playerOf } from "
 import { buildTargetHelperFlags, targetHelperActive } from "../integrations/toolbelt.js";
 import { postCard, registerCardAction } from "../ui/card.js";
 import { html } from "../ui/html.js";
-import { cardOf, itemFor, postArea, postDamage } from "./damage.js";
+import { cardOf, expectedHeld, itemFor, postArea, postDamage, readable, ruledBonus } from "./damage.js";
 import { checkRequirements, getInnovationItem, getItem, hasRevolutionary } from "./requirements.js";
 import { claim, traitOptions } from "./saves.js";
 import { registerHandler, useAction } from "./use.js";
@@ -291,17 +291,17 @@ function offerReactions(message, root) {
 /* Electrify Armor ------------------------------------------------------------------------------------------------- */
 
 const shockButton = () => ({ action: "electrify", label: t("Reactions.RollShock"), icon: "fa-solid fa-bolt" });
-const armorEffect = ({ actor, spent }) => electrifyEffect({ spent, dice: hasRevolutionary(actor) ? 2 : 1 });
+const armorEffect = (actor, spent, held) => electrifyEffect({ spent, dice: hasRevolutionary(actor) ? 2 : 1, bonus: ruledBonus(held) });
 /** The effect while it lasts. It ends early when the armor innovation is taken off. */
 const electrified = (actor) =>
   getInnovationItem(actor, "armor")?.isEquipped !== false && effectsOf(actor, "electrify-armor")[0];
-const shockStat = (effect) => ({ label: t("Area.Damage"), value: effect.flags[MODULE_ID].formula.replace(/\[(\w+)\]/, " $1") });
+const shockStat = (effect) => ({ label: t("Area.Damage"), value: readable(effect.flags[MODULE_ID].formula) });
 
 const electrify = {
-  prepare: ({ actor }) => ({ preview: (spent) => [shockStat(armorEffect({ actor, spent }))] }),
+  prepare: (ctx) => ({ preview: (spent, state) => [shockStat(armorEffect(ctx.actor, spent, expectedHeld(ctx, spent, state)))] }),
   async run(ctx) {
     // The effect stores the damage, so the card and the hits need it at every automation level.
-    const effect = armorEffect(ctx);
+    const effect = armorEffect(ctx.actor, ctx.spent, ctx.bonusHeld);
     await replaceEffect(ctx.actor, effect);
     await postCard({ ...cardOf(ctx), stats: [shockStat(effect)], body: `<p>${t("Reactions.Electrified")}</p>`, buttons: [shockButton()] });
   },

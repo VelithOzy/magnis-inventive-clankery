@@ -16,7 +16,7 @@ function useButton(item, classes) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = classes;
-  button.innerHTML = html`<span>${t("Sheet.Use")}</span> ${actionGlyph(entryOf(item).cost)}`;
+  button.innerHTML = html`<span>${t("Sheet.Use")}</span> ${actionGlyph(entryOf(item), item)}`;
   button.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
@@ -37,14 +37,22 @@ function dressChargeRow(root, actor) {
   row.querySelector(".clankery-resource__open").addEventListener("click", () => ClankeryConsole.open(actor));
 }
 
-/** Gives our actions a Use button that runs the module instead of only posting the item. */
-function addUseButtons(root, actor) {
+/**
+ * Shows the image of our items, where the system draws an action symbol for most feats, and gives each action one Use
+ * button that runs the module. The stylesheet hides the other Use buttons of the row, which only post the item: that of
+ * the system, and the one that PF2e Toolbelt adds later.
+ */
+function dressActionRows(root, actor) {
   for (const row of root.querySelectorAll(".tab.actions li.action[data-item-id]")) {
     const item = actor.items.get(row.dataset.itemId);
+    const entry = entryOf(item);
+    if (!entry) continue;
+    const image = row.querySelector(".item-image img");
+    if (image) image.src = item.img;
     const group = row.querySelector(".button-group");
-    if (!group || !entryOf(item)?.handler) continue;
-    group.querySelector(".use-action")?.remove();
-    group.append(useButton(item, "use-action"));
+    if (!group || !entry.handler || !actor.isOwner) continue;
+    row.classList.add("clankery-action");
+    group.append(useButton(item, "use-action clankery-use"));
   }
 }
 
@@ -52,7 +60,7 @@ function onRenderSheet(sheet, $html) {
   const root = $html[0] ?? $html;
   const actor = sheet.actor;
   if (setting("sheetGauge") && isInventor(actor)) dressChargeRow(root, actor);
-  if (actor.isOwner) addUseButtons(root, actor);
+  dressActionRows(root, actor);
 }
 
 function onHeaderButtons(sheet, buttons) {

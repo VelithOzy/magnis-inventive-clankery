@@ -7,7 +7,7 @@ import { inflateRawSync } from "node:zlib";
 import { CHARGE_KEY, CHARGE_SLUG } from "../scripts/constants.js";
 import { entries, getEntry } from "../scripts/core/catalog.js";
 import { entryUuid, officialUuid } from "../scripts/core/ids.js";
-import { damageFormula, maxCharge, searingFormula, silkPenalty } from "../scripts/core/rules.js";
+import { consequences, damageFormula, maxCharge, mineFormula, searingFormula, silkPenalty, unstableBonus } from "../scripts/core/rules.js";
 import { flatten, mergeLanguages, zip } from "../tools/build.mjs";
 import { validate } from "../tools/validate.mjs";
 
@@ -56,8 +56,16 @@ test("damage on the item cards follows the rules at every level and amount of Ch
     }
     assert.equal(damageOf("geobukseon-retaliation", state)[0], expected("geobukseon-retaliation", Math.max(3, n)));
     assert.equal(damageOf("celestial-cacophony", state)[0], expected("celestial-cacophony"));
-    assert.equal(damageOf("searing-restoration", state)[0], searingFormula({ level, spent: n }));
-    assert.equal(damageOf("xidao-sea-mine-drop", state)[0], damageFormula("sea-mine", { level }));
+    assert.equal(damageOf("searing-restoration", state)[0], searingFormula({ level, spent: n, bonus: unstableBonus(n) }));
+    assert.equal(damageOf("xidao-sea-mine-drop", state)[0], mineFormula({ level }));
+    // Persistent damage of the results of a save, in the order of the text.
+    const persistent = (id, outcome, spent = n) => {
+      const { formula, damageType } = consequences(id, outcome, { spent, bonus: unstableBonus(spent) }).find(({ op }) => op === "persistent");
+      return `${/d/.test(formula) ? `(${formula})` : formula}[persistent,${damageType}]`;
+    };
+    assert.deepEqual(damageOf("oil-fire", state), ["success", "failure", "criticalFailure"].map((outcome) => persistent("oil-fire", outcome)));
+    assert.equal(damageOf("silk-bracelet", state)[0], persistent("silk-bracelet", "failure", Math.max(2, n)));
+    assert.equal(damageOf("celestial-cacophony", state)[1], persistent("celestial-cacophony-ground", "failure"));
   });
 });
 

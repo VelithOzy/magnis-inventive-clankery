@@ -344,6 +344,112 @@ describe("Charge lent to allies", () => {
   });
 });
 
+describe("Charge on critical hits", () => {
+  const post = (actor, context, origin, data) =>
+    ChatMessage.create({ speaker: { actor: actor.id }, ...data, flags: { pf2e: { context, ...(origin && { origin }) } } });
+  const from = (weapon, type = "weapon") => ({ type, uuid: `Item.${weapon}` });
+  const attack = (actor, outcome = "criticalSuccess", { weapon = "hammer", ...data } = {}) =>
+    post(actor, { type: "attack-roll", outcome }, from(weapon), data);
+  const damage = async (actor, { outcome = "criticalSuccess", type = "weapon", sourceType = "attack", weapon = "hammer" } = {}) => {
+    await post(actor, { type: "damage-roll", sourceType, outcome }, type && from(weapon, type));
+    await settle();
+  };
+
+  test("comes after the damage roll, once for each attack", async () => {
+    const actor = makeActor({ level: 15 });
+    await fight(actor);
+    await attack(actor);
+    await settle();
+    assert.equal(charge(actor), 0, "not before the damage");
+    await damage(actor);
+    assert.equal(charge(actor), 1);
+    await damage(actor);
+    assert.equal(charge(actor), 1, "the same attack again");
+    await attack(actor);
+    await attack(actor, null);
+    await damage(actor);
+    await damage(actor);
+    assert.equal(charge(actor), 3, "two attacks before their damage, one of them without a target");
+  });
+
+  test("needs a critical hit with a Strike", async () => {
+    const actor = makeActor();
+    await fight(actor);
+    await attack(actor, "success");
+    await damage(actor, { outcome: "success" });
+    await attack(actor);
+    for (const type of ["spell", "feat", null]) await damage(actor, { type });
+    await damage(actor, { sourceType: "save" });
+    assert.equal(charge(actor), 0);
+    await damage(actor, { type: "melee" });
+    assert.equal(charge(actor), 1);
+  });
+
+  test("rolling the damage again does not count an attack that came to nothing", async () => {
+    const actor = makeActor({ level: 15 });
+    await attack(actor, "criticalSuccess", { timestamp: 50 });
+    const combat = await fight(actor);
+    combat._stats = { createdTime: 100 };
+    await attack(actor, "criticalSuccess", { timestamp: 150, weapon: "fist" });
+    await attack(actor, null, { timestamp: 200 });
+    await attack(actor, "criticalSuccess", { timestamp: 250 });
+    await damage(actor);
+    await damage(actor);
+    await damage(actor);
+    assert.equal(charge(actor), 1);
+  });
+
+  test("stays within the maximum, and is nothing outside an encounter or with the ruling off", async () => {
+    const actor = makeActor();
+    await attack(actor);
+    await damage(actor);
+    assert.equal(charge(actor), 0, "no encounter");
+    await fight(actor);
+    await modifyCharge(actor, 2);
+    await attack(actor);
+    await damage(actor);
+    assert.equal(charge(actor), 2, "the maximum");
+    await setCharge(actor, 0);
+    await game.settings.set(MODULE_ID, "critCharge", false);
+    await attack(actor);
+    await damage(actor);
+    assert.equal(charge(actor), 0);
+  });
+
+  test("counts the construct companion, and nobody else", async () => {
+    const actor = makeActor({ feats: ["construct-innovation"], owner: "player" });
+    const companion = makeActor({ name: "Construct", charge: null, class: null, owner: "player", system: { traits: { value: ["construct", "minion"] } } });
+    const other = bystander();
+    await fight(actor);
+    for (const striker of [companion, other]) {
+      await attack(striker);
+      await damage(striker);
+    }
+    assert.equal(charge(actor), 1);
+  });
+
+  test("counts a companion whose token is not linked", async (context) => {
+    const actor = makeActor({ feats: ["construct-innovation"], owner: "player" });
+    const companion = makeActor({ name: "Construct", charge: null, class: null, owner: "player", system: { traits: { value: ["construct", "minion"] } } });
+    await fight(actor);
+    // The token has its own copy of the actor: the same id, but another uuid.
+    const copy = { id: companion.id, uuid: `Scene.a.Token.b.Actor.${companion.id}`, itemTypes: { effect: [] }, getResource: () => null };
+    context.mock.getter(ChatMessage.prototype, "actor", () => copy);
+    await attack(companion);
+    await damage(companion);
+    assert.equal(charge(actor), 1);
+  });
+
+  test("is given by one client", async () => {
+    const actor = makeActor({ owner: "player" });
+    await fight(actor);
+    world.asUser("player");
+    await attack(actor);
+    await damage(actor);
+    assert.equal(charge(actor), 0, "the GM is connected");
+  });
+});
+
 describe("Overdrive effect", () => {
   test("follows the Charge with one effect and without loops", async () => {
     const actor = makeActor({ level: 5 });

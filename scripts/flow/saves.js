@@ -41,7 +41,7 @@ export const currentTargets = () =>
 
 const conditionName = (slug, value) => [t(CONFIG.PF2E.conditionTypes[slug]), value].filter(Boolean).join(" ");
 const DESCRIBE = {
-  persistent: ({ formula, damageType }) => `@Damage[${formula}[persistent,${damageType}]]`,
+  persistent: ({ formula, damageType }) => `@Damage[(${formula})[persistent,${damageType}]]`,
   "end-grab": () => t("Area.EndGrab"),
   "speed-penalty": ({ feet }) => t("Area.SpeedPenalty", { feet }),
   condition: ({ slug, value, until }) => t(until ? "Area.ConditionTurn" : "Area.ConditionRound", { name: conditionName(slug, value) }),

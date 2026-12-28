@@ -322,6 +322,6 @@ test("consequenceList describes each degree of success", () => {
   assert.equal(consequenceList("explode", 3), "");
   const oil = consequenceList("oil-fire", 2);
   assert.match(oil, /criticalSuccess:<\/strong> CLANKERY\.Area\.EndGrab<\/li>/);
-  assert.match(oil, /@Damage\[8\[persistent,fire\]\]/);
+  assert.match(oil, /@Damage\[\(8\)\[persistent,fire\]\]/);
   assert.match(consequenceList("deep-freeze", 1), /ConditionRound {"name":"PF2E.ConditionTypeSlowed 1"}/);
 });

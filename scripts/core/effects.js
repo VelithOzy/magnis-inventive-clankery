@@ -7,7 +7,7 @@
  *   "next-turn-end" the end of the bearer's next turn
  */
 import { MODULE_ID } from "../constants.js";
-import { electrifyDie } from "./rules.js";
+import { electrifyFormula } from "./rules.js";
 
 const CONDITIONS = "Compendium.pf2e.conditionitems.Item";
 /** Compendium ids of the conditions that our actions cause. */
@@ -102,30 +102,40 @@ export function allyOverdriveEffect({ value, shared = false, originUuid, loan })
 
 /* Strikes --------------------------------------------------------------------------------------------------------- */
 
-/** Keeps the bonus of the Charges already paid, and Overdrive itself if they were the last ones. */
-function strikeEffect({ name, img, cost, rules = [] }) {
+/**
+ * Keeps the bonus of the Charges already paid, and Overdrive itself if they were the last ones. `bonus` is more damage for
+ * the attack that fits `predicate`, by the table ruling that Strikes of unstable actions get the unstable bonus.
+ */
+function strikeEffect({ name, img, cost, bonus = 0, predicate = [], rules = [] }) {
   return effect({
     kind: "strike",
     name,
     img,
     ...thisTurn,
-    rules: [{ key: "ActiveEffectLike", mode: "add", path: HELD_PATH, value: cost }, inOverdrive(), ...rules],
+    rules: [
+      { key: "ActiveEffectLike", mode: "add", path: HELD_PATH, value: cost },
+      inOverdrive(),
+      ...(bonus ? [{ ...strikeBonus("unstable-strike", bonus), predicate }] : []),
+      ...rules,
+    ],
     flags: { cost },
   });
 }
 
 /** Megaton Strike: one more weapon damage die per Charge. `predicate` limits it to the chosen Strike. */
-export function megatonEffect({ spent, cost, predicate = [] }) {
+export function megatonEffect({ spent, cost, bonus, predicate = [] }) {
   return strikeEffect({
     name: "Megaton Strike",
     img: "icons/skills/melee/strike-hammer-destructive-orange.webp",
     cost,
+    bonus,
+    predicate,
     rules: [{ key: "DamageDice", selector: "strike-damage", slug: "megaton-strike", diceNumber: spent, predicate }],
   });
 }
 
 /** Wukong Extension: the total reach in feet of one melee weapon. */
-export function reachEffect({ feet, itemId, cost }) {
+export function reachEffect({ feet, itemId, cost, bonus, predicate }) {
   const adjust = (mode, value) => ({
     key: "AdjustStrike",
     mode,
@@ -137,14 +147,16 @@ export function reachEffect({ feet, itemId, cost }) {
     name: "Wukong Extension",
     img: "icons/weapons/polearms/spear-ornate-gold.webp",
     cost,
+    bonus,
+    predicate,
     // The system reads a plain "reach" trait before "reach-N".
     rules: [adjust("remove", "reach"), adjust("add", `reach-${feet}`)],
   });
 }
 
-/** Keeps the Strike bonus of the Charges that an Unstable Strike has already spent. */
-export function strikePrimerEffect({ cost }) {
-  return strikeEffect({ name: "Unstable Strike", img: "icons/skills/melee/unarmed-punch-fist-yellow-red.webp", cost });
+/** Only what every Unstable Strike has: the bonus of the Charges already spent, and the unstable bonus. */
+export function strikePrimerEffect({ cost, bonus, predicate }) {
+  return strikeEffect({ name: "Unstable Strike", img: "icons/skills/melee/unarmed-punch-fist-yellow-red.webp", cost, bonus, predicate });
 }
 
 /* Consequences for targets ---------------------------------------------------------------------------------------- */
@@ -192,14 +204,14 @@ export function quickenedEffect({ kind }) {
 }
 
 /** Electrify Armor for 1 minute. `flags.formula` is the damage of one trigger. */
-export function electrifyEffect({ spent, dice = 1 }) {
+export function electrifyEffect({ spent, dice, bonus }) {
   return effect({
     kind: "electrify-armor",
     name: "Electrify Armor",
     img: "icons/magic/lightning/bolt-strike-sparks-blue.webp",
     duration: minutes(1),
     badge: { type: "value", value: spent },
-    flags: { formula: `${dice}${electrifyDie(spent)}[electricity]` },
+    flags: { formula: electrifyFormula({ spent, dice, bonus }) },
   });
 }
 

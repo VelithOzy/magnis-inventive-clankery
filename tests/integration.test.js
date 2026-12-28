@@ -214,8 +214,10 @@ const target = (...actors) => (game.user.targets = new Set(actors.map(({ tokens 
 function strikeRules(actor) {
   const rules = actor.items.contents.flatMap((item) => item.system.rules);
   const held = rules.filter(({ path }) => path === "flags.system.clankery.held").reduce((sum, { value }) => sum + value, 0);
+  const flat = rules.filter(({ key, selector }) => key === "FlatModifier" && selector === "strike-damage");
+  const extra = flat.filter(({ slug }) => slug === "unstable-strike").reduce((sum, { value }) => sum + value, 0);
   return {
-    bonus: api.getCharge(actor).value + held,
+    bonus: api.getCharge(actor).value + held + extra,
     dice: rules.filter(({ key }) => key === "DamageDice").reduce((sum, { diceNumber }) => sum + diceNumber, 0),
     overdrive: rules.some(({ option }) => option === "self:effect:overdrive-success"),
   };
@@ -231,13 +233,13 @@ function strike(actor, item) {
     const outcome = attacks.shift() ?? "success";
     if (outcome === "closed") return null;
     const context = { type: "attack-roll", outcome: aim ? outcome : null, identifier: `${item.id}.melee`, traits: ["attack"], options: [] };
-    await ChatMessage.create({ speaker, flags: { pf2e: { context, modifiers: [{ type: "item", modifier: 2, enabled: true }] } } });
+    await ChatMessage.create({ speaker, flags: { pf2e: { context, origin: { type: "weapon", uuid: item.uuid }, modifiers: [{ type: "item", modifier: 2, enabled: true }] } } });
     return {};
   };
   const damage = (outcome) => async () => {
     strikes.push({ outcome, checks: checks(actor).length, ...strikeRules(actor) });
     const context = { type: "damage-roll", sourceType: "attack", outcome, options: [] };
-    await ChatMessage.create({ speaker, rolls: [new DamageRoll("1d8")], flags: { pf2e: { context, origin: { uuid: item.uuid } } } });
+    await ChatMessage.create({ speaker, rolls: [new DamageRoll("1d8")], flags: { pf2e: { context, origin: { type: "weapon", uuid: item.uuid } } } });
     return {};
   };
   const variants = Array(3).fill({ roll });
@@ -507,7 +509,8 @@ describe("Strikes", () => {
     assert.equal(await api.useAction(hero, "kinetic-strike"), true);
     assert.deepEqual(strikes, [{ outcome: "criticalSuccess", checks: 0, bonus: 2, dice: 0, overdrive: true }]);
     assert.deepEqual(checks(hero)[0].modifiers.map(({ type, modifier }) => [type, modifier]), [["item", 2]]);
-    assert.equal(charge(hero), 3);
+    await settle();
+    assert.equal(charge(hero), 4, "1 from the critical hit, after its damage, and 1 from the check");
   });
 
   test("Kinetic Strike: a miss still gives the check", async () => {
@@ -529,7 +532,7 @@ describe("Strikes", () => {
     answers = [{ spent: 3 }];
     assert.equal(await api.useAction(hero, "megaton-strike"), true);
     await settle();
-    assert.deepEqual(strikes, [{ outcome: "success", checks: 0, bonus: 3, dice: 3, overdrive: true }]);
+    assert.deepEqual(strikes, [{ outcome: "success", checks: 0, bonus: 6, dice: 3, overdrive: true }]);
     assert.deepEqual(strikeRules(hero), { bonus: 0, dice: 0, overdrive: false });
     assert.deepEqual([charge(hero), hero.itemTypes.effect.length], [0, 0]);
   });
@@ -596,7 +599,7 @@ describe("undo in the console", () => {
     target(makeCreature("Ogre"));
     answers.push({ spent: 3 });
     await api.useAction(hero, "megaton-strike");
-    assert.deepEqual(strikeRules(hero), { bonus: 3, dice: 3, overdrive: true });
+    assert.deepEqual(strikeRules(hero), { bonus: 6, dice: 3, overdrive: true });
     await pressConsole(await api.openConsole(hero), "undo");
     await settle();
     assert.deepEqual(strikeRules(hero), { bonus: 3, dice: 0, overdrive: true });
@@ -619,7 +622,7 @@ describe("damage that a later click applies", () => {
     await api.useAction(hero, "xidao-sea-mine-drop");
     target(ogre);
     await press(cards()[0], "detonate");
-    assert.deepEqual(await applyTo(ogre, cards()[1]), ["4d4[bludgeoning],1d4[piercing]"]);
+    assert.deepEqual(await applyTo(ogre, cards()[1]), ["(4d4 + 4)[bludgeoning],1d4[piercing]"]);
   });
 
   test("Geobukseon Retaliation", async () => {
@@ -659,7 +662,7 @@ describe("creatures of other players", () => {
   test("Searing Restoration heals them", async () => {
     answers.push({ spent: 2, "field.target": amiri.uuid });
     assert.equal(await api.useAction(hero, "searing-restoration"), true);
-    assert.deepEqual(formulas(), ["6d10[healing]"]);
+    assert.deepEqual(formulas(), ["(6d10 + 8)[healing]"]);
     assert.deepEqual(amiri.damageApplied.map(({ damage }) => damage), [-20]);
     assert.equal(charge(hero), 2);
   });

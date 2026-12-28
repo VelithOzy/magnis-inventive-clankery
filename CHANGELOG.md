@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.10.0
+
+Changes after the first session of play. Items that are already on a character get the new texts on their own.
+
+- House rule: in an encounter, a critical hit with a Strike gives 1 Charge, whatever the innovation. It arrives after the damage roll. Strikes of the construct companion count too. Setting: Charge on critical hits.
+- House rule: every damage or healing roll of an unstable action gets 2 per Charge held, once per roll. That adds healing, persistent damage, burning ground, the shocks of Electrify Armor and sea mines. Setting: Unstable bonus on every roll. It replaces the setting for Oil Fire.
+- House rule: Strikes made as part of an unstable action get 2 damage per Charge held instead of 1. Setting: Unstable bonus on Strikes.
+- On the character sheet, our actions show their own image and only one Use button, also with PF2e Toolbelt active.
+- The number of actions on our buttons and cards follows the item, so a table that edits an action sees its own cost.
+- Trigger Engine: the six ready-made triggers are gone. The nodes stay. Copies that you made of a trigger stay too: delete a copy of "critical hits refund Charge", or those hits give 2 Charges.
+
 ## 0.9.0
 
 First public version, for Foundry VTT 14 and PF2e 8.7 or newer. It was checked with automated tests and against the PF2e 8.7 source code, but it has not been tried in a live Foundry world yet. Make a backup of your world first, and please [report](https://github.com/VelithOzy/magnis-inventive-clankery/issues) what goes wrong.

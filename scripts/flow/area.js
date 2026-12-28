@@ -4,14 +4,13 @@ import { getEntry } from "../core/catalog.js";
 import { searingImmunityEffect } from "../core/effects.js";
 import { registerOp, runAsOwner } from "../core/gm.js";
 import {
-  chargeCost, consequences, damageFormula, explodeDice, leapDistance, REPAIR_DAMAGE, repairAmount, searingFormula, standardDC, unstableBonus,
+  consequences, damageFormula, explodeDice, leapDistance, REPAIR_DAMAGE, repairAmount, searingFormula, standardDC,
 } from "../core/rules.js";
-import { setting } from "../core/settings.js";
 import { getCharge } from "../core/state.js";
 import { postCard, registerCardAction } from "../ui/card.js";
 import { html } from "../ui/html.js";
-import { link, postArea, postDamage, saveLink } from "./damage.js";
-import { getCompanion, getInnovation, getInnovationItem, hasFeat, isUnstable } from "./requirements.js";
+import { expectedHeld, link, postArea, postDamage, readable, ruledBonus, saveLink } from "./damage.js";
+import { getCompanion, getInnovation, getInnovationItem, hasFeat } from "./requirements.js";
 import { claim, consequenceList, currentTargets, traitOptions } from "./saves.js";
 import { registerHandler } from "./use.js";
 
@@ -24,12 +23,6 @@ const BLEED = "persistent-damage-bleed";
 /* Shared parts ---------------------------------------------------------------------------------------------------- */
 
 const paragraph = (content) => `<p>${content}</p>`;
-/** "(6d6 + 10)[fire]" as "6d6 + 10 fire". */
-const readable = (formula) =>
-  formula
-    .split(/,(?=[(\d])/)
-    .map((part) => part.replace(/^\((.+)\)(?=\[)/, "$1").replace(/\[(.+)\]$/, " $1"))
-    .join(" + ");
 
 /** The item as if the performer owned it. Links and rolls of the card then start from the performer. */
 function itemOf({ item, performer }) {
@@ -54,17 +47,11 @@ const targetField = (options) => ({ name: "target", type: "select", label: t("Ar
 const formulaFor = ({ actor, entry, level }, spent, held) =>
   damageFormula(entry.id, { level, spent, held, type: actor.flags.pf2e.inventor?.explode });
 
-/** The Charge that will count for the bonus with these choices of the dialog. use.js freezes the real number later. */
-function expectedBonus({ entry, held }, spent, state) {
-  if (!isUnstable(entry)) return 0;
-  return setting("strictOrder") ? held - chargeCost(spent, state) : held;
-}
-
 const mayEndInCone = ({ actor, entry, held }) =>
   entry.id === "megavolt" && held >= GIGAVOLT_CONE && hasFeat(actor, "gigavolt");
 
 /** What the table has to know or do besides the damage. Trusted HTML. */
-function areaNotes({ actor, entry, spent, dc, area, fields }, item) {
+function areaNotes({ actor, entry, spent, bonusHeld, dc, area, fields }, item) {
   const notes = [consequenceList(entry.id, spent)];
   if (entry.id === "explode" && getInnovation(actor).has("mortar")) notes.push(paragraph(t("Area.MortarCentre")));
   if (entry.id === "megavolt" && hasFeat(actor, "gigavolt")) {
@@ -74,7 +61,7 @@ function areaNotes({ actor, entry, spent, dc, area, fields }, item) {
   }
   if (entry.id === "celestial-cacophony") {
     const save = saveLink({ statistic: "reflex", basic: false }, dc, item);
-    notes.push(paragraph(`${t("Area.GroundFire")} ${save}`), consequenceList("celestial-cacophony-ground", spent));
+    notes.push(paragraph(`${t("Area.GroundFire")} ${save}`), consequenceList("celestial-cacophony-ground", spent, ruledBonus(bonusHeld)));
   }
   return notes.join("");
 }
@@ -91,7 +78,7 @@ const areaDamage = {
     };
     return {
       fields: mayEndInCone(ctx) ? [cone] : [],
-      preview: (spent, state) => [{ label: t("Area.Damage"), value: readable(formulaFor(ctx, spent, expectedBonus(ctx, spent, state))) }],
+      preview: (spent, state) => [{ label: t("Area.Damage"), value: readable(formulaFor(ctx, spent, expectedHeld(ctx, spent, state))) }],
     };
   },
 
@@ -123,12 +110,9 @@ const grabbedTargets = () => currentTargets().filter((token) => token.actor.hasC
 const visibleName = (token, actor = token.actor) =>
   actor.isOwner || token.playersCanSeeName ? token.name : t("Card.UnknownTarget");
 
-/** By a table ruling the persistent damage of Oil Fire gets the unstable bonus. */
-const oilBonus = (held) => (setting("oilFireBonus") ? unstableBonus(held) : 0);
-
 /** Oil Fire: the fire of a failed save, for the preview. */
 function failureLine(ctx, spent, state) {
-  const data = { spent, bonus: oilBonus(expectedBonus(ctx, spent, state)) };
+  const data = { spent, bonus: ruledBonus(expectedHeld(ctx, spent, state)) };
   const { formula, damageType } = consequences(ctx.entry.id, "failure", data).find(({ op }) => op === "persistent");
   return { label: t("PF2E.Check.Result.Degree.Check.failure"), value: t("Area.Persistent", { formula, type: damageType }) };
 }
@@ -142,7 +126,7 @@ const saveEffect = {
   async run(ctx) {
     const { actor, entry, mode, dc, spent, bonusHeld, fields } = ctx;
     const item = itemOf(ctx);
-    const bonus = oilBonus(bonusHeld);
+    const bonus = ruledBonus(bonusHeld);
     const list = consequenceList(entry.id, spent, bonus);
     if (mode === MODES.charge) {
       await postCard({ ...cardBase(ctx, item), body: paragraph(saveLink(entry.save, dc, item)) + list });
@@ -185,7 +169,8 @@ async function heal({ sourceUuid }, { actor }) {
 function mayHeal(_data, { actor, source }) {
   const { rolls, flags } = lastUse(source, "searing-restoration") ?? {};
   if (flags?.[MODULE_ID].targetUuid !== actor.uuid) return false;
-  const most = 10 * explodeDice(source.level) * Math.min(flags[MODULE_ID].spent, getCharge(source).max);
+  const { max } = getCharge(source);
+  const most = 10 * explodeDice(source.level) * Math.min(flags[MODULE_ID].spent, max) + ruledBonus(max);
   return rolls[0].total > 0 && rolls[0].total <= most;
 }
 
@@ -219,7 +204,10 @@ function healingTargets({ actor, token }) {
 
 const searingRestoration = {
   prepare(ctx) {
-    const preview = (spent) => [{ label: t("Area.Healing"), value: readable(searingFormula({ level: ctx.level, spent })) }];
+    const preview = (spent, state) => {
+      const bonus = ruledBonus(expectedHeld(ctx, spent, state));
+      return [{ label: t("Area.Healing"), value: readable(searingFormula({ level: ctx.level, spent, bonus })) }];
+    };
     if (ctx.mode === MODES.charge) return { preview };
     const targets = healingTargets(ctx);
     if (!targets.length) {
@@ -230,9 +218,9 @@ const searingRestoration = {
   },
 
   async run(ctx) {
-    const { actor, entry, mode, spent, fields, performer, performerToken } = ctx;
+    const { actor, entry, mode, level, spent, bonusHeld, fields, performer, performerToken } = ctx;
     const item = itemOf(ctx);
-    const formula = searingFormula(ctx);
+    const formula = searingFormula({ level, spent, bonus: ruledBonus(bonusHeld) });
     const immunity = paragraph(t("Area.SearingImmunity"));
     if (mode === MODES.charge) {
       const bleed = paragraph(`${t("Area.BleedCheck")} @Check[flat|dc:${BLEED_DC}]`);

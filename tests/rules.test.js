@@ -2,8 +2,8 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { OUTCOMES } from "../scripts/constants.js";
 import {
-  areasFor, chargeCost, commandBonus, consequences, damageFormula, duoLeap, electrifyDie, electrifyTriggers, explodeDice, launchFormula,
-  leapDistance, maxCharge, megavoltDice, mineDice, MORTAR_BURST, mortarDice, negatedDamage, overdriveLimit, overdriveResult,
+  areasFor, chargeCost, commandBonus, consequences, damageFormula, duoLeap, electrifyDie, electrifyFormula, electrifyTriggers, explodeDice, launchFormula,
+  leapDistance, maxCharge, megavoltDice, mineDice, mineFormula, MORTAR_BURST, mortarDice, negatedDamage, overdriveLimit, overdriveResult,
   relocationDistance, REPAIR_DAMAGE, repairAmount, roundKey, searingFormula, silkPenalty, spendOptions, standardDC, wukongReach,
 } from "../scripts/core/rules.js";
 
@@ -47,9 +47,13 @@ test("other damage formulas", () => {
   assert.equal(damageFormula("deep-freeze", { level: 12, spent: 4, held: 4 }), "(8d8 + 8)[cold]");
   assert.equal(damageFormula("celestial-cacophony", { level: 12, spent: 3, held: 4 }), "(6d6 + 8)[fire],6d6[sonic]");
   assert.equal(damageFormula("geobukseon-retaliation", { level: 10, spent: 3, held: 4 }), "(3d4 + 8)[piercing],3[persistent,fire]");
-  assert.equal(damageFormula("sea-mine", { level: 10, spent: 0, held: 0 }), "5d4[bludgeoning],1d4[piercing]");
   assert.equal(damageFormula("overdrive", { level: 1, spent: 1, held: 1 }), null);
   assert.equal(searingFormula({ level: 5, spent: 3 }), "6d10[healing]");
+  assert.equal(searingFormula({ level: 5, spent: 3, bonus: 6 }), "(6d10 + 6)[healing]");
+  assert.equal(mineFormula({ level: 10 }), "5d4[bludgeoning],1d4[piercing]");
+  assert.equal(mineFormula({ level: 10, bonus: 8 }), "(5d4 + 8)[bludgeoning],1d4[piercing]");
+  assert.equal(electrifyFormula({ spent: 3 }), "1d8[electricity]");
+  assert.equal(electrifyFormula({ spent: 5, dice: 2, bonus: 10 }), "(2d12 + 10)[electricity]");
 });
 
 test("small tables", () => {

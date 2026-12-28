@@ -17,7 +17,7 @@ export function registerCardAction(name, handler) {
 function flavorMarkup({ title, subtitle, entry, item }) {
   const { actionTraits = {}, featTraits = {}, traitsDescriptions = {} } = CONFIG.PF2E;
   const traits = item?.system.traits?.value ?? entry?.traits ?? [];
-  return html`<h4 class="action"><strong>${title}</strong> ${entry && actionGlyph(entry.cost)}
+  return html`<h4 class="action"><strong>${title}</strong> ${entry && actionGlyph(entry, item)}
     ${subtitle && html`<span class="subtitle">${subtitle}</span>`}</h4>
     ${traits.length > 0 && html`<div class="tags paizo-style" data-tooltip-class="pf2e">${traits.map((slug) =>
       html`<span class="tag" data-slug="${slug}" data-tooltip="${traitsDescriptions[slug] ?? ""}">${game.i18n.localize(actionTraits[slug] ?? featTraits[slug] ?? slug)}</span>`)}</div>`}`;

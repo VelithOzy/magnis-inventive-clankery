@@ -12,7 +12,7 @@ import { PACKS } from "../scripts/constants.js";
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 export const LANGUAGES = ["en", "pt-BR"];
 /** What goes into the release. The rest is for development, or is read on GitHub, where its links and pictures work. */
-const SHIPPED = ["module.json", "LICENSE", "NOTICE.md", "scripts", "styles", "templates", "lang", "packs", "assets", "triggers"];
+const SHIPPED = ["module.json", "LICENSE", "NOTICE.md", "scripts", "styles", "templates", "lang", "packs", "assets"];
 
 const readJSON = (path) => JSON.parse(readFileSync(path, "utf8"));
 

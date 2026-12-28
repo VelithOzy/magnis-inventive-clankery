@@ -90,16 +90,17 @@ describe("sea mines", () => {
     assert.equal(state("mines"), undefined);
   });
 
-  test("each mine explodes once, without the bonus of held Charge", async () => {
+  test("each mine explodes once, with the bonus of the Charge held when it was placed", async () => {
     await place(1, 1);
     game.user.targets.add(target);
     const [placed] = cards;
+    assert.equal(charge(), 1, "paid");
     await detonate(placed);
     const blast = cards[1];
     assert.deepEqual(blast.saves.targets, [target.document.uuid]);
     assert.deepEqual([blast.saves.statistic, blast.saves.basic, blast.saves.dc], ["reflex", true, 20]);
     const [damage] = damageMessages();
-    assert.equal(damage.rolls[0].formula, "4d4[bludgeoning],1d4[piercing]");
+    assert.equal(damage.rolls[0].formula, "(4d4 + 4)[bludgeoning],1d4[piercing]");
     assert.ok(world.messages.has(damage.flags[MODULE_ID].cardId), "Apply on the card looks for the damage by this id");
     assert.ok(damage.flags.pf2e.context.options.includes("area-damage"));
 
@@ -136,7 +137,7 @@ describe("sea mines", () => {
     start({ automation: { "xidao-sea-mine-drop": "charge" } });
     await place(1, 0);
     await detonate(cards[0]);
-    assert.match(cards[1].body, /@Damage\[4d4\[bludgeoning\],1d4\[piercing\]\|/);
+    assert.match(cards[1].body, /@Damage\[\(4d4 \+ 4\)\[bludgeoning\],1d4\[piercing\]\|/);
     assert.match(cards[1].body, /@Check\[reflex\|dc:20\|basic\|/);
     assert.equal(cards[1].saves, undefined);
     assert.equal(damageMessages().length, 0);

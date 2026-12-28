@@ -10,7 +10,9 @@ const WORLD = {
   duoDragonCheck: { type: Boolean, default: false },
   shareWithConstruct: { type: Boolean, default: true },
   deepFreezeUnstable: { type: Boolean, default: true },
-  oilFireBonus: { type: Boolean, default: false },
+  unstableBonusAll: { type: Boolean, default: true },
+  unstableStrikes: { type: Boolean, default: true },
+  critCharge: { type: Boolean, default: true },
   strictMines: { type: Boolean, default: false },
   turnPrompts: { type: Boolean, default: true },
 };

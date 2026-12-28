@@ -57,6 +57,9 @@ const charge = (actor) => getCharge(actor).value;
 const strikeEffects = (actor) => actor.itemTypes.effect.filter((effect) => effect.flags[MODULE_ID]?.effect === "strike");
 const last = (type) => log.findLast((entry) => entry.type === type);
 const types = () => log.map((entry) => entry.type);
+/** What Strikes of unstable actions add to that bonus. */
+const extraBonus = (actor) =>
+  strikeEffects(actor).flatMap(({ system }) => system.rules).filter(({ slug }) => slug === "unstable-strike").reduce((sum, { value }) => sum + value, 0);
 /** The bonus that Overdrive gives to a Strike now. */
 const overdriveBonus = (actor) =>
   (getCharge(actor)?.value ?? actor.itemTypes.effect.find((e) => e.flags[MODULE_ID]?.effect === "companion-overdrive")?.badge.value ?? 0) +
@@ -71,6 +74,7 @@ function strike(actor, data) {
   const self = { type: "strike", slug: id, label: name, item, ready, totalModifier: 12, altUsages: [], outcomes: [], damages: [] };
   self.versatileOptions = versatile.map((value, i) => ({ value, label: value, selected: i === 0 }));
   const speaker = { actor: actor.id };
+  const origin = { type: "weapon", uuid: `${actor.uuid}.Item.${id}` };
   self.variants = [0, 1, 2].map((penalty) => ({
     roll: async ({ target, altUsage }) => {
       const outcome = self.outcomes.length ? self.outcomes.shift() : "success";
@@ -82,15 +86,15 @@ function strike(actor, data) {
         { type: "item", modifier: 9, enabled: false },
         { type: "status", modifier: 5, enabled: true },
       ];
-      await ChatMessage.create({ speaker, flags: { pf2e: { context, modifiers } } });
+      await ChatMessage.create({ speaker, flags: { pf2e: { context, origin, modifiers } } });
       return {};
     },
   }));
   const damage = (outcome) => async ({ target, mapIncreases, checkContext }) => {
-    log.push({ type: "damage", id, outcome, target, mapIncreases, checkContext, bonus: overdriveBonus(actor), effects: strikeEffects(actor) });
+    log.push({ type: "damage", id, outcome, target, mapIncreases, checkContext, bonus: overdriveBonus(actor), extra: extraBonus(actor), effects: strikeEffects(actor) });
     if (self.damages.shift() === null) return null;
-    const context = { type: "damage-roll", outcome, traits: ["attack"], options: [`from:${id}`] };
-    await ChatMessage.create({ speaker, rolls: [{ instances }], flags: { pf2e: { context, origin: { uuid: `${actor.uuid}.Item.${id}` } } } });
+    const context = { type: "damage-roll", sourceType: "attack", outcome, traits: ["attack"], options: [`from:${id}`] };
+    await ChatMessage.create({ speaker, rolls: [{ instances }], flags: { pf2e: { context, origin } } });
     return {};
   };
   return Object.assign(self, { damage: damage("success"), critical: damage("criticalSuccess") });
@@ -356,8 +360,9 @@ describe("Unstable Strikes", () => {
     answers = { spent: 2 };
     assert.equal(await useAction(actor, "megaton-strike"), true);
     assert.equal(last("attack").charge, 1);
-    const { bonus, effects } = last("damage");
-    assert.equal(bonus, 3);
+    const { bonus, extra, effects } = last("damage");
+    assert.deepEqual([bonus, extra], [3, 3], "2 per Charge held");
+    assert.equal(asked[0].preview(2).at(-1).value, "+6");
     const dice = effects[0].system.rules.find(({ key }) => key === "DamageDice");
     assert.deepEqual([dice.diceNumber, dice.predicate], [2, ["item:id:hammer"]]);
     assert.deepEqual([charge(actor), strikeEffects(actor).length, checksOf(actor).length], [1, 0, 0]);
@@ -369,8 +374,29 @@ describe("Unstable Strikes", () => {
     const actor = inventor({ action: "megaton-strike" });
     answers = { spent: 2 };
     await useAction(actor, "megaton-strike");
-    assert.equal(last("damage").bonus, 1);
-    assert.equal(asked[0].preview(2).at(-1).value, "+1");
+    assert.deepEqual([last("damage").bonus, last("damage").extra], [1, 1]);
+    assert.equal(asked[0].preview(2).at(-1).value, "+2");
+  });
+
+  test("the unstable bonus is only for the attack of the action", async () => {
+    for (const [action, itemId] of [["megaton-strike", "hammer"], ["wukong-extension", "hammer"], ["silk-bracelet", "hammer"]]) {
+      install(charged(action));
+      const actor = inventor({ action });
+      answers = { spent: 2 };
+      choices.push("success");
+      await useAction(actor, action);
+      const rule = strikeEffects(actor)[0].system.rules.find(({ slug }) => slug === "unstable-strike");
+      assert.deepEqual([rule.value, rule.predicate], [3, [`item:id:${itemId}`]], action);
+    }
+  });
+
+  test("a table can keep the normal bonus for them", async () => {
+    install({ settings: { unstableStrikes: false } });
+    const actor = inventor({ action: "megaton-strike" });
+    answers = { spent: 2 };
+    await useAction(actor, "megaton-strike");
+    assert.deepEqual([last("damage").bonus, last("damage").extra], [3, 0]);
+    assert.equal(asked[0].preview(2).at(-1).value, "+3");
   });
 
   test("strict order with Unstable Redundancies: the Charge that stays still counts", async () => {
@@ -378,15 +404,15 @@ describe("Unstable Strikes", () => {
     const actor = inventor({ action: "megaton-strike", feats: ["unstable-redundancies"] });
     answers = { spent: 3, redundancies: true };
     await useAction(actor, "megaton-strike");
-    assert.deepEqual([last("damage").bonus, charge(actor)], [2, 2]);
-    assert.equal(asked[0].preview(3, { redundancies: true }).at(-1).value, "+2");
+    assert.deepEqual([last("damage").bonus, last("damage").extra, charge(actor)], [2, 2, 2]);
+    assert.equal(asked[0].preview(3, { redundancies: true }).at(-1).value, "+4");
   });
 
   test("used as if holding Charge, it counts that number and pays nothing", async () => {
     const actor = inventor({ action: "megaton-strike", charge: 0, combat: false });
     answers = { spent: 2 };
     await useAction(actor, "megaton-strike", { virtual: { held: 2 } });
-    assert.deepEqual([last("damage").bonus, charge(actor), strikeEffects(actor).length], [2, 0, 0]);
+    assert.deepEqual([last("damage").bonus, last("damage").extra, charge(actor), strikeEffects(actor).length], [2, 2, 0, 0]);
   });
 
   test("closing the attack roll gives the Charge back", async () => {
@@ -438,7 +464,7 @@ describe("Unstable Strikes", () => {
     answers = { spent: 1 };
     await useAction(actor, "megaton-strike");
     assert.deepEqual(cards[0].saves, {
-      statistic: "fortitude", basic: false, dc: 20, entryId: "gigaton-strike", spent: 1, targets: [target.document.uuid], results: {},
+      statistic: "fortitude", basic: false, dc: 20, entryId: "gigaton-strike", spent: 1, bonus: 6, targets: [target.document.uuid], results: {},
     });
     actor.system.actions[0].outcomes.push("failure");
     await useAction(actor, "megaton-strike");
@@ -468,7 +494,8 @@ describe("Unstable Strikes", () => {
     await useAction(actor, "silk-bracelet");
     const [{ saves, buttons, body }] = cards;
     assert.deepEqual([saves.entryId, saves.targets, buttons[0].action], ["silk-bracelet", [], "use-targets"]);
-    assert.match(body, /2d4/);
+    assert.match(body, /@Damage\[\(2d4 \+ 6\)\[persistent,poison\]\]/);
+    assert.equal(saves.bonus, 6, "the save row applies the same poison");
   });
 
   test("Distracting Explosion is free, or spends everything", async () => {
@@ -476,10 +503,10 @@ describe("Unstable Strikes", () => {
     const actor = inventor(data);
     await useAction(actor, "distracting-explosion");
     assert.deepEqual(asked[0].fields, [], "no attack penalty and one attack");
-    assert.deepEqual([last("damage").bonus, last("damage").effects.length, charge(actor)], [5, 0, 5]);
+    assert.deepEqual([last("damage").bonus, last("damage").extra, last("damage").effects.length, charge(actor)], [5, 0, 0, 5]);
     answers = { spent: 5 };
     await useAction(actor, "distracting-explosion");
-    assert.deepEqual([last("damage").bonus, last("damage").effects.length, charge(actor)], [5, 1, 0]);
+    assert.deepEqual([last("damage").bonus, last("damage").extra, last("damage").effects.length, charge(actor)], [5, 5, 1, 0]);
   });
 
   test("Distracting Explosion uses the reaction, unless the attack is cancelled", async () => {
@@ -531,9 +558,18 @@ describe("Unstable Strikes", () => {
     const gear = companion();
     answers = { spent: 2 };
     await useAction(actor, "megaton-strike");
-    assert.deepEqual([last("attack").id, last("damage").bonus, charge(actor)], ["claw", 3, 1]);
+    assert.deepEqual([last("attack").id, last("damage").bonus, last("damage").extra, charge(actor)], ["claw", 3, 3, 1]);
     await settle();
     assert.deepEqual([strikeEffects(gear).length, overdriveBonus(gear)], [0, 1]);
+  });
+
+  test("a construct that does not share Overdrive gets no bonus from it", async () => {
+    install({ settings: { shareWithConstruct: false } });
+    const actor = inventor({ kind: "construct", action: "megaton-strike" });
+    companion();
+    await useAction(actor, "megaton-strike");
+    assert.deepEqual([last("attack").id, last("damage").extra], ["claw", 0]);
+    assert.equal(asked[0].preview(1).at(-1).value, "+0");
   });
 
   test("waits until the bonus of the construct is up to date", async () => {
@@ -603,6 +639,26 @@ describe("Duo Dragon Kick", () => {
     await settle();
     assert.equal(strikeEffects(gear).length, 0);
     assert.ok(last("combined"));
+  });
+
+  test("the Charge of a critical hit does not change the bonus of the second Strike", async () => {
+    install({ userId: "gm" });
+    registerLifecycle();
+    const { actor, gear } = setup();
+    actor.system.actions[0].outcomes.push("criticalSuccess");
+    // The client of the GM needs a moment to write the Charge.
+    const { update } = actor;
+    actor.update = async function (changes, ...rest) {
+      if (Object.keys(changes).some((key) => key.endsWith("critHits"))) await new Promise((resolve) => setTimeout(resolve, 30));
+      return update.call(this, changes, ...rest);
+    };
+    answers = { spent: 2 };
+    const start = Date.now();
+    await useAction(actor, "duo-dragon-kick");
+    await settle();
+    assert.deepEqual(log.filter(({ type }) => type === "damage").map(({ bonus, extra }) => [bonus, extra]), [[3, 3], [3, 3]]);
+    assert.ok(Date.now() - start < 900, "no wait runs to its end");
+    assert.deepEqual([charge(actor), strikeEffects(actor).length, strikeEffects(gear).length], [2, 0, 0]);
   });
 
   test("a table ruling adds the Overdrive check", async () => {

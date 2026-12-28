@@ -77,7 +77,7 @@ export function roundKey({ combatId, round, turn, index }) {
 
 /** Bonus damage for Strikes and Launches: the Charges held. */
 export const strikeBonus = (held) => Math.max(0, held);
-/** Bonus damage for the other damaging Unstable actions: twice the Charges held, once per action. */
+/** Bonus for the rolls of Unstable actions: twice the Charges held, once per roll. */
 export const unstableBonus = (held) => 2 * Math.max(0, held);
 
 /** Electrify Armor die by expended Charges: d4, d6, d8, d10, d12. */
@@ -119,15 +119,17 @@ export function damageFormula(id, { level, spent: n, held, type = null }) {
       return `${withFlat(dice(2 * n, "d6"), flat, "fire")},${2 * n}d6[sonic]`;
     case "geobukseon-retaliation":
       return `${withFlat(dice(n, "d4"), flat, "piercing")},${n}[persistent,fire]`;
-    case "sea-mine":
-      return `${mineDice(level)}d4[bludgeoning],1d4[piercing]`;
     default:
       return null;
   }
 }
 
-/** Healing dice of Searing Restoration. */
-export const searingFormula = ({ level, spent }) => `${spent * explodeDice(level)}d10[healing]`;
+/** Healing of Searing Restoration. */
+export const searingFormula = ({ level, spent, bonus = 0 }) => withFlat(dice(spent * explodeDice(level), "d10"), bonus, "healing");
+/** Damage of one sea mine. */
+export const mineFormula = ({ level, bonus = 0 }) => `${withFlat(dice(mineDice(level), "d4"), bonus, "bludgeoning")},1d4[piercing]`;
+/** Damage of one shock of Electrify Armor. */
+export const electrifyFormula = ({ spent, dice: count = 1, bonus = 0 }) => withFlat(dice(count, electrifyDie(spent)), bonus, "electricity");
 
 /** Damage of a light mortar Launch. `boost` is the damage type of Offensive Boost, which adds its own die. */
 export function launchFormula({ level, held, boost = null }) {
@@ -183,12 +185,13 @@ export function areasFor(id, { spent: n, breakthrough = false, revolutionary = f
  * Damage itself is not listed: it is rolled once and applied by the system's damage buttons.
  * @param {string} id
  * @param {string} outcome
- * @param {{spent: number, bonus?: number}} data `bonus`: flat damage added to Oil Fire, only by a table ruling
+ * @param {{spent: number, bonus?: number}} data `bonus`: flat damage added to persistent damage, by a table ruling
  * @returns {object[]}
  */
 export function consequences(id, outcome, { spent: n, bonus = 0 }) {
   const rank = outcomeRank(outcome);
   if (rank < 0) return [];
+  const burning = bonus > 0 ? `${n}d4 + ${bonus}` : `${n}d4`;
   switch (id) {
     case "oil-fire": {
       const ops = rank >= 2 ? [{ op: "end-grab" }] : [];
@@ -199,7 +202,7 @@ export function consequences(id, outcome, { spent: n, bonus = 0 }) {
     case "silk-bracelet": {
       if (rank === 3) return [];
       const ops = [{ op: "speed-penalty", feet: silkPenalty(n), rounds: 1 }];
-      if (rank <= 1) ops.push({ op: "persistent", formula: `${n}d4`, damageType: "poison" });
+      if (rank <= 1) ops.push({ op: "persistent", formula: burning, damageType: "poison" });
       if (rank === 0) ops.push({ op: "condition", slug: "immobilized", until: "target-turn-end" });
       return ops;
     }
@@ -216,7 +219,7 @@ export function consequences(id, outcome, { spent: n, bonus = 0 }) {
       return feet ? [{ op: "push", feet }] : [];
     }
     case "celestial-cacophony-ground":
-      return rank <= 1 ? [{ op: "persistent", formula: `${n}d4`, damageType: "fire" }] : [];
+      return rank <= 1 ? [{ op: "persistent", formula: burning, damageType: "fire" }] : [];
     default:
       return [];
   }

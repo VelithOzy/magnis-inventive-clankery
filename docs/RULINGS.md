@@ -1,21 +1,22 @@
 # Rulings
 
-The rules leave some points open, and two tables can read them in different ways. This page lists what the module does in those cases and why. These are choices of this project, not statements by the author of the rules.
+The rules leave some points open, and two tables can read them in different ways. This page lists what the module does in those cases and why. These are choices of this project, not statements by the author of the rules. Three of them are house rules that go further than the rules do: the unstable bonus on every roll, the unstable bonus on Strikes, and Charge on critical hits. All three are on by default, and the item texts describe them that way.
 
 Where a setting is named, the GM can change the choice in the module settings or in the Clankery workshop window. If your table needs another reading, please [open an issue](https://github.com/VelithOzy/magnis-inventive-clankery/issues).
 
-Words used here: Charge **held** is what you have when you declare an action. Charge **spent** is what you choose to put into it. The **unstable bonus** is the 2 damage per Charge held that a damaging unstable action gets.
+Words used here: Charge **held** is what you have when you declare an action. Charge **spent** is what you choose to put into it. The **unstable bonus** is the 2 per Charge held that the rolls of an unstable action get.
 
 ## Bonus damage
 
 | Question | What the module does | Why | Setting |
 |---|---|---|---|
 | Is the bonus counted before or after paying? | Before. You hold 4 Charges and spend 3: the bonus still counts 4. This goes for Strikes inside unstable actions too. | Paying comes at the end of an unstable action, and one rule for all of them is easier to remember. | Pay before counting the bonus |
-| Which damage gets the unstable bonus? | Direct damage dealt while the action resolves, one time per action, before the saving throw halves or doubles it. | Otherwise damage that repeats would add it every time. | |
-| Oil Fire deals only persistent damage. Does it get the bonus? | No. | With the bonus, a successful save could hurt more than a failed one should. | Oil Fire gets the unstable bonus |
-| Electrify Armor, sea mines and the burning ground of Celestial Cacophony? | No bonus. | That damage comes after the action is over. | |
+| Which rolls get the unstable bonus? | Every damage or healing roll of an unstable action, once per roll, before a saving throw halves or doubles it. Without the setting, only direct damage dealt while the action resolves. | House rule: one bonus for all rolls is easier to remember. | Unstable bonus on every roll |
+| What does that add to direct damage? | The healing of Searing Restoration, the persistent damage of Oil Fire and Silk Bracelet, the burning ground of Celestial Cacophony, each shock of Electrify Armor and each sea mine. | They all come from an unstable action. Haphazard Repair does not get it: its amounts belong to the Repair check. | Unstable bonus on every roll |
+| Which Charge counts for damage that comes later? | The Charge held when the action was used. | The bonus then does not change with what you do afterwards. | |
+| Do Strikes of an unstable action get it? | Yes: 2 damage per Charge held instead of 1. A Distracting Explosion that spends no Charge is a normal Strike. | House rule, for the same reason. | Unstable bonus on Strikes |
 | What if the action deals two types of damage? | The first type gets the bonus: fire for Celestial Cacophony, piercing for Geobukseon Retaliation. | It is one amount of extra damage. | |
-| Is the bonus doubled on a critical hit or a critically failed save? | Yes. | It works like any other flat damage. | |
+| Is the bonus doubled on a critical hit or a critically failed save? | Yes, except for persistent damage that a saving throw causes: the item lists the damage of each result. | It works like any other flat damage. | |
 | Does the construct companion add the Charge to its Strikes? | Yes. | The official construct innovation shares Overdrive with it. | Construct shares Overdrive |
 
 ## Overdrive checks
@@ -33,6 +34,15 @@ Words used here: Charge **held** is what you have when you declare an action. Ch
 | Which bonus does a critical Kinetic Strike or Kinetic Maneuver pass on? | The highest item bonus of that roll, as an item bonus. It does not stack with the bonus of your tools. | Two item bonuses never stack. | |
 | Hide and Sneak are secret. What about their bonus? | Always +1 circumstance, whatever the result. | A changing bonus would tell the player how the secret roll went. | |
 | What if a Hero Point rerolls the check? | The first result is taken back and the new one counts. | Otherwise one check could pay twice. | |
+
+## Charge on critical hits
+
+| Question | What the module does | Why | Setting |
+|---|---|---|---|
+| Does a critical hit give Charge? | Yes. In an encounter, a critical hit with a Strike gives 1 Charge, up to the maximum, whatever the innovation. | House rule. | Charge on critical hits |
+| When does it arrive? | After the damage roll of that Strike. | The new Charge does not count for the same hit. | |
+| Which Strikes count? | Any weapon or unarmed Strike of the inventor or of the construct companion, also inside other actions. Launches, spells and area damage do not count. | They are the Strikes that Overdrive improves. | |
+| Does it use up an Overdrive action, or need a check? | No. A critical Kinetic Strike gives this Charge and still allows its own check. | It is not an Overdrive action. | |
 
 ## Unstable actions
 

@@ -244,7 +244,7 @@ const counter = (min, max) => ({ type: "counter", value: min, min, max });
 function manualEffects() {
   const bonus = (slug) => ({ key: "FlatModifier", selector: "strike-damage", slug, value: COUNTER });
   const slower = (value) => ({ key: "FlatModifier", selector: "all-speeds", type: "status", value });
-  const define = (source, { name = source.name, slug = source.system.slug, badge = null, rules = source.system.rules } = {}) => {
+  const define = (source, { name = source.name, slug = source.system.slug, badge = null, rules = source.system.rules, text = null } = {}) => {
     const { until } = source.flags[MODULE_ID];
     const { duration } = source.system;
     return {
@@ -252,6 +252,7 @@ function manualEffects() {
       name: `Effect: ${name}`,
       system: {
         ...source.system,
+        ...(text && { description: { value: `<p>@Localize[CLANKERY.Effect.${text}]</p>` } }),
         slug,
         badge,
         rules,
@@ -271,7 +272,7 @@ function manualEffects() {
     define(allyOverdriveEffect({ value: 1 }), { badge: counter(1, 5), rules: [bonus("overdrive-ally")] }),
     define(allyOverdriveEffect({ value: 1, shared: true }), { badge: counter(1, 5), rules: [bonus("overdrive-ally")] }),
     define(megatonEffect({ spent: 1, cost: 1 }), {
-      badge: counter(1, 5),
+      text: "megaton-manual", badge: counter(1, 5),
       rules: [{ key: "DamageDice", selector: "strike-damage", slug: "megaton-strike", diceNumber: COUNTER }],
     }),
     define(speedPenaltyEffect({ feet: 10, name: "Silk Bracelet" }), {

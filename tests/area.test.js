@@ -178,7 +178,7 @@ describe("areas of damage", () => {
     const actor = makeInventor({ entryId: "celestial-cacophony" });
     await run(makeContext(actor, "celestial-cacophony", { area: cone(20) }));
     assert.match(cards[0].body, /GroundFire @Check\[reflex\|dc:25\|traits:/);
-    assert.match(cards[0].body, /@Damage\[2d4\[persistent,fire\]\]/);
+    assert.match(cards[0].body, /@Damage\[\(2d4 \+ 6\)\[persistent,fire\]\]/);
     assert.equal(cards[0].saves.statistic, "fortitude");
   });
 
@@ -221,14 +221,14 @@ describe("Oil Fire", () => {
     assert.deepEqual(field.options.map(({ value }) => value), [orc.document.uuid, goblin.document.uuid]);
   });
 
-  test("one row, no damage roll and no bonus from held Charge", async () => {
+  test("one row, no damage roll, and the bonus from held Charge", async () => {
     const actor = makeInventor({ entryId: "oil-fire" });
     const [elf, orc] = [makeCreature("elf"), makeCreature("orc", grabbed)];
     target(elf, orc);
     await run(makeContext(actor, "oil-fire"));
     assert.deepEqual(cards[0].saves.targets, [orc.document.uuid]);
     assert.equal(cards[0].saves.basic, false);
-    assert.match(cards[0].body, /failure:<\/strong> @Damage\[4\[persistent,fire\]\]/);
+    assert.match(cards[0].body, /failure:<\/strong> @Damage\[\(10\)\[persistent,fire\]\]/);
     assert.equal(rolls().length, 0);
   });
 });
@@ -264,7 +264,7 @@ describe("Searing Restoration", () => {
     const { actor: ally } = makeCreature("cleric", { alliance: "party", ...bleeding });
     const ctx = makeContext(actor, "searing-restoration", { fields: { target: ally.uuid } });
     await run(ctx);
-    assert.equal(rolls()[0].rolls[0].formula, "4d10[healing]");
+    assert.equal(rolls()[0].rolls[0].formula, "(4d10 + 6)[healing]");
     assert.equal(ally.damageApplied[0].damage, -14);
     assert.equal(ally.damageApplied[0].final, false);
     assert.equal(ally.itemTypes.effect[0].flags[MODULE_ID].effect, "searing-immunity");
@@ -272,6 +272,18 @@ describe("Searing Restoration", () => {
 
     await run(ctx);
     assert.equal(ally.damageApplied.length, 1, "immune now");
+  });
+
+  test("a table can leave the bonus out", async () => {
+    await game.settings.set(MODULE_ID, "unstableBonusAll", false);
+    const actor = setup();
+    const ctx = makeContext(actor, "searing-restoration", { fields: { target: actor.uuid } });
+    assert.match(prepare(ctx).preview(2, { fields: {} })[0].value, /^4d10 healing$/);
+    await run(ctx);
+    assert.equal(rolls()[0].rolls[0].formula, "4d10[healing]");
+    const cacophony = makeInventor({ entryId: "celestial-cacophony" });
+    await run(makeContext(cacophony, "celestial-cacophony", { area: cone(20) }));
+    assert.match(cards.at(-1).body, /@Damage\[\(2d4\)\[persistent,fire\]\]/);
   });
 
   test("without a GM nothing is rolled for a creature of someone else", async () => {
@@ -315,11 +327,11 @@ describe("Searing Restoration", () => {
     context.mock.method(console, "warn", () => {});
     const { actor: ally } = makeCreature("cleric", { alliance: "party" });
     const actor = setup();
-    for (rollTotal of [0, 41]) {
+    for (rollTotal of [0, 49]) {
       await run(makeContext(actor, "searing-restoration", { fields: { target: ally.uuid } }));
     }
     // Level 7 with a maximum of 4 Charges: a message that claims more does not raise the limit.
-    rollTotal = 81;
+    rollTotal = 89;
     await run(makeContext(actor, "searing-restoration", { spent: 100, fields: { target: ally.uuid } }));
     assert.equal(ally.damageApplied.length, 0);
   });
@@ -341,7 +353,7 @@ describe("Searing Restoration", () => {
     const ctx = makeContext(actor, "searing-restoration", { mode: "charge" });
     assert.equal(prepare(ctx).fields, undefined);
     await run(ctx);
-    assert.match(cards[0].body, /@Damage\[4d10\[healing\]\|traits:[\w,]+\].*@Check\[flat\|dc:10\]/);
+    assert.match(cards[0].body, /@Damage\[\(4d10 \+ 6\)\[healing\]\|traits:[\w,]+\].*@Check\[flat\|dc:10\]/);
     assert.equal(game.messages.size, 1);
   });
 });

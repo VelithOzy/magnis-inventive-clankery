@@ -7,12 +7,12 @@
 import { MODES, MODULE_ID, t } from "../constants.js";
 import { getEntry } from "../core/catalog.js";
 import { megatonEffect, reachEffect, strikePrimerEffect } from "../core/effects.js";
-import { chargeCost, commandBonus, consequences, duoLeap, isHit, silkPenalty, wukongReach } from "../core/rules.js";
+import { commandBonus, consequences, duoLeap, isHit, silkPenalty, wukongReach } from "../core/rules.js";
 import { setting } from "../core/settings.js";
 import { activeCombatant, getCharge } from "../core/state.js";
 import { postCard, registerCardAction } from "../ui/card.js";
 import { promptChoice } from "../ui/dialog.js";
-import { rollFormula } from "./damage.js";
+import { expectedHeld, rollFormula, ruledBonus } from "./damage.js";
 import { rollOverdriveCheck } from "./overdrive.js";
 import { recordReaction } from "./reactions.js";
 import { getCompanion, getInnovation, getInnovationItem, hasFeat } from "./requirements.js";
@@ -134,11 +134,20 @@ function attackDialog(ctx, attacks, { penalty = true, preview } = {}) {
 }
 const chosen = ({ attacks, fields }) => ({ attack: attacks[fields.attack ?? 0], penalty: fields.penalty ?? 0 });
 
+/**
+ * What a Strike of an unstable action adds to its usual bonus of 1 damage per Charge held: the same again, which makes the
+ * unstable bonus. By a table ruling, and only when Charge is spent.
+ */
+const extraBonus = ({ entry }, spent, held) => (entry.unstable && spent > 0 && setting("unstableStrikes") ? held : 0);
+
+/** A construct companion gets the bonus of its inventor, unless the table has turned that off. */
+const sharesBonus = (ctx, attack) => attack.actor === ctx.actor || setting("shareWithConstruct");
+
 /** The part of the preview that all Unstable Strikes share. `state` holds the choices of the dialog. */
-const bonusLine = ({ held }, spent, state) => ({
-  label: t("Strikes.Bonus"),
-  value: signed(setting("strictOrder") ? held - chargeCost(spent, state) : held),
-});
+function bonusLine(ctx, attack, spent, state) {
+  const held = sharesBonus(ctx, attack) ? expectedHeld(ctx, spent, state) : 0;
+  return { label: t("Strikes.Bonus"), value: signed(held + extraBonus(ctx, spent, held)) };
+}
 
 /* One Strike ------------------------------------------------------------------------------------------------------ */
 
@@ -148,16 +157,20 @@ const bonusLine = ({ held }, spent, state) => ({
  */
 const open = new Map();
 
-const primer = (_ctx, _attack, cost) => (cost ? strikePrimerEffect({ cost }) : null);
+const primer = (_ctx, _attack, data) => (data.cost || data.bonus ? strikePrimerEffect(data) : null);
 const firstTarget = () => [...game.user.targets][0] ?? null;
 const lastMessage = (actor, type) =>
   game.messages.contents.findLast(({ speaker, flags }) => speaker.actor === actor.id && flags.pf2e?.context?.type === type);
 
-/** Adds the effect that makes up for the Charge paid since the action began. */
+/** Adds the effect that makes up for the Charge paid since the action began, and gives the bonus of unstable actions. */
 async function arm(strike) {
   const { ctx, attack } = strike;
   if (strike.applied) return;
-  const source = strike.effect(ctx, attack, ctx.bonusHeld - getCharge(ctx.actor).value);
+  const source = strike.effect(ctx, attack, {
+    cost: ctx.bonusHeld - getCharge(ctx.actor).value,
+    bonus: sharesBonus(ctx, attack) ? extraBonus(ctx, ctx.spent, ctx.bonusHeld) : 0,
+    predicate: [`item:id:${attack.itemId}`],
+  });
   if (source) [strike.applied] = await attack.actor.createEmbeddedDocuments("Item", [source]);
 }
 
@@ -235,7 +248,8 @@ async function resolve(strike, message) {
  * @param {object} options.attack from attacksOf()
  * @param {number} options.penalty 0, 1 or 2 steps of multiple attack penalty
  * @param {Token|null} [options.target]
- * @param {(ctx: object, attack: object, cost: number) => object|null} [options.effect] source of the temporary effect
+ * @param {(ctx: object, attack: object, data: {cost: number, bonus: number, predicate: string[]}) => object|null}
+ *   [options.effect] source of the temporary effect. `predicate` limits it to the attack
  * @param {boolean} [options.required] if false, the bonus stays when the roll is cancelled
  * @param {(strike: object) => Promise<void>} [options.onOutcome] after the attack roll and after a reroll
  * @param {(strike: object) => Promise<void>} [options.onDone] after a miss, the damage or the end of the turn
@@ -386,29 +400,30 @@ const commandConstruct = {
 
 /* Unstable Strikes ------------------------------------------------------------------------------------------------ */
 
-const silkPoison = (spent) => consequences("silk-bracelet", "failure", { spent }).find(({ op }) => op === "persistent").formula;
+const silkPoison = (spent, held) =>
+  consequences("silk-bracelet", "failure", { spent, bonus: ruledBonus(held) }).find(({ op }) => op === "persistent").formula;
 
 /**
- * What each action adds to a normal Strike. `lines` fill the preview and the card. `saveId` is the catalog entry whose
+ * What each action adds to a normal Strike. `lines(spent, held)` fill the preview and the card. `saveId` is the catalog entry whose
  * save the target rolls after a hit.
  */
 const UNSTABLE_STRIKES = {
   "megaton-strike": {
     attacks: megatonAttacks,
-    effect: ({ spent }, { itemId }, cost) => megatonEffect({ spent, cost, predicate: [`item:id:${itemId}`] }),
+    effect: ({ spent }, _attack, data) => megatonEffect({ spent, ...data }),
     lines: (spent) => [{ label: t("Strikes.ExtraDice"), value: signed(spent) }],
     saveId: (actor) => (hasFeat(actor, "gigaton-strike") ? "gigaton-strike" : null),
   },
   "wukong-extension": {
     attacks: (actor) => innovationAttacks(actor, isMelee),
-    effect: ({ spent }, { itemId }, cost) => reachEffect({ feet: wukongReach(spent), itemId, cost }),
+    effect: ({ spent }, { itemId }, data) => reachEffect({ feet: wukongReach(spent), itemId, ...data }),
     lines: (spent) => [{ label: t("Strikes.Reach"), value: feet(wukongReach(spent)) }],
   },
   "silk-bracelet": {
     attacks: (actor) => [...attacksOf(actor, isMelee), ...companionAttacks(actor, isMelee)],
-    lines: (spent) => [
+    lines: (spent, held) => [
       { label: t("Strikes.SpeedPenalty"), value: feet(-silkPenalty(spent)) },
-      { label: t("Strikes.Poison"), value: silkPoison(spent) },
+      { label: t("Strikes.Poison"), value: silkPoison(spent, held) },
     ],
     saveId: () => "silk-bracelet",
   },
@@ -421,17 +436,18 @@ const UNSTABLE_STRIKES = {
 
 /** The card of the action, with the save of the target after a hit. */
 async function postResult(ctx, { lines, saveId }, { outcome, target }) {
-  const { actor, token, item, entry, mode, spent, held, dc } = ctx;
+  const { actor, token, item, entry, mode, spent, held, bonusHeld, dc } = ctx;
   const subtitle = t(`PF2E.Check.Result.Degree.Attack.${outcome}`);
-  const card = { actor, token, item, entry, spent, held, subtitle, stats: lines(spent) };
+  const card = { actor, token, item, entry, spent, held, subtitle, stats: lines(spent, bonusHeld) };
   const entryId = isHit(outcome) ? saveId?.(actor) : null;
   if (entryId) {
     const { save } = getEntry(entryId);
-    card.body = consequenceList(entryId, spent);
+    const bonus = ruledBonus(bonusHeld);
+    card.body = consequenceList(entryId, spent, bonus);
     if (mode === MODES.charge) {
       card.body = `<p>@Check[${save.statistic}|dc:${dc}]</p>${card.body}`;
     } else {
-      card.saves = { ...save, dc, entryId, spent, targets: target ? [target.document.uuid] : [], results: {} };
+      card.saves = { ...save, dc, entryId, spent, bonus, targets: target ? [target.document.uuid] : [], results: {} };
       if (!target) card.buttons = [{ action: "use-targets", label: t("Area.UseTargets"), icon: "fa-solid fa-crosshairs" }];
     }
   }
@@ -441,8 +457,12 @@ async function postResult(ctx, { lines, saveId }, { outcome, target }) {
 const unstableStrike = {
   prepare(ctx) {
     const { attacks, lines, penalty } = UNSTABLE_STRIKES[ctx.entry.id];
-    const preview = (spent, state) => [...lines(spent), bonusLine(ctx, spent, state)];
-    return attackDialog(ctx, attacks(ctx.actor), { penalty, preview });
+    const list = attacks(ctx.actor);
+    const preview = (spent, state) => [
+      ...lines(spent, expectedHeld(ctx, spent, state)),
+      bonusLine(ctx, list[state?.fields?.attack ?? 0], spent, state),
+    ];
+    return attackDialog(ctx, list, { penalty, preview });
   },
   async run(ctx) {
     const { actor, entry, trigger } = ctx;
@@ -480,6 +500,17 @@ async function combineDamage(title, messages) {
   await rollFormula([...direct, ...persistent].join(","), { speaker, title, note, flags: { pf2e: { context, target } } });
 }
 
+/**
+ * The Charge of a critical hit is given by the client of the GM. If it came during the next Strike, it would add to the
+ * bonus of that one. Waits for it, but not forever. `left` is the Charge after paying.
+ */
+async function critChargeArrived(actor, strike, left) {
+  const expected = strike?.damage && strike.outcome === "criticalSuccess" && setting("critCharge") && activeCombatant(actor);
+  for (let tries = 0; expected && tries < 20 && getCharge(actor).value === left; tries++) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+  }
+}
+
 const duoDragonKick = {
   prepare(ctx) {
     const { actor } = ctx;
@@ -495,7 +526,7 @@ const duoDragonKick = {
         penaltyField(actor),
         attackField("companionAttack", theirs, t("Strikes.Duo.TargetHint")),
       ],
-      preview: (spent, state) => [...leapLines(spent), bonusLine(ctx, spent, state)],
+      preview: (spent, state) => [...leapLines(spent), bonusLine(ctx, mine[0], spent, state)],
     };
   },
   async run(ctx) {
@@ -511,10 +542,13 @@ const duoDragonKick = {
     };
 
     const attack = attacks.mine[fields.attack];
+    await ctx.commit();
+    const left = getCharge(actor).value;
     if (!(await makeStrike(ctx, { attack, penalty: fields.penalty, target: first, onDone }))) return false;
     await postCard({ actor, token, item, entry, spent, held, stats: leapLines(spent), body: `<p>${t("Strikes.Duo.Body")}</p>` });
     const companionAttack = attacks.theirs[fields.companionAttack];
     const penalty = penaltyNow(companionAttack.actor);
+    await critChargeArrived(actor, done[0], left);
     await makeStrike(ctx, { attack: companionAttack, penalty, target: second, required: false, onDone });
     return {};
   },

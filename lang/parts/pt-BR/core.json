@@ -15,7 +15,7 @@
       },
       "strictOrder": {
         "Name": "Pagar antes de contar o bônus",
-        "Hint": "Decisão de mesa: o dano adicional de uma ação unstable conta só a Charge que sobra depois do custo. Desligado, conta a Charge acumulada quando a ação é declarada."
+        "Hint": "Decisão de mesa: o bônus de uma ação unstable conta só a Charge que sobra depois do custo. Desligado, conta a Charge acumulada quando a ação é declarada."
       },
       "duoDragonCheck": {
         "Name": "Teste de Overdrive em Duo Dragon Kick",
@@ -29,9 +29,17 @@
         "Name": "Deep Freeze é unstable",
         "Hint": "Trata Deep Freeze como uma ação unstable: ela recebe o dano adicional dessas ações e funciona com Unstable Redundancies."
       },
-      "oilFireBonus": {
-        "Name": "Oil Fire recebe o bônus das ações unstable",
-        "Hint": "Decisão de mesa: o dano persistent fire de Oil Fire também recebe 2 de dano por Charge acumulada, em todo resultado que queima a criatura."
+      "unstableBonusAll": {
+        "Name": "Bônus unstable em toda rolagem",
+        "Hint": "Decisão de mesa: cura, dano persistente e dano que vem depois também recebem 2 por Charge acumulada quando vêm de uma ação unstable. Desligado, só o dano direto recebe. Os textos dos itens descrevem a opção ligada."
+      },
+      "unstableStrikes": {
+        "Name": "Bônus unstable nos Strikes",
+        "Hint": "Decisão de mesa: Strikes que fazem parte de uma ação unstable recebem 2 de dano por Charge acumulada em vez de 1. Os textos dos itens descrevem a opção ligada."
+      },
+      "critCharge": {
+        "Name": "Charge em acertos críticos",
+        "Hint": "Decisão de mesa: em um encontro, um acerto crítico com um Strike dá 1 Charge ao inventor depois da rolagem de dano, seja qual for a inovação. Strikes do construto companheiro também contam."
       },
       "strictMines": {
         "Name": "Minas grátis exigem Charge",
@@ -99,6 +107,7 @@
       "ally-overdrive": "Um inventor emprestou Charge para você. Seus Strikes causam esse valor a mais de dano. Quando isto termina, o inventor recupera tudo menos uma.",
       "shared-overdrive": "Um inventor compartilha Charge com você até o fim do encontro. Seus Strikes causam esse valor a mais de dano. Quando um Strike seu causa dano, o inventor ganha 1 Charge no início do próximo turno dele.",
       "strike": "A Charge gasta neste Strike ainda conta no dano dele. Isto termina quando o dano é rolado.",
+      "megaton-manual": "Seus Strikes causam mais um dado de dano da arma por Charge no contador. Se você já pagou, some à mão o bônus dessa Charge.",
       "speed-penalty": "Suas Velocidades estão reduzidas.",
       "condition": "Você tem esta condição até o efeito terminar.",
       "clockwork-celerity": "Você está quickened neste turno. A ação extra só serve para Fiddling Movement ou para a ação de Overdrive da sua própria inovação.",

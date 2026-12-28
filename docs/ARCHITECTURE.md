@@ -46,7 +46,7 @@ Every file with hooks exports one `register()` function that `main.js` calls at 
 
 ### core/settings.js
 - `register()`; `setting(key)` returns the value, or the default when settings are not available (tests).
-- World settings: `automation` (Object `{[entryId]: "off"|"charge"|"full"}`), `autoRetool` (Boolean, true), `hardCap` (false), `strictOrder` (false), `duoDragonCheck` (false), `shareWithConstruct` (true), `deepFreezeUnstable` (true), `oilFireBonus` (false), `strictMines` (false), `turnPrompts` (true).
+- World settings: `automation` (Object `{[entryId]: "off"|"charge"|"full"}`), `autoRetool` (Boolean, true), `hardCap` (false), `strictOrder` (false), `duoDragonCheck` (false), `shareWithConstruct` (true), `deepFreezeUnstable` (true), `unstableBonusAll` (true), `unstableStrikes` (true), `critCharge` (true), `strictMines` (false), `turnPrompts` (true).
 - Client settings: `consoleOpen` (true, open the console on own turn or combat start), `consolePosition` (Object), `motion` (true), `sheetGauge` (true).
 - `automationMode(id)` returns `"off" | "charge" | "full"`; the default is `"full"`.
   - `off`: only posts the item card. Charge is not touched.
@@ -69,6 +69,7 @@ Every file with hooks exports one `register()` function that `main.js` calls at 
   - lifecycle.js ends a loan when its last effect is deleted, and deletes the effects of loans that are not in the list. The end of the encounter, a rest, an undo and a restore only have to change the list, also for allies outside the initiative.
   - `loanEffects(inventor)` finds the effects on every actor of the world, of placed tokens and of encounters.
 - Hooks (constants.HOOKS) are fired by **lifecycle.js** from `updateItem`, on every client, so manual edits on the sheet also count: `chargeChanged(actor, {value, previous, max, userId})`, `chargeGained(actor, amount, value, max, userId)`, `chargeSpent(actor, amount, value, max, userId)`, `overdriveStarted(actor, value, max, userId)`, `overdriveEnded(actor, userId)`.
+- With `critCharge` on, lifecycle.js gives 1 Charge when the damage message of a critical Strike appears. It looks for a critical attack roll of the same creature with the same weapon, made in this encounter and not counted yet, and keeps the ids of the counted ones in `flags[MODULE_ID].critHits`.
 - `overdriveCheck(actor, outcome, gained, sourceId, userId)` is fired by lifecycle.js on every client when the message of an Overdrive check is created, before its Charge is added.
 - `unstableUsed(actor, entryId, spent, held, userId)` is fired by lifecycle.js on every client from `updateActor`, when useAction() writes `flags[MODULE_ID].lastUse = {id, entryId, spent, held}`.
 - `turnPrompt(actor)` is fired only on the client of `playerOf(actor)` when an inventor's turn starts, after Charge was regained, unless `turnPrompts` is off. support.js offers the free actions there.
@@ -85,13 +86,13 @@ Every file with hooks exports one `register()` function that `main.js` calls at 
   - `heal`, `repair` and `bleed-check` mark the message with `claim()`, so each use counts once.
 
 ### core/effects.js (pure)
-Factories return PF2e effect item sources (`{type:"effect", name, img, system:{slug, description, rules, duration, tokenIcon, badge, ...}, flags}`): `overdriveEffect({value, max})`, `companionOverdriveEffect({value})`, `allyOverdriveEffect({value, shared, originUuid, loan})`, `speedPenaltyEffect({feet, rounds, name})`, `conditionEffect({slug, value, rounds, until, name})`, `megatonEffect({spent, cost, predicate})`, `reachEffect({feet, itemId, cost})`, `strikePrimerEffect({cost})`, `quickenedEffect({kind})`, `electrifyEffect({spent, dice})`, `geobukseonEffect({spent})`, `searingImmunityEffect()`, `aidPreparedEffect({allyName, allyUuid, crit})`.
+Factories return PF2e effect item sources (`{type:"effect", name, img, system:{slug, description, rules, duration, tokenIcon, badge, ...}, flags}`): `overdriveEffect({value, max})`, `companionOverdriveEffect({value})`, `allyOverdriveEffect({value, shared, originUuid, loan})`, `speedPenaltyEffect({feet, rounds, name})`, `conditionEffect({slug, value, rounds, until, name})`, `megatonEffect({spent, cost, bonus, predicate})`, `reachEffect({feet, itemId, cost, bonus, predicate})`, `strikePrimerEffect({cost, bonus, predicate})`, `quickenedEffect({kind})`, `electrifyEffect({spent, dice, bonus})`, `geobukseonEffect({spent})`, `searingImmunityEffect()`, `aidPreparedEffect({allyName, allyUuid, crit})`.
 
 ### core/ops.js
 - `applyConsequences(targetActor, ops, {sourceActor, entry})`: executes the list from `rules.consequences()`. It runs on the client of an owner of the target, because only they roll its save.
 
 ### Held Charge while a Strike is pending
-The feature "Overdrive" has the FlatModifier: `@actor.system.resources.clankeryCharge.value + @actor.flags.system.clankery.held`, selector `strike-damage`, slug `overdrive`. `flags.system.clankery.held` is 0 by an ActiveEffectLike rule on the feature. When an Unstable Strike spends Charge before its damage is rolled, the temporary effect on the actor adds `cost` to `flags.system.clankery.held` (ActiveEffectLike, mode `add`), so the total stays at `H`. It also keeps the roll option `self:effect:overdrive-success` on, because the official modifications test it and the last Charge may be gone. The effect is deleted after the damage roll, on a miss, or at the end of the turn.
+The feature "Overdrive" has the FlatModifier: `@actor.system.resources.clankeryCharge.value + @actor.flags.system.clankery.held`, selector `strike-damage`, slug `overdrive`. `flags.system.clankery.held` is 0 by an ActiveEffectLike rule on the feature. When an Unstable Strike spends Charge before its damage is rolled, the temporary effect on the actor adds `cost` to `flags.system.clankery.held` (ActiveEffectLike, mode `add`), so the total stays at `H`. It also keeps the roll option `self:effect:overdrive-success` on, because the official modifications test it and the last Charge may be gone. With `unstableStrikes` on, and only if Charge was spent, the effect also has a FlatModifier `unstable-strike` of `H` for the attack of the action. The effect is deleted after the damage roll, on a miss, or at the end of the turn.
 
 ### flow/use.js
 - `useAction(actor, entryId, {event, item, virtual, trigger}?)` → `Promise<boolean>`. The only entry point (console, sheet, chat card, macros, API).
@@ -137,7 +138,8 @@ The feature "Overdrive" has the FlatModifier: `@actor.system.resources.clankeryC
 
 ### ui/console.js, ui/sheet.js, ui/workshop.js
 - `ClankeryConsole.open(actor?)`, `.close()`, `.toggle(actor?)`. ApplicationV2, one instance.
-- `sheet.js` swaps the plain resource row for a small gauge and adds a Use button to our items on the character sheet.
+- `sheet.js` swaps the plain resource row for a small gauge. On the character sheet, the rows of our actions show the image of the item and one Use button; `clankery.css` hides the ones that the system and PF2e Toolbelt add.
+- `gauge.js` `actionGlyph(entry, item?)` shows the cost of the item, so an edited item shows its own number of actions. Without an item it shows the cost in the catalog.
 - `workshop.js`: GM window with the automation level of every usable entry and the table rulings.
 
 ### flow/retool.js

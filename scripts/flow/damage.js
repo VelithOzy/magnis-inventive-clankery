@@ -1,10 +1,12 @@
 /** What the handlers share: the data of a card, damage that is not part of a Strike, and areas with a basic save. */
 import { MODES, MODULE_ID, t } from "../constants.js";
 import { entryUuid } from "../core/ids.js";
+import { chargeCost, unstableBonus } from "../core/rules.js";
+import { setting } from "../core/settings.js";
 import { buildTargetHelperFlags, targetHelperActive } from "../integrations/toolbelt.js";
 import { postCard } from "../ui/card.js";
 import { html, raw } from "../ui/html.js";
-import { getItem } from "./requirements.js";
+import { getItem, isUnstable } from "./requirements.js";
 import { currentTargets, saveOptions, traitOptions } from "./saves.js";
 
 /** The part of the context that every card shows. */
@@ -12,6 +14,24 @@ export const cardOf = ({ actor, token, item, entry, spent, held }) => ({ actor, 
 
 /** The item to show on a card: the actor's own, else the one in the compendium. */
 export const itemFor = async (actor, entry) => getItem(actor, entry) ?? fromUuid(entryUuid(entry));
+
+/* Bonus of held Charge -------------------------------------------------------------------------------------------- */
+
+/** The Charge that will count for the bonus with these choices of the dialog. use.js freezes the real number later. */
+export function expectedHeld({ entry, held }, spent, state) {
+  if (entry.unstable && !isUnstable(entry)) return 0;
+  return setting("strictOrder") ? held - chargeCost(spent, state) : held;
+}
+
+/** The unstable bonus of the rolls that get it only by a table ruling: healing, persistent damage and later damage. */
+export const ruledBonus = (held) => (setting("unstableBonusAll") ? unstableBonus(held) : 0);
+
+/** "(6d6 + 10)[fire]" as "6d6 + 10 fire". */
+export const readable = (formula) =>
+  formula
+    .split(/,(?=[(\d])/)
+    .map((part) => part.replace(/^\((.+)\)(?=\[)/, "$1").replace(/\[(.+)\]$/, " $1"))
+    .join(" + ");
 
 /* Inline links ---------------------------------------------------------------------------------------------------- */
 

@@ -4,13 +4,6 @@
       "Dailies": {
         "Ally": "Ally {number}",
         "None": "No one"
-      },
-      "Trigger": {
-        "FullCharge": "Charge is full. Any more would be lost, so this is the time for an unstable action.",
-        "OfferTitle": "Out of Charge",
-        "OfferText": "You spent your last Charge and can still take an Overdrive action this round. Use Fiddling Movement?",
-        "HostileAura": "That aura is trouble, and you have Charge to spare. Explosive Leap can get you out.",
-        "EncounterEnd": "The encounter is over and the Charge is gone. Until the next one, unstable actions need time to build up power first."
       }
     }
   },

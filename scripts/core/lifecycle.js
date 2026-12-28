@@ -78,10 +78,14 @@ function syncOverdrive(actor) {
   });
 }
 
+/** The inventor of a construct companion. A token that is not linked has its own copy of the actor, with the same id. */
+const inventorOf = (companion) =>
+  game.actors.find((actor) => isInventor(actor) && getCompanion(actor)?.id === companion?.id) ?? null;
+
 /** A Strike effect that starts or ends on a companion changes the bonus it shares. */
 function onStrikeEffect(item) {
   if (flagsOf(item).effect !== "strike") return;
-  const inventor = game.actors.find((actor) => isInventor(actor) && getCompanion(actor)?.uuid === item.actor?.uuid);
+  const inventor = inventorOf(item.actor);
   if (isResponsible(inventor)) syncOverdrive(inventor);
 }
 
@@ -138,6 +142,39 @@ function onDamageRolled(message) {
     const inventor = shared ? fromUuidSync(originUuid) : null;
     if (isResponsible(inventor)) inventor.setFlag(MODULE_ID, "sharedHit", true);
   }
+}
+
+const CRITS_REMEMBERED = 20;
+
+/**
+ * By a table ruling a critical hit with a Strike gives the inventor a Charge, whatever the innovation is. This waits for
+ * the damage roll, so that the new Charge does not count for the same hit, and so that it works without a target too.
+ */
+function onCriticalHit(message) {
+  const { context, origin } = message.flags.pf2e ?? {};
+  const isStrike = context?.type === "damage-roll" && context.sourceType === "attack" && ["weapon", "melee"].includes(origin?.type);
+  if (!isStrike || context.outcome !== "criticalSuccess" || !message.actor || !setting("critCharge")) return;
+  const inventor = isInventor(message.actor) ? message.actor : inventorOf(message.actor);
+  const combat = activeCombatant(inventor)?.parent;
+  if (!isResponsible(inventor) || !combat) return;
+  const started = combat._stats?.createdTime ?? 0;
+  /** Attacks of this encounter with the same weapon. */
+  const isAttack = ({ speaker, flags, timestamp }) =>
+    speaker.actor === message.speaker.actor && flags.pf2e?.context?.type === "attack-roll" &&
+    flags.pf2e.origin?.uuid === origin.uuid && !(timestamp < started);
+  inOrder(inventor, async () => {
+    // Each attack counts once, also when its damage is rolled again or after another attack.
+    const counted = inventor.getFlag(MODULE_ID, "critHits") ?? [];
+    const attacks = game.messages.contents.filter(isAttack);
+    // An attack without a target has no outcome. It can only be the one that this damage follows, so the latest.
+    const attack = attacks.findLast(({ id, flags }, index) => {
+      const outcome = flags.pf2e.context.outcome ?? (index === attacks.length - 1 ? "criticalSuccess" : null);
+      return outcome === "criticalSuccess" && !counted.includes(id);
+    });
+    if (!attack) return;
+    await setFlags(inventor, { critHits: [...counted, attack.id].slice(-CRITS_REMEMBERED) });
+    await modifyCharge(inventor, 1);
+  });
 }
 
 /* Encounters and turns -------------------------------------------------------------------------------------------- */
@@ -244,7 +281,11 @@ async function onRest(actor) {
 /* Messages and flags that become hooks ---------------------------------------------------------------------------- */
 
 function onCreateMessage(message, _options, userId) {
-  if (!isOverdriveCheck(message)) return onDamageRolled(message);
+  if (!isOverdriveCheck(message)) {
+    onDamageRolled(message);
+    onCriticalHit(message);
+    return;
+  }
   const check = readCheck(message);
   if (check) Hooks.callAll(HOOKS.overdriveCheck, check.actor, check.outcome, check.gained, check.sourceId, userId);
   if (message.isReroll && userId === game.user.id) reapplyReroll(message);

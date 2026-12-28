@@ -1,5 +1,5 @@
 /**
- * Trigger Engine nodes and shipped blueprints. User reference: docs/TRIGGERS.md.
+ * Trigger Engine nodes. User reference: docs/TRIGGERS.md.
  * Everything starts from the hooks that Trigger Engine fires in its own `init`, so nothing runs without that module.
  */
 import { HOOKS, MODULE_ID, MODULE_TITLE } from "../constants.js";
@@ -313,14 +313,11 @@ export function createNodes(TriggerNode) {
   ];
 }
 
-/** Adds our nodes, events and blueprints to the PF2e application of Trigger Engine. */
+/** Adds our nodes and events to the PF2e application of Trigger Engine. */
 export function register() {
   Hooks.once("triggerEngine.registerNodes", (registerNodes) => {
     registerNodes(ENGINE_ID, APPLICATION_ID, createNodes(globalThis.triggerEngine.TriggerNode));
     CONFIG.queries[PROMPT_QUERY] = answerPrompt;
     for (const event of EVENTS) Hooks.on(event.hook, (actor, ...args) => fireEvent(event, actor, args));
-  });
-  Hooks.once("triggerEngine.registerTriggers", (registerTriggers) => {
-    registerTriggers(ENGINE_ID, APPLICATION_ID, `modules/${MODULE_ID}/triggers/clankery.json`);
   });
 }
