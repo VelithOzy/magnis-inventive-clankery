@@ -89,7 +89,7 @@
       "Mode": { "off": "Off", "charge": "Charge", "full": "Full" },
       "ModeHint": {
         "off": "Posts the item card and leaves the rest to you.",
-        "charge": "Tracks Charge and posts a card with links. You roll.",
+        "charge": "Tracks Charge, rolls Overdrive checks and posts a card with links. You roll the rest.",
         "full": "Also rolls damage, adds a save for each creature you target, and applies effects."
       },
       "SetAll": "Set all",

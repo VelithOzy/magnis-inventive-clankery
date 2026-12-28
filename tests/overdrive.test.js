@@ -77,6 +77,7 @@ describe("rollOverdriveCheck", () => {
     const actor = makeActor();
     assert.deepEqual(await rollOverdriveCheck(actor), { outcome: "success", gained: 0, crit: false });
     assert.equal(charge(actor), 0);
+    assert.deepEqual(world.notifications, [{ type: "info", message: "CLANKERY.Console.OutOfCombat" }]);
   });
 
   test("the check uses the standard DC, the given modifiers and options for rule elements", async () => {

@@ -1,13 +1,25 @@
 /** The Overdrive check: a Crafting check that gains Charge. */
-import { MODULE_ID, t } from "../constants.js";
+import { MODES, MODULE_ID, t } from "../constants.js";
 import { getEntry } from "../core/catalog.js";
 import { overdriveResult, standardDC } from "../core/rules.js";
-import { activeCombatant, createQueue, getCharge, getRound, markCrit, modifyCharge, useOverdriveSlot } from "../core/state.js";
+import { automationMode } from "../core/settings.js";
+import {
+  activeCombatant, createQueue, getCharge, getRound, isInventor, markCrit, modifyCharge, remember, snapshot, useOverdriveSlot,
+} from "../core/state.js";
 
 const PREFIX = `${MODULE_ID}.overdrive.`;
+/** Identifier of a check that the player rolled from the link in the text of an item. */
+const LINK_PREFIX = `${PREFIX}link.`;
+/** Roll options of every Overdrive check. The links in lang/parts/<lang>/items.json have them too. */
+const CHECK = "clankery:overdrive-check";
 const SOURCE = "clankery:source:";
 
+/** Rolls wait for each other, for as long as a roll window is open. */
 const inOrder = createQueue();
+/** Results wait only for each other, so checks count in the order in which they were rolled. */
+const applying = createQueue();
+/** How many checks from links this client still has to apply, by actor uuid. */
+const waiting = new Map();
 
 /** The Charge feat has its own list of results. */
 const resultOf = (outcome, entryId) => overdriveResult(outcome, { focused: entryId === "charge" });
@@ -25,8 +37,7 @@ const resultOf = (outcome, entryId) => overdriveResult(outcome, { focused: entry
 export const rollOverdriveCheck = (actor, options = {}) => inOrder(actor, () => rollCheck(actor, options));
 
 async function rollCheck(actor, { entry = getEntry("overdrive"), modifiers = [], item = null, event = null }) {
-  const round = getRound(actor);
-  if (round.remaining < 1) return null;
+  if (getRound(actor).remaining < 1) return null;
 
   const { Modifier, settings } = game.pf2e;
   const identifier = `${PREFIX}${foundry.utils.randomID()}`;
@@ -39,19 +50,83 @@ async function rollCheck(actor, { entry = getEntry("overdrive"), modifiers = [],
     item: item?.actor === actor ? item : null,
     event,
     modifiers: modifiers.map((data) => (data instanceof Modifier ? data : new Modifier(data))),
-    extraRollOptions: ["clankery:overdrive-check", `${SOURCE}${entry.id}`],
+    extraRollOptions: [CHECK, `${SOURCE}${entry.id}`],
     callback: async (_roll, outcome) => {
-      const { gain, extraAction } = resultOf(outcome, entry.id);
-      const { delta: gained } = await modifyCharge(actor, gain);
-      await useOverdriveSlot(actor);
-      // Two checks may be critical in one round. Only the first gives the extra action.
-      const extra = extraAction && !round.crit;
-      if (extra) await markCrit(actor, true);
-      await actor.setFlag(MODULE_ID, "lastCheck", { identifier, outcome, gained, crit: extra, entry: entry.id, round: round.key });
-      result = { outcome, gained, crit: outcome === "criticalSuccess" };
+      const gained = await applying(actor, () => applyResult(actor, { identifier, outcome, entryId: entry.id }));
+      result = { outcome, gained: gained ?? 0, crit: gained !== null && outcome === "criticalSuccess" };
     },
   });
   return result;
+}
+
+/**
+ * Gains the Charge of a check, uses one of the round's Overdrive actions, and stores what a Hero Point needs to know.
+ * @returns {Promise<number|null>} the Charges gained, or null if another check has used the last action since the roll
+ */
+async function applyResult(actor, { identifier, outcome, entryId }) {
+  const round = getRound(actor);
+  if (round.remaining < 1) {
+    warnNotCounted();
+    return null;
+  }
+  const { gain, extraAction } = resultOf(outcome, entryId);
+  if (gain && !round.key) ui.notifications.info(t("Console.OutOfCombat"));
+  const { delta: gained } = await modifyCharge(actor, gain);
+  await useOverdriveSlot(actor);
+  // Two checks may be critical in one round. Only the first gives the extra action.
+  const extra = extraAction && !round.crit;
+  if (extra) await markCrit(actor, true);
+  await actor.setFlag(MODULE_ID, "lastCheck", { identifier, outcome, gained, crit: extra, entry: entryId, round: round.key });
+  return gained;
+}
+
+const warnNotCounted = () => ui.notifications.warn(t("Overdrive.NotCounted"));
+const sourceOf = ({ options }) => options.find((option) => option.startsWith(SOURCE))?.slice(SOURCE.length) ?? null;
+
+/**
+ * The system rolls the link in the text of an item as an ordinary check. This gives the message the identifier of an
+ * Overdrive check before it is created, so that every client and a later reroll take it for one.
+ */
+export function markLinkedCheck(message) {
+  const context = message.flags.pf2e?.context;
+  const { actor } = message;
+  if (!context?.options?.includes(CHECK) || context.identifier || context.isReroll || !context.outcome) return;
+  // The system lets anyone roll the link on a chat card for the actor of the card.
+  if (!isInventor(actor) || !actor.isOwner || automationMode(sourceOf(context)) === MODES.off) return;
+  if (getRound(actor).remaining - (waiting.get(actor.uuid) ?? 0) < 1) warnNotCounted();
+  else message.updateSource({ "flags.pf2e.context.identifier": `${LINK_PREFIX}${foundry.utils.randomID()}` });
+}
+
+/**
+ * Does the snapshot for undo belong to the action of this check, with nothing counted since? Then it stays, because it
+ * also holds what the action itself changed.
+ */
+function hasSnapshot(actor, label) {
+  const undo = actor.getFlag(MODULE_ID, "undo");
+  const round = actor.getFlag(MODULE_ID, "round");
+  const sameRound = undo?.round?.key === round?.key && undo?.round?.used === round?.used;
+  return undo?.label === label && undo.charge === getCharge(actor).value && sameRound;
+}
+
+/** Applies a check that was rolled from a link. Runs on the client of the user who rolled it. */
+export async function applyLinkedCheck(message) {
+  const context = contextOf(message);
+  const { actor } = message;
+  if (!context?.identifier.startsWith(LINK_PREFIX) || message.isReroll) return;
+  const { identifier, outcome } = context;
+  const entryId = sourceOf(context);
+  const label = getEntry(entryId)?.name ?? entryId;
+  const count = (change) => waiting.set(actor.uuid, (waiting.get(actor.uuid) ?? 0) + change);
+  count(1);
+  try {
+    await applying(actor, async () => {
+      const before = hasSnapshot(actor, label) ? null : remember(actor);
+      const gained = await applyResult(actor, { identifier, outcome, entryId });
+      if (before && gained !== null) await snapshot(actor, label, before);
+    });
+  } finally {
+    count(-1);
+  }
 }
 
 const contextOf = (message) => {
@@ -71,8 +146,8 @@ export function readCheck(message) {
   const charge = getCharge(actor);
   if (!context || !charge) return null;
 
-  const { outcome, options, identifier } = context;
-  const sourceId = options.find((option) => option.startsWith(SOURCE))?.slice(SOURCE.length) ?? null;
+  const { outcome, identifier } = context;
+  const sourceId = sourceOf(context);
   const { gain } = resultOf(outcome, sourceId);
   const last = message.isReroll ? (actor.getFlag(MODULE_ID, "lastCheck") ?? {}) : null;
   if (last && (last.identifier !== identifier || last.outcome === outcome)) return null;
@@ -83,10 +158,15 @@ export function readCheck(message) {
 
 /** After a Hero Point: replaces the result of the last check, applying only the difference. */
 export async function reapplyReroll(message) {
+  // The first result may not be applied yet.
+  if (contextOf(message) && message.actor) await applying(message.actor, () => replaceResult(message));
+}
+
+async function replaceResult(message) {
   const context = contextOf(message);
   const actor = message.actor;
-  const last = actor?.getFlag(MODULE_ID, "lastCheck");
-  if (!context || last?.identifier !== context.identifier || last.outcome === context.outcome) return;
+  const last = actor.getFlag(MODULE_ID, "lastCheck");
+  if (last?.identifier !== context.identifier || last.outcome === context.outcome) return;
 
   const { outcome } = context;
   const { gain, extraAction } = resultOf(outcome, last.entry);

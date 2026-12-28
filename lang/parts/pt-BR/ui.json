@@ -45,7 +45,7 @@
       "UpTo": "até {amount}",
       "Range": "{low} a {high}",
       "NoCharge": "Nenhuma Charge para gastar",
-      "NoCheckLeft": "Nenhum teste restante nesta rodada",
+      "NoCheckLeft": "Nenhum teste de Overdrive restante nesta rodada",
       "WithoutCheck": "Funciona, mas sem teste de Overdrive",
       "Details": "Ler {name}",
       "Empty": "Este personagem ainda não tem ações de Charge. Adicione-as pelos compêndios do Clankery.",
@@ -89,7 +89,7 @@
       "Mode": { "off": "Desligado", "charge": "Charge", "full": "Completo" },
       "ModeHint": {
         "off": "Publica o card do item e deixa o resto com você.",
-        "charge": "Controla a Charge e publica um card com links. Você rola.",
+        "charge": "Controla a Charge, rola os testes de Overdrive e publica um card com links. O resto você rola.",
         "full": "Também rola o dano, adiciona um salvamento para cada criatura marcada como alvo e aplica os efeitos."
       },
       "SetAll": "Mudar todos",

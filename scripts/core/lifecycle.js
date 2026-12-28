@@ -1,6 +1,6 @@
 /** Reacts to encounters, turns, rest, rerolls and Charge changes. One client acts for each actor: isResponsible(). */
 import { CHARGE_SLUG, HOOKS, MODULE_ID } from "../constants.js";
-import { isOverdriveCheck, readCheck, reapplyReroll } from "../flow/overdrive.js";
+import { applyLinkedCheck, isOverdriveCheck, markLinkedCheck, readCheck, reapplyReroll } from "../flow/overdrive.js";
 import { getCompanion } from "../flow/requirements.js";
 import { companionOverdriveEffect, overdriveEffect } from "./effects.js";
 import { setting } from "./settings.js";
@@ -288,7 +288,9 @@ function onCreateMessage(message, _options, userId) {
   }
   const check = readCheck(message);
   if (check) Hooks.callAll(HOOKS.overdriveCheck, check.actor, check.outcome, check.gained, check.sourceId, userId);
-  if (message.isReroll && userId === game.user.id) reapplyReroll(message);
+  if (userId !== game.user.id) return;
+  if (message.isReroll) reapplyReroll(message);
+  else applyLinkedCheck(message);
 }
 
 function onUpdateActor(actor, changed, _options, userId) {
@@ -333,6 +335,7 @@ export function register() {
   Hooks.on("deleteCombatant", onDeleteCombatant);
   Hooks.on("pf2e.restForTheNight", onRest);
 
+  Hooks.on("preCreateChatMessage", markLinkedCheck);
   Hooks.on("createChatMessage", onCreateMessage);
   Hooks.on("updateActor", onUpdateActor);
 }

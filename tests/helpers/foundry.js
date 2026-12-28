@@ -158,6 +158,9 @@ class MockDocument {
     Hooks.broadcast(`update${this.documentName}`, this, mergeObject({}, changes), options, game.user.id);
     return this;
   }
+  updateSource(changes) {
+    mergeObject(this, changes);
+  }
   register() {
     registry.set(this.uuid, this);
     return this;
@@ -193,9 +196,6 @@ class MockItem extends MockDocument {
   /** Set `expired` on the item to simulate the end of its duration. */
   get remainingDuration() {
     return { expired: !!this.expired };
-  }
-  updateSource(changes) {
-    mergeObject(this, changes);
   }
   isOfType(...types) {
     return types.includes(this.type) || (types.includes("physical") && ["weapon", "armor", "equipment", "shield"].includes(this.type));
@@ -519,7 +519,9 @@ export function installFoundry({ settings = {}, users = DEFAULT_USERS, userId = 
       return data;
     }
     static async create(data, options = {}) {
-      const message = new ChatMessage({ rolls: [], whisper: [], author: game.user, ...deepClone(data) }).register();
+      const message = new ChatMessage({ rolls: [], whisper: [], author: game.user, ...deepClone(data) });
+      if (!Hooks.call("preCreateChatMessage", message, data, options, game.user.id)) return undefined;
+      message.register();
       messages.set(message.id, message);
       Hooks.broadcast("createChatMessage", message, options, game.user.id);
       return message;

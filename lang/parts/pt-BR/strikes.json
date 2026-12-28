@@ -39,7 +39,7 @@
           "1": "1 ação",
           "2": "2 ações"
         },
-        "Body": "Role o teste de Overdrive antes de o construto agir. Os Strikes dele já contam a nova Charge.",
+        "Body": "O teste de Overdrive vem antes de o construto agir, então os Strikes dele já contam a nova Charge.",
         "Open": "Abrir a ficha dele"
       },
       "Duo": {

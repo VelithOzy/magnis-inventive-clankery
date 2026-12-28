@@ -33,6 +33,8 @@ Words used here: Charge **held** is what you have when you declare an action. Ch
 | Which orders give the bonus of +1 to +4? | Only the one that costs 2 actions. | The bonus of the better companions raises that one. | |
 | Which bonus does a critical Kinetic Strike or Kinetic Maneuver pass on? | The highest item bonus of that roll, as an item bonus. It does not stack with the bonus of your tools. | Two item bonuses never stack. | |
 | Hide and Sneak are secret. What about their bonus? | Always +1 circumstance, whatever the result. | A changing bonus would tell the player how the secret roll went. | |
+| What if I roll the check from the link in an item's text? | It gives the Charge and uses one of the round's Overdrive actions. With none left, it is an ordinary Crafting check. The Use button already rolls the check, so use the link only without the button. Bonuses that an action gives, such as that of a critical Kinetic Strike or of a crit with Assistive Gadgets, are then up to you. An action whose automation is off gives nothing. | Some players prefer to roll from the text. | |
+| Does a Crafting roll from the skill list count? | No. | It has no DC, and the module cannot know what it is for. | |
 | What if a Hero Point rerolls the check? | The first result is taken back and the new one counts. | Otherwise one check could pay twice. | |
 
 ## Charge on critical hits

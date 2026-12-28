@@ -93,7 +93,8 @@
       "mortar": "Morteiro leve"
     },
     "Overdrive": {
-      "CheckTitle": "{name}: teste de Overdrive"
+      "CheckTitle": "{name}: teste de Overdrive",
+      "NotCounted": "Este teste não conta: você não tem mais ações de Overdrive nesta rodada."
     },
     "Use": {
       "NotEnough": "Charge insuficiente para {name}. Você tem {held}.",

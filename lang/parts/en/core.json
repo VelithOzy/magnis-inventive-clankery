@@ -93,7 +93,8 @@
       "mortar": "Light mortar"
     },
     "Overdrive": {
-      "CheckTitle": "{name}: Overdrive check"
+      "CheckTitle": "{name}: Overdrive check",
+      "NotCounted": "This check does not count: no Overdrive action left this round."
     },
     "Use": {
       "NotEnough": "Not enough Charge for {name}. You have {held}.",

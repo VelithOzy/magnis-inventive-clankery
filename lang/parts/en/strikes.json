@@ -39,7 +39,7 @@
           "1": "1 action",
           "2": "2 actions"
         },
-        "Body": "Roll the Overdrive check before the construct acts. Its Strikes then count the new Charge.",
+        "Body": "The Overdrive check comes before the construct acts, so its Strikes count the new Charge.",
         "Open": "Open its sheet"
       },
       "Duo": {

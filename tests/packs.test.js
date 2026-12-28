@@ -141,6 +141,21 @@ test("both languages have the same inline links, balanced markup and no em dash"
   }
 });
 
+test("the link of every Overdrive check says which action it belongs to", () => {
+  // Haphazard Repair rolls Crafting to Repair, which is no Overdrive check.
+  const expected = new Map(entries().filter(({ overdrive }) => overdrive).map(({ id }) => [id, id]));
+  for (const id of ["overdrive", "archetype-overdrive"]) expected.set(id, "overdrive");
+  for (const [language, { CLANKERY }] of Object.entries(mergeLanguages().languages)) {
+    const marked = new Map();
+    for (const [id, text] of Object.entries(CLANKERY.Item)) {
+      const links = String(text).match(/@Check\[crafting[^\]]*\]/g) ?? [];
+      const options = links.map((link) => /\|options:clankery:overdrive-check,clankery:source:([\w-]+)\]$/.exec(link)?.[1]).filter(Boolean);
+      if (options.length) marked.set(id, options.join());
+    }
+    assert.deepEqual([...marked].sort(), [...expected].sort(), language);
+  }
+});
+
 test("feats name what the rules ask for, and no more", () => {
   const uncommon = entries().filter(({ traits }) => traits.includes("uncommon")).map(({ id }) => id);
   assert.equal(uncommon.length, 5);

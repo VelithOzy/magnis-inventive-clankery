@@ -18,7 +18,7 @@ Each event runs once, on the active GM's client. Changes made by hand on the she
 | Unstable Action Used | An unstable action is finished and paid for | `target`, `action`, `spent`, `held` (Charge before paying) |
 
 - `target` is the inventor, with a token when there is one on the scene.
-- `action` is the id of the action, for example `kinetic-strike`. It is empty for a check that came from no action.
+- `action` is the id of the action, for example `kinetic-strike`. It is `overdrive` for a check that belongs to no single action, for example from the link in the Overdrive feature or from the node Roll Overdrive Check.
 - Overdrive Check Rolled runs before the Charge of that check is added. To work with the new total, use Charge Gained.
 - Unstable Action Used has one input, `action`, to wait for a single action. The default is any.
 

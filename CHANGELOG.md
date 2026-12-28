@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.1
+
+- An Overdrive check that you roll from the Crafting link in the text of an action now gives its Charge too, and uses one of the round's Overdrive actions. Before, only the check that the Use button rolls did.
+- A successful Overdrive check outside an encounter now says why it gives no Charge.
+
 ## 0.10.0
 
 Changes after the first session of play. Items that are already on a character get the new texts on their own.

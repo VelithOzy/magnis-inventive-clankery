@@ -3,7 +3,7 @@ import { beforeEach, describe, test } from "node:test";
 import { CHARGE_SLUG, HOOKS, MODULE_ID } from "../scripts/constants.js";
 import { allyOverdriveEffect, conditionEffect, electrifyEffect, megatonEffect, quickenedEffect } from "../scripts/core/effects.js";
 import { register } from "../scripts/core/lifecycle.js";
-import { getCharge, getRound, modifyCharge, openLoan, openLoans, setCharge, snapshot, undo, useOverdriveSlot } from "../scripts/core/state.js";
+import { getCharge, getRound, modifyCharge, openLoan, openLoans, remember, setCharge, snapshot, undo, useOverdriveSlot } from "../scripts/core/state.js";
 import { rollOverdriveCheck } from "../scripts/flow/overdrive.js";
 import { installFoundry, makeActor, makeCombat, postCheck, settle } from "./helpers/foundry.js";
 
@@ -587,6 +587,206 @@ test("rest clears everything", async () => {
   assert.equal(charge(actor), 0);
   assert.deepEqual(kinds(actor), []);
   assert.deepEqual([actor.getFlag(MODULE_ID, "redundancies"), actor.getFlag(MODULE_ID, "undo")], [null, null]);
+});
+
+describe("Overdrive checks rolled from the link in an item text", () => {
+  const LINK = ["clankery:overdrive-check", "clankery:source:fiddling-movement"];
+  /** Clicks the link: the system rolls its own check, with the roll options of the link and no identifier. */
+  const click = async (actor, outcome, options = LINK) => {
+    const message = await postCheck(actor, { identifier: null, outcome, options });
+    await settle();
+    return message;
+  };
+  /** The inventor's own turn. */
+  const turn = async (data = {}) => {
+    const actor = makeActor({ level: 5, ...data });
+    const combat = await fight(actor);
+    await combat.setTurn(1, 1);
+    await settle();
+    return actor;
+  };
+  const heroPoint = async (actor, outcome) => {
+    const { identifier, options } = world.messages.contents.at(-1).flags.pf2e.context;
+    await postCheck(actor, { identifier, options, outcome, isReroll: true });
+    await settle();
+  };
+  const notices = () => world.notifications.map(({ message }) => message);
+
+  for (const [outcome, gained, remaining] of [["criticalFailure", 0, 0], ["failure", 0, 0], ["success", 1, 0], ["criticalSuccess", 1, 1]]) {
+    test(`${outcome}: ${gained} Charge, ${remaining} actions left`, async () => {
+      const actor = await turn();
+      await click(actor, outcome);
+      assert.deepEqual([charge(actor), getRound(actor).used, getRound(actor).remaining], [gained, 1, remaining]);
+      assert.deepEqual(notices(), []);
+    });
+  }
+
+  test("the link of the Charge feat uses its own results", async () => {
+    const actor = await turn();
+    await click(actor, "success", ["clankery:overdrive-check", "clankery:source:charge"]);
+    assert.equal(charge(actor), 2);
+  });
+
+  test("the hook tells the action and the Charge", async () => {
+    const actor = await turn();
+    await click(actor, "success");
+    const calls = world.hookLog.filter(([hook]) => hook === HOOKS.overdriveCheck).map(([, , ...rest]) => rest);
+    assert.deepEqual(calls, [["success", 1, "fiddling-movement", "gm"]]);
+  });
+
+  test("without an Overdrive action left it is an ordinary check, and the player is told", async () => {
+    const actor = await turn();
+    await click(actor, "success");
+    await click(actor, "criticalSuccess");
+    assert.deepEqual([charge(actor), getRound(actor).used, getRound(actor).remaining], [1, 1, 0]);
+    assert.deepEqual(notices(), ["CLANKERY.Overdrive.NotCounted"]);
+    assert.equal(world.fired(HOOKS.overdriveCheck), 1);
+  });
+
+  test("two clicks at the same moment count once", async () => {
+    const actor = await turn();
+    await Promise.all([click(actor, "success"), click(actor, "success")]);
+    assert.deepEqual([charge(actor), getRound(actor).used], [1, 1]);
+    assert.deepEqual([world.fired(HOOKS.overdriveCheck), notices()], [1, ["CLANKERY.Overdrive.NotCounted"]]);
+  });
+
+  /** Opens the roll window of the Use button. The function that this returns ends it with an outcome, or null to close it. */
+  const openWindow = async (actor) => {
+    const { crafting } = actor.skills;
+    const roll = crafting.roll.bind(crafting);
+    const closed = Promise.withResolvers();
+    crafting.roll = async (args) => {
+      crafting.outcomes.push(await closed.promise);
+      return roll(args);
+    };
+    const result = rollOverdriveCheck(actor);
+    await settle();
+    return async (outcome) => {
+      closed.resolve(outcome);
+      const value = await result;
+      await settle();
+      return value;
+    };
+  };
+
+  test("it does not wait for a roll window that is still open", async () => {
+    const actor = await turn();
+    const end = await openWindow(actor);
+    await click(actor, "success");
+    assert.deepEqual([charge(actor), getRound(actor).used], [1, 1]);
+    assert.equal(await end(null), null);
+    assert.deepEqual([charge(actor), getRound(actor).used, notices()], [1, 1, []]);
+  });
+
+  test("a roll window that ends after the last action was used gives nothing", async () => {
+    const actor = await turn();
+    const end = await openWindow(actor);
+    await click(actor, "success");
+    assert.deepEqual(await end("criticalSuccess"), { outcome: "criticalSuccess", gained: 0, crit: false });
+    assert.deepEqual([charge(actor), getRound(actor).used, getRound(actor).crit], [1, 1, false]);
+    assert.deepEqual(notices(), ["CLANKERY.Overdrive.NotCounted"]);
+  });
+
+  test("a Hero Point right after the roll replaces the result", async () => {
+    const actor = await turn();
+    const message = await postCheck(actor, { identifier: null, outcome: "success", options: LINK });
+    const { identifier, options } = message.flags.pf2e.context;
+    await postCheck(actor, { identifier, options, outcome: "failure", isReroll: true });
+    await settle();
+    assert.deepEqual([charge(actor), getRound(actor).used], [0, 1]);
+  });
+
+  test("a user who does not own the inventor rolls an ordinary check", async () => {
+    const actor = await turn();
+    world.asUser("player");
+    const message = await click(actor, "success");
+    assert.equal(message.flags.pf2e.context.identifier, null);
+    assert.deepEqual([charge(actor), world.fired(HOOKS.overdriveCheck), notices()], [0, 0, []]);
+  });
+
+  test("a check of the module is counted once", async () => {
+    const actor = await turn();
+    await rollOverdriveCheck(actor);
+    await settle();
+    assert.deepEqual([charge(actor), getRound(actor).used], [1, 1]);
+  });
+
+  test("a Hero Point changes only the difference", async () => {
+    const actor = await turn();
+    await click(actor, "failure");
+    await heroPoint(actor, "criticalSuccess");
+    assert.deepEqual([charge(actor), getRound(actor).remaining], [1, 1]);
+    await click(actor, "success");
+    await heroPoint(actor, "failure");
+    assert.deepEqual([charge(actor), getRound(actor).used], [1, 2]);
+  });
+
+  test("a Hero Point on a check that did not count gives nothing", async () => {
+    const actor = await turn();
+    await click(actor, "failure");
+    await click(actor, "failure");
+    await heroPoint(actor, "success");
+    assert.equal(charge(actor), 0);
+  });
+
+  test("undo takes it back", async () => {
+    const actor = await turn();
+    await modifyCharge(actor, 1);
+    await click(actor, "criticalSuccess");
+    assert.equal(actor.getFlag(MODULE_ID, "undo").label, "Fiddling Movement");
+    await undo(actor);
+    assert.deepEqual([charge(actor), getRound(actor).used, getRound(actor).crit], [1, 0, false]);
+  });
+
+  test("undo also takes back the action that the check belongs to", async () => {
+    const actor = await turn();
+    const before = remember(actor);
+    await actor.setFlag(MODULE_ID, "mortar", { loaded: true });
+    await snapshot(actor, "Fiddling Movement", before);
+    await click(actor, "success");
+    await undo(actor);
+    assert.deepEqual([charge(actor), getRound(actor).used, actor.getFlag(MODULE_ID, "mortar")], [0, 0, null]);
+  });
+
+  test("undo takes back only the last of two checks", async () => {
+    const actor = await turn();
+    await click(actor, "criticalSuccess");
+    await click(actor, "success");
+    await undo(actor);
+    assert.deepEqual([charge(actor), getRound(actor).used], [1, 1]);
+  });
+
+  test("outside an encounter it gives nothing, and the player is told", async () => {
+    const actor = makeActor({ level: 5 });
+    await click(actor, "success");
+    assert.equal(charge(actor), 0);
+    assert.deepEqual(notices(), ["CLANKERY.Console.OutOfCombat"]);
+    await click(actor, "failure");
+    assert.equal(notices().length, 1);
+  });
+
+  test("other Crafting checks, other characters and actions without automation do not count", async () => {
+    const actor = await turn();
+    await click(actor, "success", ["action:repair"]);
+    const fighter = makeActor({ charge: null });
+    await click(fighter, "success");
+    await click(actor, null);
+    await game.settings.set(MODULE_ID, "automation", { "fiddling-movement": "off" });
+    await click(actor, "success");
+    assert.deepEqual([charge(actor), getRound(actor).used], [0, 0]);
+    assert.deepEqual([notices(), world.fired(HOOKS.overdriveCheck)], [[], 0]);
+  });
+
+  test("only the client of the user who rolled adds the Charge", async () => {
+    start({ userId: "gm" });
+    const actor = await turn({ owner: "player", feats: ["legendary-overdrive"] });
+    const message = await world.onClientOf("player", () => postCheck(actor, { identifier: null, outcome: "success", options: LINK }));
+    await settle();
+    assert.equal(charge(actor), 1);
+    Hooks.callAll("createChatMessage", message, {}, "player");
+    await settle();
+    assert.equal(charge(actor), 1);
+  });
 });
 
 describe("public hooks", () => {
