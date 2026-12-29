@@ -22,7 +22,7 @@ test("every field has a legal value", () => {
     assert.ok(["1", "2", "3", "free", "reaction", "passive"].includes(cost), id);
     assert.ok(level >= 1 && level <= 20, id);
     assert.ok((innovation ?? []).every((kind) => ["armor", "weapon", "construct", "mortar"].includes(kind)), id);
-    const known = ["full-charge", "grabbed-foe", "companion-adjacent", "underwater", "offensive-boost", "wearing-innovation", "overdrive-left"];
+    const known = ["full-charge", "companion-adjacent", "underwater", "offensive-boost", "wearing-innovation", "overdrive-left"];
     assert.ok(needs.every((need) => known.includes(need)), id);
     if (save) assert.ok(["fortitude", "reflex", "will"].includes(save.statistic) && typeof save.basic === "boolean", id);
     if (official) assert.match(official[1], /^[A-Za-z0-9]{16}$/, id);

@@ -76,7 +76,6 @@
       "Innovation": "{name} needs this innovation: {list}.",
       "Charge": "{name} needs more Charge: at least {min}. You have {held}.",
       "FullCharge": "This needs full Charge. You have {held} of {max}.",
-      "GrabbedFoe": "Target a creature that is grabbed or restrained.",
       "NoCompanion": "Your construct companion was not found. Give its player ownership of the companion's actor.",
       "CompanionAdjacent": "{name} must be adjacent to you.",
       "OffensiveBoost": "This needs the Offensive Boost modification.",

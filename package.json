@@ -1,6 +1,6 @@
 {
   "name": "magnis-inventive-clankery",
-  "version": "0.10.1",
+  "version": "0.10.2",
   "description": "Foundry VTT module: a Charge based inventor for Pathfinder Second Edition.",
   "private": true,
   "type": "module",

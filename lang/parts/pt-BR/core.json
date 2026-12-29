@@ -76,7 +76,6 @@
       "Innovation": "{name} precisa desta inovação: {list}.",
       "Charge": "{name} precisa de mais Charge: pelo menos {min}. Você tem {held}.",
       "FullCharge": "Isto precisa da Charge completa. Você tem {held} de {max}.",
-      "GrabbedFoe": "Marque como alvo uma criatura que esteja grabbed ou restrained.",
       "NoCompanion": "Seu construto companheiro não foi encontrado. Dê ao jogador a posse do ator do construto.",
       "CompanionAdjacent": "{name} precisa estar adjacente a você.",
       "OffensiveBoost": "Isto precisa da modificação Offensive Boost.",

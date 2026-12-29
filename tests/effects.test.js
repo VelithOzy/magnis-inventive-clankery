@@ -124,6 +124,12 @@ describe("applyConsequences", () => {
     assert.deepEqual(system.persistent, { formula: "3", damageType: "fire", dc: 15 });
   });
 
+  test("a fire leaves the grab of someone else alone", async () => {
+    for (const [slug, origin] of [["grabbed", inventor], ["restrained", makeActor({ id: "ally" })]]) target.getCondition(slug).origin = origin;
+    await apply("oil-fire", "criticalSuccess", 3);
+    assert.deepEqual(names(), ["condition:restrained"]);
+  });
+
   test("a second use replaces the effects of the first", async () => {
     await apply("deep-freeze", "criticalFailure", 2);
     await apply("deep-freeze", "failure", 2);

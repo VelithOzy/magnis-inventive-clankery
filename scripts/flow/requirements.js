@@ -85,8 +85,6 @@ function hasInnovationFor(actor, entry) {
 /** Checks of the `needs` keys. Being underwater cannot be read from the scene, so the card reminds the table instead. */
 const NEEDS = {
   "full-charge": (_actor, { held, max }) => (held < max ? t("Requirements.FullCharge", { held, max }) : null),
-  "grabbed-foe": () =>
-    [...game.user.targets].some((token) => token.actor?.hasCondition("grabbed", "restrained")) ? null : t("Requirements.GrabbedFoe"),
   "companion-adjacent": companionReason,
   "overdrive-left": (actor) => (getRound(actor).remaining > 0 ? null : t("Console.NoCheckLeft")),
   "offensive-boost": (actor) => (hasFeat(actor, "offensive-boost") ? null : t("Requirements.OffensiveBoost")),

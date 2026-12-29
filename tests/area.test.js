@@ -209,27 +209,32 @@ test("Explosive Leap says how far and rolls nothing", async () => {
 });
 
 describe("Oil Fire", () => {
-  const grabbed = { items: [{ type: "condition", slug: "grabbed" }] };
-
-  test("asks only when more than one target is grabbed", () => {
+  test("asks only when there is more than one target", () => {
     const actor = makeInventor({ entryId: "oil-fire" });
-    const [orc, goblin, elf] = [makeCreature("orc", grabbed), makeCreature("goblin", grabbed), makeCreature("elf")];
-    target(orc, elf);
+    const [orc, elf] = [makeCreature("orc"), makeCreature("elf")];
+    target(orc);
     assert.deepEqual(prepare(makeContext(actor, "oil-fire")).fields, []);
-    target(orc, elf, goblin);
+    target(orc, elf);
     const [field] = prepare(makeContext(actor, "oil-fire")).fields;
-    assert.deepEqual(field.options.map(({ value }) => value), [orc.document.uuid, goblin.document.uuid]);
+    assert.deepEqual(field.options.map(({ value }) => value), [orc.document.uuid, elf.document.uuid]);
   });
 
   test("one row, no damage roll, and the bonus from held Charge", async () => {
     const actor = makeInventor({ entryId: "oil-fire" });
-    const [elf, orc] = [makeCreature("elf"), makeCreature("orc", grabbed)];
+    const [elf, orc] = [makeCreature("elf"), makeCreature("orc")];
     target(elf, orc);
-    await run(makeContext(actor, "oil-fire"));
+    await run(makeContext(actor, "oil-fire", { fields: { target: orc.document.uuid } }));
     assert.deepEqual(cards[0].saves.targets, [orc.document.uuid]);
+    assert.equal(cards[0].buttons, undefined);
     assert.equal(cards[0].saves.basic, false);
     assert.match(cards[0].body, /failure:<\/strong> @Damage\[\(10\)\[persistent,fire\]\]/);
     assert.equal(rolls().length, 0);
+  });
+
+  test("without a target, the card offers to add one", async () => {
+    await run(makeContext(makeInventor({ entryId: "oil-fire" }), "oil-fire"));
+    assert.deepEqual(cards[0].saves.targets, []);
+    assert.deepEqual(cards[0].buttons.map(({ action }) => action), ["use-targets"]);
   });
 });
 

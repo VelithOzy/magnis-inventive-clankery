@@ -106,7 +106,6 @@ const explosiveLeap = {
 
 /* One creature, one save ------------------------------------------------------------------------------------------ */
 
-const grabbedTargets = () => currentTargets().filter((token) => token.actor.hasCondition("grabbed", "restrained"));
 const visibleName = (token, actor = token.actor) =>
   actor.isOwner || token.playersCanSeeName ? token.name : t("Card.UnknownTarget");
 
@@ -119,7 +118,7 @@ function failureLine(ctx, spent, state) {
 
 const saveEffect = {
   prepare(ctx) {
-    const foes = ctx.mode === MODES.full ? grabbedTargets().map((token) => ({ value: token.uuid, label: visibleName(token) })) : [];
+    const foes = ctx.mode === MODES.full ? currentTargets().map((token) => ({ value: token.uuid, label: visibleName(token) })) : [];
     return { fields: foes.length > 1 ? [targetField(foes)] : [], preview: (spent, state) => [failureLine(ctx, spent, state)] };
   },
 
@@ -132,10 +131,12 @@ const saveEffect = {
       await postCard({ ...cardBase(ctx, item), body: paragraph(saveLink(entry.save, dc, item)) + list });
       return;
     }
-    const target = fields.target ?? grabbedTargets()[0]?.uuid;
+    const target = fields.target ?? currentTargets()[0]?.uuid;
     const targets = target ? [target] : [];
     const saves = { ...entry.save, dc, entryId: entry.id, spent, bonus, targets, results: {}, sourceUuid: actor.uuid };
-    await postCard({ ...cardBase(ctx, item), body: list, saves });
+    const card = { ...cardBase(ctx, item), body: list, saves };
+    if (!target) card.buttons = [{ action: "use-targets", label: t("Area.UseTargets"), icon: "fa-solid fa-crosshairs" }];
+    await postCard(card);
   },
 };
 

@@ -1,6 +1,6 @@
 # Rulings
 
-The rules leave some points open, and two tables can read them in different ways. This page lists what the module does in those cases and why. These are choices of this project, not statements by the author of the rules. Three of them are house rules that go further than the rules do: the unstable bonus on every roll, the unstable bonus on Strikes, and Charge on critical hits. All three are on by default, and the item texts describe them that way.
+The rules leave some points open, and two tables can read them in different ways. This page lists what the module does in those cases and why. These are choices of this project, not statements by the author of the rules. Four of them are house rules that go further than the rules do: the unstable bonus on every roll, the unstable bonus on Strikes, Charge on critical hits, and Oil Fire without a grab. The first three have a setting and are on by default. The item texts describe all four.
 
 Where a setting is named, the GM can change the choice in the module settings or in the Clankery workshop window. If your table needs another reading, please [open an issue](https://github.com/VelithOzy/magnis-inventive-clankery/issues).
 
@@ -51,6 +51,7 @@ Words used here: Charge **held** is what you have when you declare an action. Ch
 | Question | What the module does | Why | Setting |
 |---|---|---|---|
 | Is Deep Freeze unstable? | Yes. It gets the unstable bonus, and Unstable Redundancies works with it. | It spends Charge like the others, and its official version has an unstable part. | Deep Freeze is unstable |
+| Does Oil Fire need a grabbed creature? | No. Any creature within your reach will do, and the table checks the reach. If the save ends a grab, only yours ends. A Grabbed condition that does not say who caused it counts as yours. | House rule. | |
 | Does Unstable Redundancies make the effect weaker? | No. You still need to hold what you spend, but only 1 Charge leaves the counter. | It lowers the price, not the action. | |
 | Can I use it when I spend only 1 Charge? | It is not offered. | It would do nothing and be gone for 10 minutes. | |
 | Who acts when the innovation is a construct? | The player chooses in the dialog, for the actions a construct can take. Charge, level and class DC are always the inventor's. | The construct still needs an order that turn and pays with its own actions. The module does not check this. | |

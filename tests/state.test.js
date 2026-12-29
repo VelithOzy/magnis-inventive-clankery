@@ -419,13 +419,10 @@ describe("requirements", () => {
     assert.equal(reason(actor, "load-light-mortar"), "Innovation");
   });
 
-  test("target, modification and worn armor", () => {
+  test("modification and worn armor", () => {
     const actor = makeActor({ charge: 2, feats: ["armor-innovation"], items: [{ type: "armor", id: "suit", isEquipped: false }] });
     actor.flags.pf2e.innovationId = "suit";
-    assert.equal(reason(actor, "oil-fire"), "GrabbedFoe");
-    const foe = makeActor({ charge: null, items: [{ type: "condition", slug: "restrained" }] });
-    game.user.targets.add(makeToken(foe));
-    assert.equal(reason(actor, "oil-fire"), null);
+    assert.equal(reason(actor, "oil-fire"), null, "nobody has to be grabbed");
     assert.equal(reason(actor, "distracting-explosion"), "OffensiveBoost");
     assert.equal(reason(actor, "electrify-armor"), "WearInnovation");
     actor.items.get("suit").isEquipped = true;

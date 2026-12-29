@@ -108,7 +108,7 @@ const LIST = [
   }),
   define("oil-fire", "Oil Fire", {
     level: 2, cost: "1", traits: ["fire", "inventor", "manipulate", "unstable"], unstable: true, spend: range(),
-    innovation: ["armor"], needs: ["grabbed-foe"], handler: "save-effect", save: { statistic: "reflex", basic: false },
+    innovation: ["armor"], handler: "save-effect", save: { statistic: "reflex", basic: false },
     official: [FEAT, "cexPKeX0kBKGd2TR"], icon: "fa-solid fa-oil-can",
   }),
   define("searing-restoration", "Searing Restoration", {

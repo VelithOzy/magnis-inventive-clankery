@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.2
+
+- House rule: Oil Fire no longer needs a grabbed creature. Any creature within your reach will do. If you have it grabbed, a successful save still ends the grab. A grab that PF2e records as someone else's stays.
+
 ## 0.10.1
 
 - An Overdrive check that you roll from the Crafting link in the text of an action now gives its Charge too, and uses one of the round's Overdrive actions. Before, only the check that the Use button rolls did.

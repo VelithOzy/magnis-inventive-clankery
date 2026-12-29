@@ -15,8 +15,12 @@ const APPLY = {
     condition.system.persistent = { formula, damageType, dc: 15 };
     await actor.createEmbeddedDocuments("Item", [condition]);
   },
-  async "end-grab"(actor) {
-    for (const slug of ["grabbed", "restrained"]) await actor.decreaseCondition(slug, { forceRemove: true });
+  /** Only the grab of the inventor ends. A condition that does not say who caused it counts as the inventor's. */
+  async "end-grab"(actor, _op, { originUuid }) {
+    for (const slug of ["grabbed", "restrained"]) {
+      const holder = actor.getCondition(slug)?.origin?.uuid ?? originUuid;
+      if (holder === originUuid) await actor.decreaseCondition(slug, { forceRemove: true });
+    }
   },
   "speed-penalty": (actor, op, origin) => addEffect(actor, speedPenaltyEffect({ ...op, ...origin })),
   condition: (actor, op, origin) => addEffect(actor, conditionEffect({ ...op, ...origin })),
